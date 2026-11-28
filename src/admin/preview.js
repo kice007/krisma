@@ -45,7 +45,7 @@ export const PREVIEW = {
   admin_shop_counts: { all: 1842, review: 37, duplicates: 6 },
   admin_overview: {
     registrations: 14920, registrations_week: 612, verified: 12481, questionnaire_done: 13612, referrals_validated: 4306, shops_proposed: 1842, shops_to_review: 37, points_suspended: 1840,
-    top: { threshold: 220, eligible: 2012, members: 12481 }, daily,
+    top: { threshold: 520, cutoff: 520, min_points: 500, size: 2000, eligible: 2000, in_top: 2000, members: 12481 }, daily,
     cities: [['Paris', 3912], ['Lyon', 1104], ['Bruxelles', 986], ['Marseille', 812], ['Montréal', 640], ['Abidjan', 598], ['Londres', 520]].map(([name, m]) => ({ name, members: m })),
     answers: { total: 12481, transfers_interested: 9735, cashback_interested: 8862, pay_yes: 4244, pay_maybe: 5117, usage_primary: 3619, usage_secondary: 6490 },
   },
@@ -61,7 +61,7 @@ export const PREVIEW = {
   }),
   admin_list_shops: (a) => (a.p_tab === 'duplicates' ? shops.filter((s) => s.dup_id) : a.p_tab === 'review' ? shops.filter((s) => s.status === 'proposed') : shops),
   admin_list_points: (a) => (a.p_status ? points.filter((p) => p.status === a.p_status) : points),
-  admin_points_summary: { awarded: 2784300, suspended: 1840, suspended_users: 9, revoked_month: 312, pending: 740, top: { threshold: 220, eligible: 2012, members: 12481 } },
+  admin_points_summary: { awarded: 2784300, suspended: 1840, suspended_users: 9, revoked_month: 312, pending: 740, top: { threshold: 520, cutoff: 520, min_points: 500, size: 2000, eligible: 2000, in_top: 2000, members: 12481 } },
   admin_questionnaire_stats: {
     situation: { student: 3120, employee: 5240, entrepreneur: 1890, job_seeker: 1460, other: 771 },
     receive_frequency: { several_per_month: 1240, monthly: 3360, few_per_year: 4120, rarely: 2210, never: 1551 },

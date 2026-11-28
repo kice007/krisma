@@ -18,7 +18,7 @@ export const PREVIEW_MEMBER = {
   rank: 1248,
   rank_week_ago: 1560,
   breakdown: { signup: 170, referral: 100, shop: 20 },
-  top: { threshold: 220, eligible: 2004, members: 12481 },
+  top: { threshold: 520, cutoff: 520, min_points: 500, size: 2000, eligible: 2000, in_top: 2000, members: 12481 },
   referees: [
     { pseudo: 'Mamadou D.', status: 'awarded' },
     { pseudo: 'Fatou S.', status: 'awarded' },

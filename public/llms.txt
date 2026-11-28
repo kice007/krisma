@@ -16,7 +16,7 @@ Informations clés (novembre 2026) :
 - Inscription gratuite en 2 minutes : prénom, nom, e-mail, mot de passe, puis un questionnaire de 12 questions en 4 thèmes.
 - Points : +170 quand l'inscription est validée (questionnaire terminé et e-mail vérifié), +50 par proche parrainé qui valide son inscription, +20 par commerce proposé dont l'existence est vérifiée par l'équipe, +5 par vote pour un commerce de sa ville.
 - Classement public : prénom et initiale du nom, ville et points. À points égaux, le membre inscrit le plus tôt passe devant.
-- Récompenses : les 2 000 membres les mieux classés à la clôture de la campagne seront récompensés. Nature des récompenses et date de clôture annoncées prochainement.
+- Récompenses : les 2 000 membres les mieux classés à la clôture de la campagne, avec au moins 500 points, seront récompensés. La liste reste ouverte au-delà de 2 000 inscrits : le classement se fait sur les points. Nature des récompenses et date de clôture annoncées prochainement.
 - KRISMA Map : carte des commerces de proximité proposés et soutenus par les membres, ville par ville. Statuts : proposé, validé, contacté, partenaire confirmé, cashback actif.
 
 ## Pages
@@ -35,4 +35,4 @@ Informations clés (novembre 2026) :
 
 ## English summary
 
-KRISMA is a fintech in preparation for international students and the African diaspora in Europe: a European account with IBAN, a payment card, transfers between Europe and Africa, and up to 5% cashback at partner local shops (KRISMA Partners). Not launched yet; planned price €4.99/month with the first 3 months free. A waitlist is open at https://www.krisma.io/waitlist: members earn points (+170 sign-up, +50 per referral, +20 per verified shop, +5 per vote) and the top 2,000 at the end of the campaign will be rewarded.
+KRISMA is a fintech in preparation for international students and the African diaspora in Europe: a European account with IBAN, a payment card, transfers between Europe and Africa, and up to 5% cashback at partner local shops (KRISMA Partners). Not launched yet; planned price €4.99/month with the first 3 months free. A waitlist is open at https://www.krisma.io/waitlist: members earn points (+170 sign-up, +50 per referral, +20 per verified shop, +5 per vote) and the top 2,000 with at least 500 points at the end of the campaign will be rewarded.

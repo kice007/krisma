@@ -11,16 +11,24 @@ const PAGE = 20
 
 const MEDALS = ['#fd8030', '#6b6b6b', '#a16207']
 const TOP = 2000
+const MIN = 500
 
 // Bandeau sombre (style des e-mails) : ma position et le top 3.
 function Banner({ rows, me, d, t, lang }) {
   const b = t.board
   const top3 = rows.slice(0, 3)
   const rank = me ? Number(me.rank) : null
-  const threshold = Number(d?.top?.threshold || 0)
+  // Récompensé = dans le top 2 000 ET au moins 500 pts (migration 20).
+  const min = Number(d?.top?.min_points || MIN)
+  const threshold = Math.max(Number(d?.top?.threshold || 0), min)
+  const cutoff = Number(d?.top?.cutoff || 0)
   const members = Number(d?.top?.members || 0)
-  const inside = rank != null && rank <= TOP
-  const ratio = rank == null ? 0 : inside ? Math.max(0.12, members > TOP ? 1 - rank / TOP : 1 - rank / Math.max(members, 1) * 0.5) : Math.min(1, Number(me.points) / Math.max(threshold, 1))
+  const points = me ? Number(me.points) : 0
+  const enough = points >= min
+  const inTop = rank != null && rank <= TOP
+  const inside = inTop && enough
+  const ratio = rank == null ? 0 : inside ? Math.max(0.12, members > TOP ? 1 - rank / TOP : 1 - rank / Math.max(members, 1) * 0.5) : Math.min(1, points / Math.max(threshold, 1))
+  const status = inside ? b.inside(fmt(TOP - rank, lang)) : enough ? b.missing(fmt(Math.max(cutoff + 1 - points, 1), lang)) : b.missingMin(fmt(min - points, lang))
   return (
     <section className="relative grid gap-6 overflow-hidden rounded-[28px] bg-noir p-6 text-white lg:grid-cols-[1fr_440px] lg:items-center lg:gap-12 lg:px-10 lg:py-9">
       <img src="/img/waitlist/panneau.webp" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-fill opacity-90" />
@@ -42,7 +50,7 @@ function Banner({ rows, me, d, t, lang }) {
                 <span className="absolute inset-y-0 left-0 rounded-full bg-marque" style={{ width: `${Math.round(ratio * 100)}%` }} />
               </span>
               <span className="flex flex-wrap justify-between gap-x-4 gap-y-1 font-body text-[14px]">
-                <span className="font-medium">{inside ? b.inside(fmt(TOP - rank, lang)) : b.missing(fmt(Math.max(threshold - Number(me.points) + 1, 1), lang))}</span>
+                <span className="font-medium">{status}</span>
                 {threshold > 0 && <span className="text-white/70">{b.threshold(fmt(threshold, lang))}</span>}
               </span>
             </div>
