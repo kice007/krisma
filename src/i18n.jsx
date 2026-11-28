@@ -35,6 +35,15 @@ export const translations = {
       lead: "Un compte européen, une carte pour vos dépenses, des transferts entre l'Europe et l'Afrique et des avantages chez nos partenaires.",
       rest: 'KRISMA propose une nouvelle manière de gérer votre argent, où que la vie vous mène.',
     },
+    film: {
+      label: 'Film de présentation de KRISMA',
+      eyebrow: 'Le film · 1 min',
+      title: 'Découvrez KRISMA en une minute.',
+      play: 'Lire le film',
+      pause: 'Mettre le film en pause',
+      soundOn: 'Activer le son',
+      soundOff: 'Couper le son',
+    },
     parcours: {
       title: ['Une solution pour chaque étape', 'de votre parcours'],
       sub: 'KRISMA commence avec les étudiants et la diaspora africaine, et ambitionne de servir à terme les voyageurs.',
@@ -165,6 +174,15 @@ export const translations = {
     presentation: {
       lead: 'A European account, a card for your spending, transfers between Europe and Africa, and rewards with our partners.',
       rest: 'KRISMA is building a new way to manage your money, wherever life takes you.',
+    },
+    film: {
+      label: 'KRISMA launch film',
+      eyebrow: 'The film · 1 min',
+      title: 'Discover KRISMA in one minute.',
+      play: 'Play the film',
+      pause: 'Pause the film',
+      soundOn: 'Turn sound on',
+      soundOff: 'Mute',
     },
     parcours: {
       title: ['A solution for every step', 'of your journey'],

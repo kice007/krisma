@@ -2,6 +2,7 @@ import { MotionConfig } from 'framer-motion'
 import Nav from './components/Nav'
 import Hero from './sections/Hero'
 import Presentation from './sections/Presentation'
+import Film from './sections/Film'
 import Parcours from './sections/Parcours'
 import Bento from './sections/Bento'
 import PartnersCard from './sections/PartnersCard'
@@ -20,6 +21,7 @@ export default function App() {
         <main>
           <Hero />
           <Presentation />
+          <Film />
           <Parcours />
           <Bento />
           <PartnersCard />
