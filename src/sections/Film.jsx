@@ -8,8 +8,8 @@ import { useLang } from '../i18n'
 // le son d'un clic : le film repart alors du début. La légende s'efface pendant la
 // lecture pour ne pas couvrir les sous-titres incrustés dans le film.
 // La source n'est posée qu'à l'approche de la section, pour ne pas peser sur le chargement.
-const SRC = { large: '/video/krisma-film-1080.mp4', small: '/video/krisma-film-720.mp4' }
-const POSTER = { large: '/video/krisma-film-affiche.webp', small: '/video/krisma-film-affiche-720.webp' }
+const SRC = { large: '/video/krisma-film-v8-1080.mp4', small: '/video/krisma-film-v8-720.mp4' }
+const POSTER = { large: '/video/krisma-film-v8-affiche.webp', small: '/video/krisma-film-v8-affiche-720.webp' }
 
 function PlayIcon({ className }) {
   return (
@@ -167,10 +167,11 @@ export default function Film() {
             type="button"
             onClick={toggleSound}
             aria-pressed={!muted}
-            className="absolute right-3 top-3 flex items-center gap-2 rounded-full bg-white/15 px-3 py-2 font-body text-[13px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white/25 lg:bottom-12 lg:right-12 lg:top-auto lg:px-4 lg:py-2.5 lg:text-[14px]"
+            aria-label={muted ? t.film.soundOn : t.film.soundOff}
+            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center gap-2 rounded-full bg-white/15 font-body font-medium text-white backdrop-blur-md transition-colors hover:bg-white/25 lg:bottom-12 lg:right-12 lg:top-auto lg:h-auto lg:w-auto lg:px-4 lg:py-2.5 lg:text-[14px]"
           >
-            <SoundIcon muted={muted} className="h-4 w-4 lg:h-5 lg:w-5" />
-            {muted ? t.film.soundOn : t.film.soundOff}
+            <SoundIcon muted={muted} className="h-5 w-5" />
+            <span className="hidden lg:inline" aria-hidden="true">{muted ? t.film.soundOn : t.film.soundOff}</span>
           </button>
         </div>
 
