@@ -194,7 +194,12 @@ const tied = board.filter((r) => r.points === 170);
 ok(tied.length === 3 && new Set(tied.map((r) => Number(r.rank))).size === 3, "ex æquo : chacun a son propre rang");
 ok(tied.map((r) => r.pseudo).join(",") === "Promo T.,Fatou S.,Zaneb E.", "à points égaux, le premier validé passe devant");
 const top = await rpc(null, "get_top_threshold", { p_size: 3 });
-ok(top.eligible === 3, `top 3 strict → ${top.eligible} membres retenus`);
+ok(top.in_top === 3, `top 3 strict → ${top.in_top} membres dans le top`);
+const rich = board.slice(0, 3).filter((r) => r.points >= 500).length;
+ok(top.eligible === rich && top.min_points === 500, `récompensés = top 3 avec 500 pts ou plus → ${top.eligible}`);
+ok(top.threshold === Math.max(500, top.cutoff), `seuil affiché = max(500, ${top.cutoff}) → ${top.threshold}`);
+const full = await rpc(null, "get_top_threshold", { p_size: 1000 });
+ok(full.cutoff === 0 && full.threshold === 500, "top pas encore plein : seuil = 500 pts");
 ok(!("email" in board[0]), "le classement public n'expose pas d'e-mail");
 
 console.log("\n9. Sécurité (RLS et droits)");
@@ -334,9 +339,15 @@ ok((await rpc(yao, "my_staff_role")) === null, "retrait d'un membre de l'équipe
 await expectError(as(A, "select * from public.admin_export_members()"), "forbidden", "export des membres refusé hors équipe");
 const exportRows = await as(D, "select * from public.admin_export_members()");
 ok(exportRows.length >= 4 && exportRows.some((x) => x.situation === "employee"), "export des membres avec réponses");
+// Un membre passe à 500 pts ou plus (7 parrainages fictifs) pour tester le minimum
+await db.exec(`insert into public.point_events (user_id, kind, source_id, points, status, awarded_at)
+  select '${A}', 'referral', gen_random_uuid(), 50, 'awarded', now() from generate_series(1, 7)`);
+const rankAll = await as(D, "select * from public.admin_export_ranking(1000)");
+const allRanks = (await db.query("select rank, points from public.member_ranking order by rank")).rows;
+const expected = allRanks.filter((r) => r.points >= 500).length;
+ok(expected >= 1 && rankAll.length === expected && rankAll.every((r) => r.points >= 500), `export final : seulement les membres à 500 pts ou plus (${rankAll.length} sur ${allRanks.length})`);
 const rankRows = await as(D, "select * from public.admin_export_ranking(2)");
-ok(rankRows.length >= 2 && rankRows.every((r) => r.points >= rankRows[rankRows.length - 1].points), "classement final avec les ex æquo");
-await expectError(as(null, "select public.admin_list_team()"), "permission denied", "fonctions admin fermées aux visiteurs");
+ok(rankRows.length <= 2 && rankRows.every((r) => Number(r.rank) <= 2 && r.points >= 500), "export final : top 2 ET 500 pts, sans ex æquo en plus");await expectError(as(null, "select public.admin_list_team()"), "permission denied", "fonctions admin fermées aux visiteurs");
 
 console.log("\n17. File d'e-mails (migration 11)");
 const svc = async (sql, params = []) => {

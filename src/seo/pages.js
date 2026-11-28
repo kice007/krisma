@@ -34,14 +34,14 @@ export const PAGES = [
     image: '/og/og-waitlist.png',
     priority: '0.9',
     fr: {
-      title: 'Liste d’attente KRISMA — Les 2 000 premiers seront récompensés',
+      title: 'Liste d’attente KRISMA — Le top 2 000 sera récompensé',
       description:
-        'Inscris-toi en 2 minutes sur la liste d’attente KRISMA, gagne des points (+170 à l’inscription, +50 par parrainage, +20 par commerce, +5 par vote) et entre dans le top 2 000 récompensé.',
+        'Inscris-toi en 2 minutes sur la liste d’attente KRISMA, gagne des points (+170 à l’inscription, +50 par parrainage, +20 par commerce, +5 par vote) et entre dans le top 2 000 récompensé (500 pts minimum).',
     },
     en: {
-      title: 'KRISMA waitlist — The first 2,000 will be rewarded',
+      title: 'KRISMA waitlist — The top 2,000 will be rewarded',
       description:
-        'Join the KRISMA waitlist in 2 minutes, earn points (+170 on sign-up, +50 per referral, +20 per shop, +5 per vote) and reach the rewarded top 2,000.',
+        'Join the KRISMA waitlist in 2 minutes, earn points (+170 on sign-up, +50 per referral, +20 per shop, +5 per vote) and reach the rewarded top 2,000 (500 pts minimum).',
     },
   },
   {
@@ -65,11 +65,11 @@ export const PAGES = [
     priority: '0.6',
     fr: {
       title: 'Classement de la liste d’attente KRISMA',
-      description: 'Le classement en direct des membres de la liste d’attente KRISMA. Les 2 000 premiers à la clôture de la campagne seront récompensés.',
+      description: 'Le classement en direct des membres de la liste d’attente KRISMA. Le top 2 000 à la clôture de la campagne, avec au moins 500 points, sera récompensé.',
     },
     en: {
       title: 'KRISMA waitlist leaderboard',
-      description: 'The live leaderboard of KRISMA waitlist members. The top 2,000 when the campaign closes will be rewarded.',
+      description: 'The live leaderboard of KRISMA waitlist members. The top 2,000 with at least 500 points when the campaign closes will be rewarded.',
     },
   },
   {

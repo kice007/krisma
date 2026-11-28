@@ -74,9 +74,14 @@ function PointsCard({ d, t, lang }) {
 }
 
 function RankCard({ d, t, lang }) {
+  // Récompensé = dans le top 2 000 ET au moins 500 pts (migration 20).
   const top = d.top || {}
-  const threshold = top.threshold || 0
-  const inside = d.rank != null && (top.members <= 2000 || d.points >= threshold)
+  const min = top.min_points || 500
+  const threshold = Math.max(top.threshold || 0, min)
+  const enough = d.points >= min
+  const inTop = d.rank != null && d.rank <= (top.size || 2000)
+  const inside = inTop && enough
+  const gap = !enough ? min - d.points : Math.max((top.cutoff || 0) + 1 - d.points, 1)
   const scale = Math.max(d.points, threshold, 1) * 1.35
   const delta = d.rank_week_ago != null && d.rank != null ? d.rank_week_ago - d.rank : 0
   return (
@@ -99,7 +104,7 @@ function RankCard({ d, t, lang }) {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-body text-[14px]">
         <span>{t.dash.threshold(fmt(threshold, lang))}</span>
         <span className={`flex items-center gap-1 font-semibold ${inside ? 'text-vert' : 'text-[#c2410c]'}`}>
-          {inside ? t.dash.inside : t.dash.missing(fmt(threshold - d.points, lang))}
+          {inside ? t.dash.inside : enough ? t.dash.missing(fmt(gap, lang)) : t.dash.missingMin(fmt(gap, lang))}
           {inside && <Check size={15} />}
         </span>
       </div>
