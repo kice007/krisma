@@ -26,21 +26,9 @@ export const ABOUT = {
       "En commençant par l'Afrique et l'Europe, nous construisons un écosystème financier qui rapproche les individus, renforce les liens entre les communautés et favorise le dynamisme de l'économie locale.",
       "Nous croyons en un modèle dans lequel la réussite des uns contribue à celle des autres. Notre ambition est de bâtir une nouvelle génération de services financiers, capable d'accompagner chacun, où qu'il soit et où que ses projets le mènent.",
     ],
-    slogan: 'Further, Together!',
+    slogan: 'Plus loin, toujours ensemble !',
     photo: (name) => `Portrait de ${name}`,
     linkedin: (name) => `Profil LinkedIn de ${name} (nouvel onglet)`,
-    mission: {
-      title: 'Une finance plus accessible, plus avantageuse et sans frontières.',
-      pillars: [
-        ['Mobilité financière', "Des services qui vous suivent, où que vous soyez, entre l'Europe et l'Afrique."],
-        ["Pouvoir d'achat", 'Du cashback dans les commerces où vous dépensez déjà votre argent.'],
-        ['Commerces de proximité', "Le réseau KRISMA Partners, pour faire vivre l'économie locale."],
-      ],
-    },
-    origin: {
-      title: "En commençant par l'Afrique et l'Europe.",
-      items: ['Rapprocher les individus', 'Renforcer les liens entre les communautés', "Favoriser le dynamisme de l'économie locale"],
-    },
   },
   en: {
     title: 'Beyond borders, at the heart of everyday life.',
@@ -50,20 +38,8 @@ export const ABOUT = {
       'Starting with Africa and Europe, we are building a financial ecosystem that brings people closer, strengthens the ties between communities and boosts the local economy.',
       'We believe in a model where everyone’s success contributes to the success of others. Our ambition is to build a new generation of financial services, able to support everyone, wherever they are and wherever their plans take them.',
     ],
-    slogan: 'Further, Together!',
+    slogan: 'Further, together!',
     photo: (name) => `Portrait of ${name}`,
     linkedin: (name) => `${name}’s LinkedIn profile (new tab)`,
-    mission: {
-      title: 'Finance that is more accessible, more rewarding and borderless.',
-      pillars: [
-        ['Financial mobility', 'Services that follow you wherever you are, between Europe and Africa.'],
-        ['Purchasing power', 'Cashback at the shops where you already spend your money.'],
-        ['Local shops', 'The KRISMA Partners network, to keep the local economy alive.'],
-      ],
-    },
-    origin: {
-      title: 'Starting with Africa and Europe.',
-      items: ['Bringing people closer', 'Strengthening the ties between communities', 'Boosting the local economy'],
-    },
   },
 }

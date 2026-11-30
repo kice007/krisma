@@ -88,10 +88,6 @@ const CONTENT = {
       <h1>${esc(ab.title)}</h1>
       ${ab.story.map((p) => `<p>${esc(p)}</p>`).join('')}
       <p><strong>${esc(ab.slogan)}</strong></p>
-      <h2>${esc(ab.mission.title)}</h2>
-      ${list(ab.mission.pillars.map(([t, d]) => `${t} : ${d}`))}
-      <h2>${esc(ab.origin.title)}</h2>
-      ${list(ab.origin.items)}
       <h2>Les fondateurs</h2>
       <ul>${FOUNDERS.map((f) => `<li>${esc(f.name)}, ${esc(f.role.fr)} — <a href="${f.linkedin}">LinkedIn</a></li>`).join('')}</ul>
       ${link('/waitlist', 'Rejoindre la liste d’attente KRISMA')}`,
