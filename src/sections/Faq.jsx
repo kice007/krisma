@@ -37,31 +37,21 @@ function Row({ item, open, onToggle, delay }) {
   )
 }
 
-function All({ label, className }) {
-  return (
-    <a href="#faq" className={`items-center gap-2 font-body text-[15px] font-semibold text-noir ${className}`}>
-      {label}
-    </a>
-  )
-}
-
 export default function Faq() {
-  const { t, lang } = useLang()
-  const f = { ...HOME_FAQ[lang], all: t.faq.all }
+  const { lang } = useLang()
+  const f = HOME_FAQ[lang]
   const [open, setOpen] = useState(null)
   return (
     <section id="faq" className="bg-clair px-5 py-16 lg:px-10 lg:py-[120px] xl:px-[100px]">
       <div className="mx-auto max-w-[1240px]">
-        <Reveal className="flex items-end justify-between">
+        <Reveal>
           <h2 className="font-display text-[34px] font-semibold leading-[1.08] tracking-[-1.2px] text-noir lg:text-[52px] lg:leading-[1.06] lg:tracking-[-2px]">{f.title}</h2>
-          <All label={f.all} className="hidden lg:flex" />
         </Reveal>
         <div className="mt-[26px] flex flex-col gap-2.5 lg:mt-8 lg:gap-3">
           {f.items.map((it, i) => (
             <Row key={i} item={it} open={open === i} onToggle={() => setOpen(open === i ? null : i)} delay={i * 0.07} />
           ))}
         </div>
-        <All label={f.all} className="mt-5 flex lg:hidden" />
       </div>
     </section>
   )

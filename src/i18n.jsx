@@ -104,9 +104,6 @@ export const translations = {
       ],
     },
     photoAlt: 'Des membres de la diaspora africaine et maghrébine dans une rue parisienne',
-    faq: {
-      all: 'Voir toutes les questions',
-    },
     waitlist: {
       title: 'Soyez parmi les premiers.',
       text: "Rejoignez la liste d'attente et participez à la construction de votre future expérience financière.",
@@ -233,9 +230,6 @@ export const translations = {
     },
 
     photoAlt: 'Members of the African and North African diaspora on a Paris street',
-    faq: {
-      all: 'See all questions',
-    },
     waitlist: {
       title: 'Be among the first.',
       text: 'Join the waitlist and help shape your future financial experience.',
