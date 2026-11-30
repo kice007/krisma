@@ -5,7 +5,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { LANDING_FAQ, PAGES, SITE } from '../src/seo/pages.js'
+import { PAGES, SITE } from '../src/seo/pages.js'
+import { HOME_FAQ, WAITLIST_FAQ, faqPlain } from '../src/data/faq.js'
 import { HOME } from '../src/waitlist/homeText.js'
 import { MTEXT } from '../src/member/text.js'
 import { LEGAL } from '../src/legal/text.js'
@@ -17,10 +18,10 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8')
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const strip = (s) => String(s).replace(/<[^>]+>/g, '')
 const list = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
-const faqHtml = (items) => `<h2>Questions fréquentes</h2>${items.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`
-const faqLd = (items) => ({
+const faqHtml = (f) => `<h2>${esc(f.title)}</h2>${f.items.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(faqPlain(a))}</p>`).join('')}`
+const faqLd = (f) => ({
   '@type': 'FAQPage',
-  mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })),
+  mainEntity: f.items.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(faqPlain(a)) } })),
 })
 const link = (href, label) => `<p><a href="${href}">${esc(label)}</a></p>`
 
@@ -55,9 +56,9 @@ const CONTENT = {
       ])}
       <h2>Offre envisagée</h2>
       <p>4,99 € par mois, avec les 3 premiers mois gratuits.</p>
-      ${faqHtml(LANDING_FAQ.fr)}
+      ${faqHtml(HOME_FAQ.fr)}
       ${link('/waitlist', 'Rejoindre la liste d’attente KRISMA')}`,
-    ld: [faqLd(LANDING_FAQ.fr)],
+    ld: [faqLd(HOME_FAQ.fr)],
   },
   '/waitlist': {
     html: `
@@ -76,9 +77,9 @@ const CONTENT = {
       <p>${esc(h.rewards.text)}</p>
       <h2>${esc(h.map.title)}</h2>
       <p>${esc(h.map.text)}</p>
-      ${faqHtml(h.faq.items)}
+      ${faqHtml(WAITLIST_FAQ.fr)}
       ${link('/waitlist/inscription', h.hero.start)}`,
-    ld: [faqLd(h.faq.items)],
+    ld: [faqLd(WAITLIST_FAQ.fr)],
   },
   '/carte': {
     html: `

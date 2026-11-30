@@ -10,6 +10,8 @@ import { CardMarks } from '../components/CardMark'
 import { LangSwitch } from '../components/Nav'
 import { useViewport } from '../components/useStage'
 import { useLang } from '../i18n'
+import FaqAnswer from '../components/FaqAnswer'
+import { WAITLIST_FAQ } from '../data/faq'
 import { rpc } from '../lib/supabase'
 import LiveAvatars from '../components/LiveAvatars'
 import { ago, fmtNumber, usePublicStats } from '../lib/publicStats'
@@ -225,7 +227,7 @@ function RulesSection({ t, lang }) {
 }
 
 function Faq({ f }) {
-  const [open, setOpen] = useState(0)
+  const [open, setOpen] = useState(null)
   return (
     <section id="faq" className="scroll-mt-24 bg-clair px-5 py-16 lg:px-10 lg:py-24 xl:px-[120px]">
       <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-16">
@@ -252,7 +254,7 @@ function Faq({ f }) {
                   <AnimatePresence initial={false}>
                     {on && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} className="overflow-hidden">
-                        <p className="px-5 pb-6 font-body text-[14px] leading-[1.6] text-gris lg:px-[26px] lg:text-[15px]">{a}</p>
+                        <FaqAnswer blocks={a} className="px-5 pb-6 text-[14px] leading-[1.6] lg:px-[26px] lg:text-[15px]" />
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -890,7 +892,7 @@ export default function Home() {
         <Rewards t={h.rewards} start={h.hero.start} signupHref={signupHref} />
         <MapSection t={h.map} lang={lang} />
         <RulesSection t={h.rules} lang={lang} />
-        <Faq f={h.faq} />
+        <Faq f={WAITLIST_FAQ[lang]} />
         <section className="px-5 py-20 text-center lg:py-28">
           <Reveal className="mx-auto flex max-w-[720px] flex-col items-center gap-5">
             <H2 className="lg:text-[56px]">{h.final.title}</H2>

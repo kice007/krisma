@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown } from '../components/icons'
+import { Minus, Plus } from '../components/icons'
+import FaqAnswer from '../components/FaqAnswer'
 import Reveal, { EASE } from '../components/Reveal'
 import { useLang } from '../i18n'
+import { HOME_FAQ } from '../data/faq'
 
 function Row({ item, open, onToggle, delay }) {
   return (
@@ -14,8 +16,8 @@ function Row({ item, open, onToggle, delay }) {
           onClick={onToggle}
           className="flex min-h-[58px] w-full cursor-pointer items-center justify-between gap-3 px-[18px] py-[18px] text-left font-body text-[16px] font-semibold leading-[1.35] text-noir lg:min-h-[76px] lg:px-7 lg:text-[18px] lg:font-medium"
         >
-          {item.q}
-          <ChevronDown className={`h-5 w-5 shrink-0 text-gris lg:h-[22px] lg:w-[22px] transition-transform duration-500 ${open ? 'rotate-180' : ''}`} />
+          {item[0]}
+          {open ? <Minus className="h-5 w-5 shrink-0 text-gris lg:h-[22px] lg:w-[22px]" /> : <Plus className="h-5 w-5 shrink-0 text-gris lg:h-[22px] lg:w-[22px]" />}
         </button>
         <AnimatePresence initial={false}>
           {open && (
@@ -26,7 +28,7 @@ function Row({ item, open, onToggle, delay }) {
               transition={{ duration: 0.45, ease: EASE }}
               className="overflow-hidden"
             >
-              <p className="max-w-[880px] px-[18px] pb-5 font-body text-[15px] leading-[1.55] text-gris lg:px-7 lg:pb-7 lg:text-[16px]">{item.a}</p>
+              <FaqAnswer blocks={item[1]} className="max-w-[880px] px-[18px] pb-5 text-[15px] leading-[1.55] lg:px-7 lg:pb-7 lg:text-[16px]" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -44,8 +46,8 @@ function All({ label, className }) {
 }
 
 export default function Faq() {
-  const { t } = useLang()
-  const f = t.faq
+  const { t, lang } = useLang()
+  const f = { ...HOME_FAQ[lang], all: t.faq.all }
   const [open, setOpen] = useState(null)
   return (
     <section id="faq" className="bg-clair px-5 py-16 lg:px-10 lg:py-[120px] xl:px-[100px]">
