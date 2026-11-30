@@ -81,6 +81,7 @@ const fr = {
     },
     pay: {
       label: 'Serais-tu prêt(e) à payer 4,99 € par mois pour les services KRISMA (compte, carte, transferts et avantages partenaires) ?',
+      // « maybe » n'est plus proposé dans le formulaire (Questionnaire.jsx, PAY_RETIRED) ; gardé pour les anciennes réponses.
       options: [['yes', 'Oui'], ['maybe', 'Peut-être, selon les avantages'], ['no', 'Non']],
       note: 'Les transferts sont facturés séparément. Le cashback dépend des commerces partenaires éligibles.',
     },
@@ -275,6 +276,7 @@ const en = {
     },
     pay: {
       label: 'Would you pay €4.99 a month for KRISMA services (account, card, transfers and partner rewards)?',
+      // « maybe » n'est plus proposé dans le formulaire (Questionnaire.jsx, PAY_RETIRED) ; gardé pour les anciennes réponses.
       options: [['yes', 'Yes'], ['maybe', 'Maybe, depending on the rewards'], ['no', 'No']],
       note: 'Transfers are charged separately. Cashback depends on eligible partner shops.',
     },
