@@ -9,7 +9,7 @@ export const translations = {
         { label: 'Fonctionnalités', href: '#fonctionnalites' },
         { label: 'Pour qui ?', href: '#parcours' },
         { label: 'Partenaires', href: '#partenaires' },
-        { label: 'Équipe', href: '#equipe' },
+        { label: 'À propos', href: '/a-propos' },
         { label: 'FAQ', href: '#faq' },
       ],
       cta: "Rejoindre la liste d'attente",
@@ -104,11 +104,6 @@ export const translations = {
       ],
     },
     photoAlt: 'Des membres de la diaspora africaine et maghrébine dans une rue parisienne',
-    team: {
-      title: 'Le premier cercle',
-      text: 'Fondée par des membres de la diaspora africaine',
-      roles: ['CEO & co-fondateur', 'CTO & co-fondateur'],
-    },
     faq: {
       all: 'Voir toutes les questions',
     },
@@ -124,7 +119,7 @@ export const translations = {
       tagline: ['Plus loin.', 'Toujours ensemble.'],
       columns: [
         { h: 'Produit', links: ['Fonctionnalités', 'Pour qui ?', 'KRISMA Partners', 'Tarifs (en étude)'], href: ['#fonctionnalites', '#parcours', '#partenaires', '#fonctionnalites'] },
-        { h: 'Entreprise', links: ['Carrières', 'Investisseurs', 'Devenir partenaire'], href: ['#', '#', '#partenaires'] },
+        { h: 'Entreprise', links: ['À propos de KRISMA', 'Carrières', 'Investisseurs', 'Devenir partenaire'], href: ['/a-propos', '#', '#', '#partenaires'] },
         { h: 'Ressources', links: ['FAQ', "Centre d'aide", 'Blog (à venir)', 'Contact'], href: ['#faq', '#', '#', '#contact'] },
       ],
       legalTitle: 'Légal',
@@ -142,7 +137,7 @@ export const translations = {
         { label: 'Features', href: '#fonctionnalites' },
         { label: "Who it's for", href: '#parcours' },
         { label: 'Partners', href: '#partenaires' },
-        { label: 'Team', href: '#equipe' },
+        { label: 'About', href: '/a-propos' },
         { label: 'FAQ', href: '#faq' },
       ],
       cta: 'Join the waitlist',
@@ -238,11 +233,6 @@ export const translations = {
     },
 
     photoAlt: 'Members of the African and North African diaspora on a Paris street',
-    team: {
-      title: 'The inner circle',
-      text: 'Founded by members of the African diaspora',
-      roles: ['CEO & co-founder', 'CTO & co-founder'],
-    },
     faq: {
       all: 'See all questions',
     },
@@ -258,7 +248,7 @@ export const translations = {
       tagline: ['Further.', 'Always together.'],
       columns: [
         { h: 'Product', links: ['Features', "Who it's for", 'KRISMA Partners', 'Pricing (under review)'], href: ['#fonctionnalites', '#parcours', '#partenaires', '#fonctionnalites'] },
-        { h: 'Company', links: ['Careers', 'Investors', 'Become a partner'], href: ['#', '#', '#partenaires'] },
+        { h: 'Company', links: ['About KRISMA', 'Careers', 'Investors', 'Become a partner'], href: ['/a-propos', '#', '#', '#partenaires'] },
         { h: 'Resources', links: ['FAQ', 'Help centre', 'Blog (coming soon)', 'Contact'], href: ['#faq', '#', '#', '#contact'] },
       ],
       legalTitle: 'Legal',

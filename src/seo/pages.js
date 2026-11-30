@@ -45,6 +45,21 @@ export const PAGES = [
     },
   },
   {
+    path: '/a-propos',
+    image: '/og/og-landing.png',
+    priority: '0.8',
+    fr: {
+      title: 'À propos de KRISMA — Au-delà des frontières, au cœur du quotidien',
+      description:
+        'La mission de KRISMA : rendre la finance plus accessible, plus avantageuse et sans frontières, en commençant par l’Afrique et l’Europe. Découvrez notre histoire et nos fondateurs, Christian et Ivan Ehouman.',
+    },
+    en: {
+      title: 'About KRISMA — Beyond borders, at the heart of everyday life',
+      description:
+        'KRISMA’s mission: make finance more accessible, more rewarding and borderless, starting with Africa and Europe. Discover our story and our founders, Christian and Ivan Ehouman.',
+    },
+  },
+  {
     path: '/carte',
     image: '/og/og-waitlist.png',
     priority: '0.7',

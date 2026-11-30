@@ -5,6 +5,10 @@
       "destination": "/waitlist/index.html"
     },
     {
+      "source": "/a-propos",
+      "destination": "/a-propos/index.html"
+    },
+    {
       "source": "/carte",
       "destination": "/carte/index.html"
     },

@@ -1,16 +1,32 @@
+import { Link, useLocation } from 'react-router-dom'
 import { LangSwitch } from '../components/Nav'
 import Reveal from '../components/Reveal'
 import { Socials } from '../components/Socials'
 import { useLang } from '../i18n'
+
+// Les liens internes (« /a-propos », « /#faq » hors de l'accueil) passent par le routeur.
+function FooterLink({ href = '#', className, children }) {
+  const { pathname } = useLocation()
+  const target = href.startsWith('#') && href.length > 1 && pathname !== '/' ? `/${href}` : href
+  return target.startsWith('/') ? (
+    <Link to={target} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <a href={target} className={className}>
+      {children}
+    </a>
+  )
+}
 
 function Column({ title, links, href, delay }) {
   return (
     <Reveal delay={delay} y={24} className="flex flex-col gap-2.5 lg:gap-3">
       <h3 className="font-body text-[16px] font-semibold text-noir">{title}</h3>
       {links.map((l, i) => (
-        <a key={l} href={href?.[i] ?? '#'} className="w-fit whitespace-nowrap font-body text-[15px] text-gris hover:text-noir">
+        <FooterLink key={l} href={href?.[i] ?? '#'} className="w-fit whitespace-nowrap font-body text-[15px] text-gris hover:text-noir">
           {l}
-        </a>
+        </FooterLink>
       ))}
     </Reveal>
   )
@@ -49,9 +65,9 @@ export default function Footer() {
           <div className="flex items-center gap-5">
             <div className="hidden gap-5 lg:flex">
               {f.legal.map((l, i) => (
-                <a key={l} href={f.legalHref[i]} className="font-body text-[14px] text-gris hover:text-noir">
+                <FooterLink key={l} href={f.legalHref[i]} className="font-body text-[14px] text-gris hover:text-noir">
                   {l}
-                </a>
+                </FooterLink>
               ))}
             </div>
             <LangSwitch up />

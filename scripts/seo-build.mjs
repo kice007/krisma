@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PAGES, SITE } from '../src/seo/pages.js'
 import { HOME_FAQ, WAITLIST_FAQ, faqPlain } from '../src/data/faq.js'
+import { ABOUT, FOUNDERS } from '../src/about/text.js'
 import { HOME } from '../src/waitlist/homeText.js'
 import { MTEXT } from '../src/member/text.js'
 import { LEGAL } from '../src/legal/text.js'
@@ -38,6 +39,7 @@ function legalHtml(doc) {
 }
 
 const h = HOME.fr
+const ab = ABOUT.fr
 const rules = MTEXT.fr.rules
 
 // Contenu texte de chaque page (FR, langue par défaut du site).
@@ -80,6 +82,33 @@ const CONTENT = {
       ${faqHtml(WAITLIST_FAQ.fr)}
       ${link('/waitlist/inscription', h.hero.start)}`,
     ld: [faqLd(WAITLIST_FAQ.fr)],
+  },
+  '/a-propos': {
+    html: `
+      <h1>${esc(ab.title)}</h1>
+      ${ab.story.map((p) => `<p>${esc(p)}</p>`).join('')}
+      <p><strong>${esc(ab.slogan)}</strong></p>
+      <h2>${esc(ab.mission.title)}</h2>
+      ${list(ab.mission.pillars.map(([t, d]) => `${t} : ${d}`))}
+      <h2>${esc(ab.origin.title)}</h2>
+      ${list(ab.origin.items)}
+      <h2>Les fondateurs</h2>
+      <ul>${FOUNDERS.map((f) => `<li>${esc(f.name)}, ${esc(f.role.fr)} — <a href="${f.linkedin}">LinkedIn</a></li>`).join('')}</ul>
+      ${link('/waitlist', 'Rejoindre la liste d’attente KRISMA')}`,
+    ld: [
+      {
+        '@type': 'AboutPage',
+        name: ab.title,
+        url: SITE.url + '/a-propos',
+        about: {
+          '@type': 'Organization',
+          name: SITE.name,
+          url: SITE.url,
+          slogan: ab.slogan,
+          founder: FOUNDERS.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.role.fr, sameAs: f.linkedin })),
+        },
+      },
+    ],
   },
   '/carte': {
     html: `
