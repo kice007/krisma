@@ -135,18 +135,6 @@ const fr = {
     sub: "Gratuite, sans obligation d'achat, ouverte à partir de 16 ans. Voici l'essentiel.",
     full: 'Lire le règlement complet',
   },
-  faq: {
-    eyebrow: 'FAQ',
-    title: 'Questions fréquentes.',
-    items: [
-      ['Est-ce que KRISMA est déjà disponible ?', 'Pas encore. KRISMA est en préparation : la liste d’attente permet de construire la communauté et de mesurer la demande avant le lancement. Tu seras parmi les premiers prévenus.'],
-      ['Comment sont attribués les points ?', '+170 quand ton inscription est validée (questionnaire terminé et e-mail vérifié), +50 pour chaque proche qui valide son inscription avec ton lien, +20 pour chaque commerce proposé dont l’équipe a vérifié l’existence, +5 pour chaque vote pour un commerce de ta ville.'],
-      ['Mes réponses au questionnaire influencent-elles mes points ?', 'Non. Toutes les réponses se valent : elles nous aident à construire KRISMA, mais elles ne changent ni tes points ni ton classement.'],
-      ["Que se passe-t-il en cas d'égalité au classement ?", 'À points égaux, le membre inscrit le plus tôt passe devant.'],
-      ['Puis-je encore être récompensé après le 2 000e inscrit ?', 'Oui. La liste reste ouverte et le classement se fait sur les points, pas sur l’ordre d’inscription : tu peux t’inscrire après le 2 000e et entrer dans le top 2 000. Pour être récompensé, il faut aussi avoir au moins 500 points à la clôture.'],
-      ['Mon nom et mes données sont-ils publics ?', 'Le classement et la liste des derniers inscrits affichent seulement ton prénom et l’initiale de ton nom (par exemple « Awa K. »), avec ta ville et tes points dans le classement. Ton nom complet, ton e-mail et tes réponses au questionnaire ne sont jamais publics.'],
-    ],
-  },
   final: {
     title: 'Prêt·e à prendre ta place ?',
     sub: "L'inscription prend 2 minutes. Tes 170 premiers points t'attendent.",
@@ -297,18 +285,6 @@ const en = {
     title: 'The campaign rules.',
     sub: 'Free, no purchase required, open to anyone aged 16 and over. Here are the essentials.',
     full: 'Read the full rules',
-  },
-  faq: {
-    eyebrow: 'FAQ',
-    title: 'Frequently asked questions.',
-    items: [
-      ['Is KRISMA already available?', 'Not yet. KRISMA is in preparation: the waitlist helps us build the community and measure demand before launch. You will be among the first to know.'],
-      ['How are points awarded?', '+170 when your sign-up is confirmed (questionnaire done and email verified), +50 for each friend who confirms their sign-up with your link, +20 for each shop you suggest once the team has checked it exists, +5 for each vote for a shop in your city.'],
-      ['Do my questionnaire answers affect my points?', 'No. Every answer counts the same: they help us build KRISMA but never change your points or your rank.'],
-      ['What happens in case of a tie?', 'When points are tied, whoever signed up first ranks higher.'],
-      ['Can I still be rewarded after the 2,000th sign-up?', 'Yes. The list stays open and the leaderboard is based on points, not on sign-up order: you can join after the 2,000th member and still reach the top 2,000. To be rewarded you also need at least 500 points when the campaign closes.'],
-      ['Are my name and data public?', 'The leaderboard and the latest sign-ups only show your first name and the initial of your last name (for example "Awa K."), with your city and points on the leaderboard. Your full name, email address and questionnaire answers are never public.'],
-    ],
   },
   final: {
     title: 'Ready to claim your place?',

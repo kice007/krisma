@@ -12405,7 +12405,7 @@
     {
       "type": "frame",
       "id": "OtrUN",
-      "x": 3809,
+      "x": 3774,
       "y": 0,
       "name": "Landing KRISMA — V2 mobile",
       "clip": true,
@@ -95108,6 +95108,1034 @@
               "fontFamily": "$font-body",
               "fontSize": 14,
               "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "g02RjX",
+      "x": 4909,
+      "y": 0,
+      "name": "Section À propos — desktop 1440",
+      "width": 1440,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "gap": 72,
+      "padding": [
+        120,
+        100
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "frame",
+          "id": "YANJO",
+          "name": "En-tête",
+          "width": 1000,
+          "layout": "vertical",
+          "gap": 18,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "o5D8R4",
+              "name": "Surtitre",
+              "fill": "$v2-orange",
+              "content": "À PROPOS DE KRISMA",
+              "fontFamily": "$font-body",
+              "fontSize": 13,
+              "fontWeight": "600",
+              "letterSpacing": 1.4
+            },
+            {
+              "type": "text",
+              "id": "hoOb2",
+              "name": "H2",
+              "fill": "$v2-noir",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Au-delà des frontières, au cœur du quotidien.",
+              "lineHeight": 1.06,
+              "textAlign": "center",
+              "fontFamily": "$font-display",
+              "fontSize": 52,
+              "fontWeight": "600",
+              "letterSpacing": -2
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "lipTP",
+          "name": "Corps",
+          "width": "fill_container",
+          "gap": 56,
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Zg2gR",
+              "name": "Texte",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "xPnr6",
+                  "name": "Paragraphe 1",
+                  "fill": "$v2-noir",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "KRISMA est né d'une conviction : les services financiers doivent s'adapter à la vie des individus, à leur mobilité, à leurs aspirations et à leurs habitudes du quotidien, et non l'inverse.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "eueV6",
+                  "name": "Paragraphe 2",
+                  "fill": "$v2-gris",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Notre mission est de rendre la finance plus accessible, plus avantageuse et sans frontières, en facilitant la mobilité financière, en améliorant le pouvoir d'achat de nos utilisateurs et en contribuant au développement des commerces de proximité.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "P0ZbR",
+                  "name": "Paragraphe 3",
+                  "fill": "$v2-gris",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "En commençant par l'Afrique et l'Europe, nous construisons un écosystème financier qui rapproche les individus, renforce les liens entre les communautés et favorise le dynamisme de l'économie locale.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "p9GNX",
+                  "name": "Paragraphe 4",
+                  "fill": "$v2-gris",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Nous croyons en un modèle dans lequel la réussite des uns contribue à celle des autres. Notre ambition est de bâtir une nouvelle génération de services financiers, capable d'accompagner chacun, où qu'il soit et où que ses projets le mènent.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "zDCEa",
+                  "name": "Slogan",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": [
+                    12,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "YQqGZ",
+                      "name": "Trait",
+                      "width": 48,
+                      "height": 3,
+                      "fill": "$v2-orange",
+                      "cornerRadius": 2
+                    },
+                    {
+                      "type": "text",
+                      "id": "c562O",
+                      "name": "Further, Together!",
+                      "fill": "$v2-noir",
+                      "content": "Further, Together!",
+                      "fontFamily": "$font-display",
+                      "fontSize": 34,
+                      "fontWeight": "600",
+                      "letterSpacing": -1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "JHxwj",
+              "name": "Fondateurs",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J3QUc",
+                  "name": "Christian Ehouman",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SGLG6",
+                      "name": "Photo 2:3",
+                      "clip": true,
+                      "width": 300,
+                      "height": 450,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/v2/equipe-christian-carre.jpg",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 20
+                    },
+                    {
+                      "type": "frame",
+                      "id": "agonn",
+                      "name": "Légende",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "LNA3O",
+                          "name": "Nom et fonction",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tjNDr",
+                              "name": "Nom",
+                              "fill": "$v2-noir",
+                              "content": "Christian Ehouman",
+                              "fontFamily": "$font-display",
+                              "fontSize": 22,
+                              "fontWeight": "600",
+                              "letterSpacing": -0.4
+                            },
+                            {
+                              "type": "text",
+                              "id": "EHkNE",
+                              "name": "Fonction",
+                              "fill": "$v2-gris",
+                              "content": "CEO & co-fondateur",
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nDKjQ",
+                          "name": "LinkedIn",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 20,
+                          "stroke": "$v2-ligne",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "ytoEh",
+                              "name": "linkedin",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$v2-noir"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "x5TES",
+                  "name": "Ivan Ehouman",
+                  "width": 300,
+                  "layout": "vertical",
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "mQNzy",
+                      "name": "Photo 2:3",
+                      "clip": true,
+                      "width": 300,
+                      "height": 450,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/v2/equipe-ivan-carre.jpg",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 20
+                    },
+                    {
+                      "type": "frame",
+                      "id": "j6TTT",
+                      "name": "Légende",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "NRhTk",
+                          "name": "Nom et fonction",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hKslb",
+                              "name": "Nom",
+                              "fill": "$v2-noir",
+                              "content": "Ivan Ehouman",
+                              "fontFamily": "$font-display",
+                              "fontSize": 22,
+                              "fontWeight": "600",
+                              "letterSpacing": -0.4
+                            },
+                            {
+                              "type": "text",
+                              "id": "OLzd7",
+                              "name": "Fonction",
+                              "fill": "$v2-gris",
+                              "content": "CTO & co-fondateur",
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "U6VHKP",
+                          "name": "LinkedIn",
+                          "width": 40,
+                          "height": 40,
+                          "cornerRadius": 20,
+                          "stroke": "$v2-ligne",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "wNtZR",
+                              "name": "linkedin",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$v2-noir"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "WQth6",
+      "x": 6469,
+      "y": 0,
+      "name": "Section À propos — mobile 390",
+      "width": 390,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "gap": 28,
+      "padding": [
+        64,
+        20
+      ],
+      "children": [
+        {
+          "type": "frame",
+          "id": "pjN1Y",
+          "name": "En-tête",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "Rdj8Z",
+              "name": "Surtitre",
+              "fill": "$v2-orange",
+              "content": "À PROPOS DE KRISMA",
+              "fontFamily": "$font-body",
+              "fontSize": 12,
+              "fontWeight": "600",
+              "letterSpacing": 1.3
+            },
+            {
+              "type": "text",
+              "id": "Xi1g7",
+              "name": "H2",
+              "fill": "$v2-noir",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Au-delà des frontières, au cœur du quotidien.",
+              "lineHeight": 1.1,
+              "textAlign": "center",
+              "fontFamily": "$font-display",
+              "fontSize": 32,
+              "fontWeight": "600",
+              "letterSpacing": -1
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "y4SHC",
+          "name": "Texte",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "er0Mr",
+              "name": "Paragraphe 1",
+              "fill": "$v2-noir",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "KRISMA est né d'une conviction : les services financiers doivent s'adapter à la vie des individus, à leur mobilité, à leurs aspirations et à leurs habitudes du quotidien, et non l'inverse.",
+              "lineHeight": 1.6,
+              "fontFamily": "$font-body",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "O2LbBo",
+              "name": "Paragraphe 2",
+              "fill": "$v2-gris",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Notre mission est de rendre la finance plus accessible, plus avantageuse et sans frontières, en facilitant la mobilité financière, en améliorant le pouvoir d'achat de nos utilisateurs et en contribuant au développement des commerces de proximité.",
+              "lineHeight": 1.6,
+              "fontFamily": "$font-body",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "Fi103",
+              "name": "Paragraphe 3",
+              "fill": "$v2-gris",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "En commençant par l'Afrique et l'Europe, nous construisons un écosystème financier qui rapproche les individus, renforce les liens entre les communautés et favorise le dynamisme de l'économie locale.",
+              "lineHeight": 1.6,
+              "fontFamily": "$font-body",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "J8JzQi",
+              "name": "Paragraphe 4",
+              "fill": "$v2-gris",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Nous croyons en un modèle dans lequel la réussite des uns contribue à celle des autres. Notre ambition est de bâtir une nouvelle génération de services financiers, capable d'accompagner chacun, où qu'il soit et où que ses projets le mènent.",
+              "lineHeight": 1.6,
+              "fontFamily": "$font-body",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "xAkYn",
+          "name": "Slogan",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ApOcJ",
+              "name": "Trait",
+              "width": 40,
+              "height": 3,
+              "fill": "$v2-orange",
+              "cornerRadius": 2
+            },
+            {
+              "type": "text",
+              "id": "xDao2",
+              "name": "Further, Together!",
+              "fill": "$v2-noir",
+              "content": "Further, Together!",
+              "fontFamily": "$font-display",
+              "fontSize": 28,
+              "fontWeight": "600",
+              "letterSpacing": -0.8
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "F3dYjv",
+          "name": "Fondateurs",
+          "width": "fill_container",
+          "gap": 12,
+          "padding": [
+            12,
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "G88sd",
+              "name": "Christian Ehouman",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cHahT",
+                  "name": "Photo 2:3",
+                  "clip": true,
+                  "width": 169,
+                  "height": 254,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/v2/equipe-christian-carre.jpg",
+                    "mode": "cover"
+                  },
+                  "cornerRadius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "FoXli",
+                  "name": "Nom",
+                  "fill": "$v2-noir",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Christian Ehouman",
+                  "fontFamily": "$font-display",
+                  "fontSize": 17,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.3
+                },
+                {
+                  "type": "frame",
+                  "id": "APgyp",
+                  "name": "Fonction + LinkedIn",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "f8UtAt",
+                      "name": "Fonction",
+                      "fill": "$v2-gris",
+                      "content": "CEO & co-fondateur",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sE3GZ",
+                      "name": "LinkedIn",
+                      "width": 32,
+                      "height": 32,
+                      "cornerRadius": 16,
+                      "stroke": "$v2-ligne",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "YC515",
+                          "name": "linkedin",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "linkedin",
+                          "library": "lucide",
+                          "fill": "$v2-noir"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ctcmE",
+              "name": "Ivan Ehouman",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "UPDxU",
+                  "name": "Photo 2:3",
+                  "clip": true,
+                  "width": 169,
+                  "height": 254,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/v2/equipe-ivan-carre.jpg",
+                    "mode": "cover"
+                  },
+                  "cornerRadius": 16
+                },
+                {
+                  "type": "text",
+                  "id": "g1U4Di",
+                  "name": "Nom",
+                  "fill": "$v2-noir",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Ivan Ehouman",
+                  "fontFamily": "$font-display",
+                  "fontSize": 17,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.3
+                },
+                {
+                  "type": "frame",
+                  "id": "OC2Vp",
+                  "name": "Fonction + LinkedIn",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "P7gqD9",
+                      "name": "Fonction",
+                      "fill": "$v2-gris",
+                      "content": "CTO & co-fondateur",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "k1HDr",
+                      "name": "LinkedIn",
+                      "width": 32,
+                      "height": 32,
+                      "cornerRadius": 16,
+                      "stroke": "$v2-ligne",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "w6sM3",
+                          "name": "linkedin",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "linkedin",
+                          "library": "lucide",
+                          "fill": "$v2-noir"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "isvkT",
+      "x": 4909,
+      "y": 1240,
+      "name": "À propos — menu, pied de page et ordre",
+      "width": 1440,
+      "fill": "$v2-gris-clair",
+      "layout": "vertical",
+      "gap": 40,
+      "padding": 64,
+      "children": [
+        {
+          "type": "frame",
+          "id": "cBD2l",
+          "name": "Menu",
+          "layout": "vertical",
+          "gap": 14,
+          "children": [
+            {
+              "type": "text",
+              "id": "wHag7",
+              "name": "Légende",
+              "fill": "$v2-gris",
+              "content": "MENU PRINCIPAL · « ÉQUIPE » DEVIENT « À PROPOS » (#about, défilement fluide)",
+              "fontFamily": "$font-body",
+              "fontSize": 13,
+              "fontWeight": "600",
+              "letterSpacing": 1.2
+            },
+            {
+              "type": "frame",
+              "id": "MTdVK",
+              "name": "Barre",
+              "fill": "#FFFFFF",
+              "cornerRadius": 40,
+              "gap": 28,
+              "padding": [
+                18,
+                32
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BJpee",
+                  "name": "Accueil",
+                  "fill": "$v2-noir",
+                  "content": "Accueil",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "V9oI8N",
+                  "name": "Fonctionnalités",
+                  "fill": "$v2-noir",
+                  "content": "Fonctionnalités",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "CA09g",
+                  "name": "Pour qui ?",
+                  "fill": "$v2-noir",
+                  "content": "Pour qui ?",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "utTIi",
+                  "name": "Partenaires",
+                  "fill": "$v2-noir",
+                  "content": "Partenaires",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "u9cZg0",
+                  "name": "À propos",
+                  "fill": "$v2-orange",
+                  "content": "À propos",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "e2ywTz",
+                  "name": "FAQ",
+                  "fill": "$v2-noir",
+                  "content": "FAQ",
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "m5lGe",
+          "name": "Bas",
+          "gap": 64,
+          "children": [
+            {
+              "type": "frame",
+              "id": "N9tALD",
+              "name": "Pied de page",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "b8i5G",
+                  "name": "Légende",
+                  "fill": "$v2-gris",
+                  "content": "PIED DE PAGE · COLONNE ENTREPRISE",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "frame",
+                  "id": "TkHZm",
+                  "name": "Entreprise",
+                  "width": 320,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 20,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": 28,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ciPIg",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "content": "Entreprise",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Z05A9",
+                      "name": "À propos de KRISMA",
+                      "fill": "$v2-orange",
+                      "content": "À propos de KRISMA",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "X2mfR",
+                      "name": "Carrières",
+                      "fill": "$v2-gris",
+                      "content": "Carrières",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DQJFN",
+                      "name": "Investisseurs",
+                      "fill": "$v2-gris",
+                      "content": "Investisseurs",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "aDyDd",
+                      "name": "Devenir partenaire",
+                      "fill": "$v2-gris",
+                      "content": "Devenir partenaire",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wnhxs",
+              "name": "Ordre",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "QRERV",
+                  "name": "Légende",
+                  "fill": "$v2-gris",
+                  "content": "ORDRE DE LA PAGE D'ACCUEIL",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "frame",
+                  "id": "okiRT",
+                  "name": "Liste",
+                  "width": 560,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 20,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 28,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "g0BKri",
+                      "name": "Hero",
+                      "fill": "$v2-noir",
+                      "content": "1. Hero",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "IEfDd",
+                      "name": "Présentation",
+                      "fill": "$v2-noir",
+                      "content": "2. Présentation",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DsCvG",
+                      "name": "Film de lancement",
+                      "fill": "$v2-noir",
+                      "content": "3. Film de lancement",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Zk7yO",
+                      "name": "Parcours (pour qui ?)",
+                      "fill": "$v2-noir",
+                      "content": "4. Parcours (pour qui ?)",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "hXMCs",
+                      "name": "Fonctionnalités",
+                      "fill": "$v2-noir",
+                      "content": "5. Fonctionnalités",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "T1zGgo",
+                      "name": "KRISMA Partners",
+                      "fill": "$v2-noir",
+                      "content": "6. KRISMA Partners",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "cnnTG",
+                      "name": "Avantages",
+                      "fill": "$v2-noir",
+                      "content": "7. Avantages",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "bhYxH",
+                      "name": "Photo marque",
+                      "fill": "$v2-noir",
+                      "content": "8. Photo marque",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZxWAx",
+                      "name": "À propos de KRISMA  ← nouveau, remplace « Le premier cercle »",
+                      "fill": "$v2-orange",
+                      "content": "9. À propos de KRISMA  ← nouveau, remplace « Le premier cercle »",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "KV6Fu",
+                      "name": "FAQ",
+                      "fill": "$v2-noir",
+                      "content": "10. FAQ",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "WGwWF",
+                      "name": "Liste d'attente",
+                      "fill": "$v2-noir",
+                      "content": "11. Liste d'attente",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ei7Sx",
+                      "name": "Pied de page",
+                      "fill": "$v2-noir",
+                      "content": "12. Pied de page",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }

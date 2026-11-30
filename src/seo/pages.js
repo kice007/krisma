@@ -132,18 +132,4 @@ export function pageFor(pathname) {
   return { ...PAGES[0], index: true }
 }
 
-// FAQ de la landing (même contenu que la section FAQ de src/i18n.jsx).
-export const LANDING_FAQ = {
-  fr: [
-    ['Quand KRISMA sera-t-il disponible ?', "KRISMA est en préparation et les services présentés ne sont pas encore disponibles. Rejoignez la liste d'attente pour être prévenu du lancement."],
-    ['Comment pourrai-je ouvrir un compte ?', "Les modalités d'ouverture seront précisées avant le lancement. Les inscrits à la liste d'attente seront informés en premier."],
-    ['KRISMA est-elle une banque ?', 'KRISMA est une fintech en phase de développement. Nous avançons avec des partenaires réglementés pour proposer une solution fiable, sécurisée et conforme.'],
-    ['Combien coûtera KRISMA ?', "L'offre envisagée est de 4,99 € par mois, avec 3 premiers mois gratuits."],
-  ],
-  en: [
-    ['When will KRISMA be available?', 'KRISMA is in preparation and the services shown are not available yet. Join the waitlist to hear about the launch.'],
-    ['How will I open an account?', 'Account opening details will be shared before launch. People on the waitlist will be told first.'],
-    ['Is KRISMA a bank?', 'KRISMA is a fintech in development. We are working with regulated partners to offer a reliable, secure and compliant solution.'],
-    ['How much will KRISMA cost?', 'The planned offer is €4.99 per month, with the first 3 months free.'],
-  ],
-}
+// FAQ de la landing et de la liste d'attente : voir src/data/faq.js.
