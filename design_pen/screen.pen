@@ -95297,7 +95297,7 @@
                       "fill": {
                         "type": "image",
                         "enabled": true,
-                        "url": "images/v2/equipe-christian-carre.jpg",
+                        "url": "images/v2/equipe-christian-prod.png",
                         "mode": "cover"
                       },
                       "cornerRadius": 20
@@ -95333,7 +95333,7 @@
                               "id": "EHkNE",
                               "name": "Fonction",
                               "fill": "$v2-gris",
-                              "content": "CEO & co-fondateur",
+                              "content": "CEO & fondateur",
                               "fontFamily": "$font-body",
                               "fontSize": 15,
                               "fontWeight": "normal"
@@ -95386,7 +95386,7 @@
                       "fill": {
                         "type": "image",
                         "enabled": true,
-                        "url": "images/v2/equipe-ivan-carre.jpg",
+                        "url": "images/v2/equipe-ivan-prod.png",
                         "mode": "cover"
                       },
                       "cornerRadius": 20
@@ -95638,7 +95638,7 @@
                   "fill": {
                     "type": "image",
                     "enabled": true,
-                    "url": "images/v2/equipe-christian-carre.jpg",
+                    "url": "images/v2/equipe-christian-prod.png",
                     "mode": "cover"
                   },
                   "cornerRadius": 16
@@ -95669,7 +95669,7 @@
                       "id": "f8UtAt",
                       "name": "Fonction",
                       "fill": "$v2-gris",
-                      "content": "CEO & co-fondateur",
+                      "content": "CEO & fondateur",
                       "fontFamily": "$font-body",
                       "fontSize": 13,
                       "fontWeight": "normal"
@@ -95720,7 +95720,7 @@
                   "fill": {
                     "type": "image",
                     "enabled": true,
-                    "url": "images/v2/equipe-ivan-carre.jpg",
+                    "url": "images/v2/equipe-ivan-prod.png",
                     "mode": "cover"
                   },
                   "cornerRadius": 16
@@ -96132,6 +96132,3303 @@
                       "fontFamily": "$font-body",
                       "fontSize": 15,
                       "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "Bnrcc",
+      "x": 4909,
+      "y": 2100,
+      "name": "Page À propos — desktop 1440",
+      "clip": true,
+      "width": 1440,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "DnnDv",
+          "name": "Hero",
+          "width": "fill_container",
+          "fill": "#F1F1F1",
+          "layout": "vertical",
+          "padding": [
+            28,
+            100,
+            0,
+            100
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Q3ckFE",
+              "name": "Nav flottante",
+              "width": 1122,
+              "height": 68,
+              "fill": "#FFFFFF",
+              "cornerRadius": 999,
+              "gap": 20,
+              "padding": [
+                0,
+                10,
+                0,
+                24
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "xaEu9",
+                  "name": "Logo KRISMA",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "Z1g6An",
+                      "name": "K",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/logo-k-ink.png",
+                        "mode": "contain"
+                      },
+                      "width": 20,
+                      "height": 25
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bUFJs",
+                  "name": "Liens",
+                  "gap": 26,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "u3nJkJ",
+                      "name": "Accueil",
+                      "fill": "$v2-noir",
+                      "content": "Accueil",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "GIYUH",
+                      "name": "Fonctionnalités",
+                      "fill": "$v2-noir",
+                      "content": "Fonctionnalités",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xnJud",
+                      "name": "Pour qui ?",
+                      "fill": "$v2-noir",
+                      "content": "Pour qui ?",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DkJub",
+                      "name": "Partenaires",
+                      "fill": "$v2-noir",
+                      "content": "Partenaires",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "V3DbfL",
+                      "x": 400,
+                      "y": 0,
+                      "name": "Notre avancement",
+                      "enabled": false,
+                      "fill": "$v2-noir",
+                      "content": "Notre avancement",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SmYgk",
+                      "name": "Équipe",
+                      "fill": "$v2-orange",
+                      "content": "À propos",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Imrqi",
+                      "name": "FAQ",
+                      "fill": "$v2-noir",
+                      "content": "FAQ",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dEx04",
+                  "name": "Actions",
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cLckp",
+                      "name": "Langue",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ccB3T",
+                          "name": "FR",
+                          "fill": "$v2-noir",
+                          "content": "FR",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "j8igy",
+                          "name": "Chevron",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "$v2-noir"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pIP86",
+                      "name": "Bouton Rejoindre la liste d'attente",
+                      "height": 48,
+                      "fill": "$v2-orange",
+                      "cornerRadius": 999,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        20
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PVi0U",
+                          "name": "Libellé",
+                          "fill": "$white",
+                          "content": "Rejoindre la liste d'attente",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "riyPK",
+              "name": "Texte hero",
+              "width": 980,
+              "layout": "vertical",
+              "gap": 24,
+              "padding": [
+                120,
+                0,
+                96,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "L3KF7",
+                  "name": "Surtitre",
+                  "fill": "$v2-orange",
+                  "content": "À PROPOS DE KRISMA",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.4
+                },
+                {
+                  "type": "text",
+                  "id": "CyVUp",
+                  "name": "H1",
+                  "fill": "$v2-noir",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Au-delà des frontières, au cœur du quotidien.",
+                  "lineHeight": 1.02,
+                  "textAlign": "center",
+                  "fontFamily": "$font-display",
+                  "fontSize": 80,
+                  "fontWeight": "600",
+                  "letterSpacing": -3.2
+                },
+                {
+                  "type": "text",
+                  "id": "g98i1x",
+                  "name": "Chapô",
+                  "fill": "$v2-gris",
+                  "textGrowth": "fixed-width",
+                  "width": 760,
+                  "content": "KRISMA est né d'une conviction : les services financiers doivent s'adapter à la vie des individus, à leur mobilité, à leurs aspirations et à leurs habitudes du quotidien, et non l'inverse.",
+                  "lineHeight": 1.55,
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "m9GPhH",
+          "name": "Photo",
+          "width": "fill_container",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 180,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "#F1F1F1",
+                "position": 0
+              },
+              {
+                "color": "#F1F1F1",
+                "position": 0.5
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 0.5
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 1
+              }
+            ]
+          },
+          "padding": [
+            0,
+            100
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "kzJz6",
+              "name": "Photo marque",
+              "clip": true,
+              "width": "fill_container",
+              "height": 560,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/v2/photo-diaspora-buste.jpg",
+                "mode": "cover"
+              },
+              "cornerRadius": 36
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Wh0zs",
+          "name": "Mission",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "gap": 64,
+          "padding": [
+            140,
+            100,
+            120,
+            100
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "FLJHR",
+              "name": "Haut",
+              "width": "fill_container",
+              "gap": 80,
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "BMB4h",
+                  "name": "Titre",
+                  "width": 560,
+                  "layout": "vertical",
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xOXKB",
+                      "name": "Surtitre",
+                      "fill": "$v2-orange",
+                      "content": "NOTRE MISSION",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "600",
+                      "letterSpacing": 1.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "rZV2u",
+                      "name": "H2",
+                      "fill": "$v2-noir",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Une finance plus accessible, plus avantageuse et sans frontières.",
+                      "lineHeight": 1.06,
+                      "fontFamily": "$font-display",
+                      "fontSize": 48,
+                      "fontWeight": "600",
+                      "letterSpacing": -1.8
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "KLU1t",
+                  "name": "Texte",
+                  "fill": "$v2-gris",
+                  "textGrowth": "fixed-width",
+                  "width": 560,
+                  "content": "Notre mission est de rendre la finance plus accessible, plus avantageuse et sans frontières, en facilitant la mobilité financière, en améliorant le pouvoir d'achat de nos utilisateurs et en contribuant au développement des commerces de proximité.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": 20,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "JjFzm",
+              "name": "Piliers",
+              "width": "fill_container",
+              "gap": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "WlkVR",
+                  "name": "Mobilité financière",
+                  "width": "fill_container",
+                  "fill": "$v2-gris-clair",
+                  "cornerRadius": 24,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "g9TkD9",
+                      "name": "Pastille",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 24,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "dUElY",
+                          "name": "globe",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "globe",
+                          "library": "lucide",
+                          "fill": "$v2-orange"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "SYLKi",
+                      "name": "Espace",
+                      "width": 10,
+                      "height": 28
+                    },
+                    {
+                      "type": "text",
+                      "id": "PuOnC",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "content": "Mobilité financière",
+                      "fontFamily": "$font-display",
+                      "fontSize": 24,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.6
+                    },
+                    {
+                      "type": "text",
+                      "id": "Wiy1A",
+                      "name": "Texte",
+                      "fill": "$v2-gris",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Des services qui vous suivent, où que vous soyez, entre l'Europe et l'Afrique.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "VgWaq",
+                  "name": "Pouvoir d'achat",
+                  "width": "fill_container",
+                  "fill": "$v2-gris-clair",
+                  "cornerRadius": 24,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "W2Dn51",
+                      "name": "Pastille",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 24,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "yjYtf",
+                          "name": "wallet",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "wallet",
+                          "library": "lucide",
+                          "fill": "$v2-orange"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "WO0w8",
+                      "name": "Espace",
+                      "width": 10,
+                      "height": 28
+                    },
+                    {
+                      "type": "text",
+                      "id": "Njluk",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "content": "Pouvoir d'achat",
+                      "fontFamily": "$font-display",
+                      "fontSize": 24,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.6
+                    },
+                    {
+                      "type": "text",
+                      "id": "hs41i",
+                      "name": "Texte",
+                      "fill": "$v2-gris",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Du cashback dans les commerces où vous dépensez déjà votre argent.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "VRwAs",
+                  "name": "Commerces de proximité",
+                  "width": "fill_container",
+                  "fill": "$v2-gris-clair",
+                  "cornerRadius": 24,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "h6rUt",
+                      "name": "Pastille",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 24,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "n4mUhs",
+                          "name": "store",
+                          "width": 22,
+                          "height": 22,
+                          "icon": "store",
+                          "library": "lucide",
+                          "fill": "$v2-orange"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "guawC",
+                      "name": "Espace",
+                      "width": 10,
+                      "height": 28
+                    },
+                    {
+                      "type": "text",
+                      "id": "mjW6B",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "content": "Commerces de proximité",
+                      "fontFamily": "$font-display",
+                      "fontSize": 24,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.6
+                    },
+                    {
+                      "type": "text",
+                      "id": "IiknP",
+                      "name": "Texte",
+                      "fill": "$v2-gris",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Le réseau KRISMA Partners, pour faire vivre l'économie locale.",
+                      "lineHeight": 1.55,
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ff36H",
+          "name": "Afrique et Europe (sombre)",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "padding": [
+            0,
+            100
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "tHAOy",
+              "name": "Carte sombre",
+              "width": "fill_container",
+              "fill": "$v2-noir",
+              "cornerRadius": 36,
+              "gap": 80,
+              "padding": [
+                88,
+                80
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "v3nEi",
+                  "name": "Texte",
+                  "width": 520,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jRabE",
+                      "name": "Surtitre",
+                      "fill": "$v2-orange",
+                      "content": "NOTRE POINT DE DÉPART",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "600",
+                      "letterSpacing": 1.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "KXfGS",
+                      "name": "H2",
+                      "fill": "#FFFFFF",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "En commençant par l'Afrique et l'Europe.",
+                      "lineHeight": 1.06,
+                      "fontFamily": "$font-display",
+                      "fontSize": 48,
+                      "fontWeight": "600",
+                      "letterSpacing": -1.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "U9D5Nd",
+                      "name": "Paragraphe",
+                      "fill": "#FFFFFFB3",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "En commençant par l'Afrique et l'Europe, nous construisons un écosystème financier qui rapproche les individus, renforce les liens entre les communautés et favorise le dynamisme de l'économie locale.",
+                      "lineHeight": 1.6,
+                      "fontFamily": "$font-body",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hZonG",
+                  "name": "Ce que nous construisons",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "q1ttA",
+                      "name": "Rapprocher les individus",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF0F",
+                      "cornerRadius": 20,
+                      "stroke": "#FFFFFF1F",
+                      "strokeWidth": 1,
+                      "gap": 18,
+                      "padding": [
+                        22,
+                        24
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "h9Uyjk",
+                          "name": "Numéro",
+                          "fill": "$v2-orange",
+                          "content": "01",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "N9j7q",
+                          "name": "Texte",
+                          "fill": "#FFFFFF",
+                          "content": "Rapprocher les individus",
+                          "fontFamily": "$font-display",
+                          "fontSize": 20,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sG9uP",
+                      "name": "Renforcer les liens entre les communautés",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF0F",
+                      "cornerRadius": 20,
+                      "stroke": "#FFFFFF1F",
+                      "strokeWidth": 1,
+                      "gap": 18,
+                      "padding": [
+                        22,
+                        24
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rdYIV",
+                          "name": "Numéro",
+                          "fill": "$v2-orange",
+                          "content": "02",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ffenw",
+                          "name": "Texte",
+                          "fill": "#FFFFFF",
+                          "content": "Renforcer les liens entre les communautés",
+                          "fontFamily": "$font-display",
+                          "fontSize": 20,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vyEzv",
+                      "name": "Favoriser le dynamisme de l'économie locale",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF0F",
+                      "cornerRadius": 20,
+                      "stroke": "#FFFFFF1F",
+                      "strokeWidth": 1,
+                      "gap": 18,
+                      "padding": [
+                        22,
+                        24
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "H0Nwq",
+                          "name": "Numéro",
+                          "fill": "$v2-orange",
+                          "content": "03",
+                          "fontFamily": "$font-display",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "F2E2t",
+                          "name": "Texte",
+                          "fill": "#FFFFFF",
+                          "content": "Favoriser le dynamisme de l'économie locale",
+                          "fontFamily": "$font-display",
+                          "fontSize": 20,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "nye7K",
+          "name": "Ambition",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "gap": 28,
+          "padding": [
+            140,
+            100
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "P4M00s",
+              "name": "Surtitre",
+              "fill": "$v2-orange",
+              "content": "NOTRE AMBITION",
+              "fontFamily": "$font-body",
+              "fontSize": 13,
+              "fontWeight": "600",
+              "letterSpacing": 1.4
+            },
+            {
+              "type": "text",
+              "id": "UMwZH",
+              "name": "Citation",
+              "fill": "$v2-noir",
+              "textGrowth": "fixed-width",
+              "width": 1000,
+              "content": "Nous croyons en un modèle dans lequel la réussite des uns contribue à celle des autres. Notre ambition est de bâtir une nouvelle génération de services financiers, capable d'accompagner chacun, où qu'il soit et où que ses projets le mènent.",
+              "lineHeight": 1.3,
+              "textAlign": "center",
+              "fontFamily": "$font-display",
+              "fontSize": 34,
+              "fontWeight": "500",
+              "letterSpacing": -0.8
+            },
+            {
+              "type": "frame",
+              "id": "xdXco",
+              "name": "Trait",
+              "width": 48,
+              "height": 3,
+              "fill": "$v2-orange",
+              "cornerRadius": 2
+            },
+            {
+              "type": "text",
+              "id": "M1fiD",
+              "name": "Further, Together!",
+              "fill": "$v2-orange",
+              "content": "Further, Together!",
+              "fontFamily": "$font-display",
+              "fontSize": 40,
+              "fontWeight": "600",
+              "letterSpacing": -1.2
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Oj5ti",
+          "name": "Fondateurs",
+          "width": "fill_container",
+          "fill": "$v2-gris-clair",
+          "layout": "vertical",
+          "gap": 56,
+          "padding": [
+            120,
+            100
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "vYHWg",
+              "name": "En-tête",
+              "layout": "vertical",
+              "gap": 16,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Tvqi6",
+                  "name": "Surtitre",
+                  "fill": "$v2-orange",
+                  "content": "LES FONDATEURS",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.4
+                },
+                {
+                  "type": "text",
+                  "id": "K5mPE",
+                  "name": "H2",
+                  "fill": "$v2-noir",
+                  "content": "Les visages de KRISMA",
+                  "lineHeight": 1.06,
+                  "fontFamily": "$font-display",
+                  "fontSize": 52,
+                  "fontWeight": "600",
+                  "letterSpacing": -2
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "j2CuBS",
+              "name": "Portraits",
+              "gap": 32,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "YQGI1",
+                  "name": "Christian Ehouman",
+                  "width": 360,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "w4h68",
+                      "name": "Photo 2:3",
+                      "clip": true,
+                      "width": 360,
+                      "height": 540,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/v2/equipe-christian-prod.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 24
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MDlI5",
+                      "name": "Légende",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "GhIS6",
+                          "name": "Nom et fonction",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "As8AR",
+                              "name": "Nom",
+                              "fill": "$v2-noir",
+                              "content": "Christian Ehouman",
+                              "fontFamily": "$font-display",
+                              "fontSize": 24,
+                              "fontWeight": "600",
+                              "letterSpacing": -0.5
+                            },
+                            {
+                              "type": "text",
+                              "id": "N7tx7u",
+                              "name": "Fonction",
+                              "fill": "$v2-gris",
+                              "content": "CEO & fondateur",
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tIf1L",
+                          "name": "LinkedIn",
+                          "width": 44,
+                          "height": 44,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 22,
+                          "stroke": "$v2-ligne",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "mYEAI",
+                              "name": "linkedin",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$v2-noir"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TsjdD",
+                  "name": "Ivan Ehouman",
+                  "width": 360,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aFfz4",
+                      "name": "Photo 2:3",
+                      "clip": true,
+                      "width": 360,
+                      "height": 540,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/v2/equipe-ivan-prod.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 24
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sMAeH",
+                      "name": "Légende",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "r11NZ7",
+                          "name": "Nom et fonction",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "a1QTkQ",
+                              "name": "Nom",
+                              "fill": "$v2-noir",
+                              "content": "Ivan Ehouman",
+                              "fontFamily": "$font-display",
+                              "fontSize": 24,
+                              "fontWeight": "600",
+                              "letterSpacing": -0.5
+                            },
+                            {
+                              "type": "text",
+                              "id": "gHysb",
+                              "name": "Fonction",
+                              "fill": "$v2-gris",
+                              "content": "CTO & co-fondateur",
+                              "fontFamily": "$font-body",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qtI3a",
+                          "name": "LinkedIn",
+                          "width": 44,
+                          "height": 44,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 22,
+                          "stroke": "$v2-ligne",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "rY1Ph",
+                              "name": "linkedin",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$v2-noir"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "a8uRS5",
+          "name": "Liste d'attente (sombre)",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "padding": [
+            120,
+            100,
+            80,
+            100
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "WeNSH",
+              "name": "Bloc sombre",
+              "clip": true,
+              "width": "fill_container",
+              "fill": [
+                "$v2-noir",
+                {
+                  "type": "image",
+                  "enabled": true,
+                  "url": "images/v2/rayons-orange-liste.png",
+                  "mode": "stretch"
+                }
+              ],
+              "cornerRadius": 40,
+              "layout": "vertical",
+              "gap": 18,
+              "padding": [
+                80,
+                48
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "oST8J",
+                  "name": "K",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/logo-k-white.png",
+                    "mode": "contain"
+                  },
+                  "width": 40,
+                  "height": 51
+                },
+                {
+                  "type": "frame",
+                  "id": "XeNFp",
+                  "name": "Espace",
+                  "width": 10,
+                  "height": 10
+                },
+                {
+                  "type": "text",
+                  "id": "Y1bLM",
+                  "name": "H2",
+                  "fill": "#FFFFFF",
+                  "content": "Soyez parmi les premiers.",
+                  "lineHeight": 1.06,
+                  "textAlign": "center",
+                  "fontFamily": "$font-display",
+                  "fontSize": 64,
+                  "fontWeight": "600",
+                  "letterSpacing": -2
+                },
+                {
+                  "type": "text",
+                  "id": "PQw2S",
+                  "name": "Texte",
+                  "fill": "#D4D4D4",
+                  "textGrowth": "fixed-width",
+                  "width": 620,
+                  "content": "Rejoignez la liste d'attente et participez à la construction de votre future expérience financière.",
+                  "lineHeight": 1.55,
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "E3ZFTI",
+                  "name": "Espace",
+                  "width": 10,
+                  "height": 12
+                },
+                {
+                  "type": "frame",
+                  "id": "a5ddp",
+                  "name": "Formulaire",
+                  "width": 640,
+                  "height": 64,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 999,
+                  "padding": [
+                    0,
+                    6,
+                    0,
+                    26
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "V216l",
+                      "name": "Placeholder",
+                      "fill": "$v2-gris",
+                      "content": "Votre adresse e-mail",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XhVeu",
+                      "name": "Bouton Rejoindre la liste d'attente",
+                      "height": 52,
+                      "fill": "$v2-orange",
+                      "cornerRadius": 999,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        24
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iy6Bq",
+                          "name": "Libellé",
+                          "fill": "$bgalt",
+                          "content": "Rejoindre la liste d'attente",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "m6KXq",
+                  "name": "Case à cocher",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 5,
+                      "id": "K3qDY",
+                      "name": "Case",
+                      "fill": "#FFFFFF00",
+                      "width": 20,
+                      "height": 20,
+                      "stroke": "#BDBDBD",
+                      "strokeWidth": 1.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "F4llPk",
+                      "name": "Libellé",
+                      "fill": "#D4D4D4",
+                      "content": "Je souhaite également recevoir des actualités sur KRISMA Partners (commerçants).",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pfqpl",
+          "name": "Pied de page",
+          "width": "fill_container",
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "gap": 44,
+          "padding": [
+            0,
+            100,
+            40,
+            100
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "NSUpi",
+              "name": "Haut",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "g3pKh",
+                  "name": "Marque",
+                  "width": 440,
+                  "layout": "vertical",
+                  "gap": 22,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "NUqRs",
+                      "name": "Logo KRISMA",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "Lgt3W",
+                          "name": "K",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "images/logo-k-ink.png",
+                            "mode": "contain"
+                          },
+                          "width": 24,
+                          "height": 31
+                        },
+                        {
+                          "type": "text",
+                          "id": "q4n3A",
+                          "name": "Wordmark",
+                          "fill": "$v2-noir",
+                          "content": "KRISMA",
+                          "fontFamily": "$font-display",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "I8lC3I",
+                      "name": "Signature",
+                      "fill": "$v2-noir",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Plus loin.\nToujours ensemble.",
+                      "lineHeight": 1.12,
+                      "fontFamily": "$font-display",
+                      "fontSize": 36,
+                      "fontWeight": "600",
+                      "letterSpacing": -1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "nnrPJ",
+                      "name": "Réseaux",
+                      "gap": 16,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "r57QQ",
+                          "name": "linkedin",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "linkedin",
+                          "library": "lucide",
+                          "fill": "$v2-noir"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "fqbnu",
+                          "name": "twitter",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "twitter",
+                          "library": "lucide",
+                          "fill": "$v2-noir"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "VnEyM",
+                          "name": "instagram",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "instagram",
+                          "library": "lucide",
+                          "fill": "$v2-noir"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "qaNbk",
+                          "name": "youtube",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "youtube",
+                          "library": "lucide",
+                          "fill": "$v2-noir"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "u3FOLn",
+                  "name": "Colonnes",
+                  "gap": 72,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "a1Fb7N",
+                      "name": "Produit",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bEvjR",
+                          "name": "Titre",
+                          "fill": "$v2-noir",
+                          "content": "Produit",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Wly35",
+                          "name": "Fonctionnalités",
+                          "fill": "$v2-gris",
+                          "content": "Fonctionnalités",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "L2FFpP",
+                          "name": "Pour qui ?",
+                          "fill": "$v2-gris",
+                          "content": "Pour qui ?",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "vKAag",
+                          "name": "KRISMA Partners",
+                          "fill": "$v2-gris",
+                          "content": "KRISMA Partners",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "WCqeT",
+                          "name": "Tarifs (en étude)",
+                          "fill": "$v2-gris",
+                          "content": "Tarifs (en étude)",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NQw3z",
+                      "name": "Entreprise",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "i28xHg",
+                          "name": "Titre",
+                          "fill": "$v2-noir",
+                          "content": "Entreprise",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "NuXuj",
+                          "name": "Notre avancement",
+                          "fill": "$v2-orange",
+                          "content": "À propos de KRISMA",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "o2Xqb",
+                          "name": "Carrières",
+                          "fill": "$v2-gris",
+                          "content": "Carrières",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "x0OcSp",
+                          "name": "Investisseurs",
+                          "fill": "$v2-gris",
+                          "content": "Investisseurs",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "xuM2W",
+                          "name": "Devenir partenaire",
+                          "fill": "$v2-gris",
+                          "content": "Devenir partenaire",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M93sii",
+                      "name": "Ressources",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "MyO4C",
+                          "name": "Titre",
+                          "fill": "$v2-noir",
+                          "content": "Ressources",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "gI8LO",
+                          "name": "FAQ",
+                          "fill": "$v2-gris",
+                          "content": "FAQ",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "zLeZR",
+                          "name": "Centre d'aide",
+                          "fill": "$v2-gris",
+                          "content": "Centre d'aide",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "y26U7",
+                          "name": "Blog (à venir)",
+                          "fill": "$v2-gris",
+                          "content": "Blog (à venir)",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "K4x2fb",
+                          "name": "Contact",
+                          "fill": "$v2-gris",
+                          "content": "Contact",
+                          "fontFamily": "$font-body",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "sXQEX",
+              "name": "Bas",
+              "width": "fill_container",
+              "stroke": "$v2-ligne",
+              "strokeWidth": {
+                "top": 1
+              },
+              "padding": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "X5o5SD",
+                  "name": "Copyright",
+                  "fill": "$v2-gris",
+                  "content": "© 2026 KRISMA. Tous droits réservés.",
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "VfuUM",
+                  "name": "Légal",
+                  "gap": 20,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "O0gh2O",
+                      "name": "Confidentialité",
+                      "fill": "$v2-gris",
+                      "content": "Confidentialité",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "E1iy2",
+                      "name": "Conditions d'utilisation",
+                      "fill": "$v2-gris",
+                      "content": "Conditions d'utilisation",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lrZaX",
+                      "name": "Mentions légales",
+                      "fill": "$v2-gris",
+                      "content": "Mentions légales",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vYupD",
+                      "name": "Langue",
+                      "gap": 4,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Xb4t8",
+                          "name": "FR",
+                          "fill": "$v2-noir",
+                          "content": "FR",
+                          "fontFamily": "$font-body",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "HjERc",
+                          "name": "Chevron",
+                          "width": 15,
+                          "height": 15,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "$v2-noir"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "WO62J",
+      "x": 6469,
+      "y": 2100,
+      "name": "Page À propos — mobile 390",
+      "clip": true,
+      "width": 390,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "WaLs3",
+          "name": "Hero",
+          "width": "fill_container",
+          "fill": "#F1F1F1",
+          "layout": "vertical",
+          "gap": 56,
+          "padding": [
+            16,
+            20,
+            40,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "mI8No",
+              "name": "Nav mobile",
+              "width": 350,
+              "height": 56,
+              "fill": "#FFFFFF",
+              "cornerRadius": 28,
+              "padding": [
+                0,
+                10,
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "UOWul",
+                  "name": "K",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/logo-k-ink.png",
+                    "mode": "contain"
+                  },
+                  "width": 18,
+                  "height": 23
+                },
+                {
+                  "type": "frame",
+                  "id": "dFkCj",
+                  "name": "Actions",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UkclT",
+                      "name": "FR",
+                      "fill": "$v2-noir",
+                      "content": "FR",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LIKg7",
+                      "name": "Menu",
+                      "width": 40,
+                      "height": 40,
+                      "fill": "$v2-noir",
+                      "cornerRadius": 20,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Wbao6",
+                          "name": "Icône",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "menu",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "mr6Cv",
+              "name": "Texte hero",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "g8GrE",
+                  "name": "Surtitre",
+                  "fill": "$v2-orange",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "À PROPOS DE KRISMA",
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.3
+                },
+                {
+                  "type": "text",
+                  "id": "a9BXur",
+                  "name": "H1",
+                  "fill": "$v2-noir",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Au-delà des frontières, au cœur du quotidien.",
+                  "lineHeight": 1.05,
+                  "textAlign": "center",
+                  "fontFamily": "$font-display",
+                  "fontSize": 40,
+                  "fontWeight": "600",
+                  "letterSpacing": -1.4
+                },
+                {
+                  "type": "text",
+                  "id": "NQun4",
+                  "name": "Chapô",
+                  "fill": "$v2-gris",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "KRISMA est né d'une conviction : les services financiers doivent s'adapter à la vie des individus, à leur mobilité, à leurs aspirations et à leurs habitudes du quotidien, et non l'inverse.",
+                  "lineHeight": 1.55,
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "BIgOO",
+          "name": "Photo",
+          "width": "fill_container",
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 180,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "#F1F1F1",
+                "position": 0
+              },
+              {
+                "color": "#F1F1F1",
+                "position": 0.5
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 0.5
+              },
+              {
+                "color": "#FFFFFF",
+                "position": 1
+              }
+            ]
+          },
+          "padding": [
+            0,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "x1CHza",
+              "name": "Photo marque",
+              "clip": true,
+              "width": "fill_container",
+              "height": 300,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "images/v2/photo-diaspora-buste.jpg",
+                "mode": "cover"
+              },
+              "cornerRadius": 24
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jk4nC",
+          "name": "Mission",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 16,
+          "padding": [
+            72,
+            20,
+            24,
+            20
+          ],
+          "children": [
+            {
+              "type": "text",
+              "id": "nnXzP",
+              "name": "Surtitre",
+              "fill": "$v2-orange",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "NOTRE MISSION",
+              "fontFamily": "$font-body",
+              "fontSize": 12,
+              "fontWeight": "600",
+              "letterSpacing": 1.3
+            },
+            {
+              "type": "text",
+              "id": "Ny1cl",
+              "name": "H2",
+              "fill": "$v2-noir",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Une finance plus accessible, plus avantageuse et sans frontières.",
+              "lineHeight": 1.08,
+              "fontFamily": "$font-display",
+              "fontSize": 30,
+              "fontWeight": "600",
+              "letterSpacing": -1
+            },
+            {
+              "type": "text",
+              "id": "SDRmw",
+              "name": "Texte",
+              "fill": "$v2-gris",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Notre mission est de rendre la finance plus accessible, plus avantageuse et sans frontières, en facilitant la mobilité financière, en améliorant le pouvoir d'achat de nos utilisateurs et en contribuant au développement des commerces de proximité.",
+              "lineHeight": 1.6,
+              "fontFamily": "$font-body",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "N2guPk",
+          "name": "Piliers",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": [
+            12,
+            20,
+            64,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "Mqplz",
+              "name": "Mobilité financière",
+              "width": "fill_container",
+              "fill": "$v2-gris-clair",
+              "cornerRadius": 20,
+              "gap": 16,
+              "padding": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "AaBOd",
+                  "name": "Pastille",
+                  "width": 44,
+                  "height": 44,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 22,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "iZXfx",
+                      "name": "globe",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "globe",
+                      "library": "lucide",
+                      "fill": "$v2-orange"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "KZZhg",
+                  "name": "Texte",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZQXdf",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Mobilité financière",
+                      "fontFamily": "$font-display",
+                      "fontSize": 19,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "i9Q4J",
+                      "name": "Texte",
+                      "fill": "$v2-gris",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Des services qui vous suivent, où que vous soyez, entre l'Europe et l'Afrique.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "M0YiM",
+              "name": "Pouvoir d'achat",
+              "width": "fill_container",
+              "fill": "$v2-gris-clair",
+              "cornerRadius": 20,
+              "gap": 16,
+              "padding": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "QYH9n",
+                  "name": "Pastille",
+                  "width": 44,
+                  "height": 44,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 22,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Q6fJgk",
+                      "name": "wallet",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "wallet",
+                      "library": "lucide",
+                      "fill": "$v2-orange"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ovjQD",
+                  "name": "Texte",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KpwVp",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Pouvoir d'achat",
+                      "fontFamily": "$font-display",
+                      "fontSize": 19,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "JK4p0",
+                      "name": "Texte",
+                      "fill": "$v2-gris",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Du cashback dans les commerces où vous dépensez déjà votre argent.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "BH5RI",
+              "name": "Commerces de proximité",
+              "width": "fill_container",
+              "fill": "$v2-gris-clair",
+              "cornerRadius": 20,
+              "gap": 16,
+              "padding": 20,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "XPsw9",
+                  "name": "Pastille",
+                  "width": 44,
+                  "height": 44,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 22,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "YZJE2",
+                      "name": "store",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "store",
+                      "library": "lucide",
+                      "fill": "$v2-orange"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fCt3K",
+                  "name": "Texte",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nL7Di",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Commerces de proximité",
+                      "fontFamily": "$font-display",
+                      "fontSize": 19,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "bOrzq",
+                      "name": "Texte",
+                      "fill": "$v2-gris",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Le réseau KRISMA Partners, pour faire vivre l'économie locale.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "KSY9g",
+          "name": "Afrique et Europe (sombre)",
+          "width": "fill_container",
+          "padding": [
+            0,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "B6q1k",
+              "name": "Carte sombre",
+              "width": "fill_container",
+              "fill": "$v2-noir",
+              "cornerRadius": 28,
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                40,
+                24
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "N7zIKq",
+                  "name": "Surtitre",
+                  "fill": "$v2-orange",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "NOTRE POINT DE DÉPART",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.3
+                },
+                {
+                  "type": "text",
+                  "id": "W4t43",
+                  "name": "H2",
+                  "fill": "#FFFFFF",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "En commençant par l'Afrique et l'Europe.",
+                  "lineHeight": 1.08,
+                  "fontFamily": "$font-display",
+                  "fontSize": 30,
+                  "fontWeight": "600",
+                  "letterSpacing": -1
+                },
+                {
+                  "type": "text",
+                  "id": "vDbRD",
+                  "name": "Paragraphe",
+                  "fill": "#FFFFFFB3",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "En commençant par l'Afrique et l'Europe, nous construisons un écosystème financier qui rapproche les individus, renforce les liens entre les communautés et favorise le dynamisme de l'économie locale.",
+                  "lineHeight": 1.6,
+                  "fontFamily": "$font-body",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "N3ApLF",
+                  "name": "Rapprocher les individus",
+                  "width": "fill_container",
+                  "fill": "#FFFFFF0F",
+                  "cornerRadius": 16,
+                  "stroke": "#FFFFFF1F",
+                  "strokeWidth": 1,
+                  "gap": 14,
+                  "padding": [
+                    16,
+                    18
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "r8mJeK",
+                      "name": "Numéro",
+                      "fill": "$v2-orange",
+                      "content": "01",
+                      "fontFamily": "$font-display",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "krMbF",
+                      "name": "Texte",
+                      "fill": "#FFFFFF",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Rapprocher les individus",
+                      "lineHeight": 1.3,
+                      "fontFamily": "$font-display",
+                      "fontSize": 16,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Z3bXV",
+                  "name": "Renforcer les liens entre les communautés",
+                  "width": "fill_container",
+                  "fill": "#FFFFFF0F",
+                  "cornerRadius": 16,
+                  "stroke": "#FFFFFF1F",
+                  "strokeWidth": 1,
+                  "gap": 14,
+                  "padding": [
+                    16,
+                    18
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XBZF9",
+                      "name": "Numéro",
+                      "fill": "$v2-orange",
+                      "content": "02",
+                      "fontFamily": "$font-display",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "tOdzJ",
+                      "name": "Texte",
+                      "fill": "#FFFFFF",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Renforcer les liens entre les communautés",
+                      "lineHeight": 1.3,
+                      "fontFamily": "$font-display",
+                      "fontSize": 16,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "P2r1u",
+                  "name": "Favoriser le dynamisme de l'économie locale",
+                  "width": "fill_container",
+                  "fill": "#FFFFFF0F",
+                  "cornerRadius": 16,
+                  "stroke": "#FFFFFF1F",
+                  "strokeWidth": 1,
+                  "gap": 14,
+                  "padding": [
+                    16,
+                    18
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "khzIU",
+                      "name": "Numéro",
+                      "fill": "$v2-orange",
+                      "content": "03",
+                      "fontFamily": "$font-display",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xTGgD",
+                      "name": "Texte",
+                      "fill": "#FFFFFF",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Favoriser le dynamisme de l'économie locale",
+                      "lineHeight": 1.3,
+                      "fontFamily": "$font-display",
+                      "fontSize": 16,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "O54sm",
+          "name": "Ambition",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 20,
+          "padding": [
+            80,
+            20
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "DMuxq",
+              "name": "Surtitre",
+              "fill": "$v2-orange",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "NOTRE AMBITION",
+              "textAlign": "center",
+              "fontFamily": "$font-body",
+              "fontSize": 12,
+              "fontWeight": "600",
+              "letterSpacing": 1.3
+            },
+            {
+              "type": "text",
+              "id": "F61rH1",
+              "name": "Citation",
+              "fill": "$v2-noir",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Nous croyons en un modèle dans lequel la réussite des uns contribue à celle des autres. Notre ambition est de bâtir une nouvelle génération de services financiers, capable d'accompagner chacun, où qu'il soit et où que ses projets le mènent.",
+              "lineHeight": 1.35,
+              "textAlign": "center",
+              "fontFamily": "$font-display",
+              "fontSize": 22,
+              "fontWeight": "500",
+              "letterSpacing": -0.4
+            },
+            {
+              "type": "frame",
+              "id": "j4XUCr",
+              "name": "Trait",
+              "width": 40,
+              "height": 3,
+              "fill": "$v2-orange",
+              "cornerRadius": 2
+            },
+            {
+              "type": "text",
+              "id": "rn27k",
+              "name": "Further, Together!",
+              "fill": "$v2-orange",
+              "content": "Further, Together!",
+              "fontFamily": "$font-display",
+              "fontSize": 28,
+              "fontWeight": "600",
+              "letterSpacing": -0.8
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "BhJDM",
+          "name": "Fondateurs",
+          "width": "fill_container",
+          "fill": "$v2-gris-clair",
+          "layout": "vertical",
+          "gap": 28,
+          "padding": [
+            64,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "F1WQz",
+              "name": "En-tête",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "WsBrZ",
+                  "name": "Surtitre",
+                  "fill": "$v2-orange",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "LES FONDATEURS",
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                  "letterSpacing": 1.3
+                },
+                {
+                  "type": "text",
+                  "id": "mGzWc",
+                  "name": "H2",
+                  "fill": "$v2-noir",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Les visages de KRISMA",
+                  "textAlign": "center",
+                  "fontFamily": "$font-display",
+                  "fontSize": 30,
+                  "fontWeight": "600",
+                  "letterSpacing": -1
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qnuxV",
+              "name": "Portraits",
+              "width": "fill_container",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dPysD",
+                  "name": "Christian Ehouman",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "hBydG",
+                      "name": "Photo 2:3",
+                      "clip": true,
+                      "width": 169,
+                      "height": 254,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/v2/equipe-christian-prod.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 16
+                    },
+                    {
+                      "type": "text",
+                      "id": "wrPlA",
+                      "name": "Nom",
+                      "fill": "$v2-noir",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Christian Ehouman",
+                      "fontFamily": "$font-display",
+                      "fontSize": 17,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.3
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pgGJD",
+                      "name": "Fonction + LinkedIn",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "cLgEi",
+                          "name": "Fonction",
+                          "fill": "$v2-gris",
+                          "content": "CEO & fondateur",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Ic8F3",
+                          "name": "LinkedIn",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 16,
+                          "stroke": "$v2-ligne",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "bqxCj",
+                              "name": "linkedin",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$v2-noir"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yqhtI",
+                  "name": "Ivan Ehouman",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ke3sg",
+                      "name": "Photo 2:3",
+                      "clip": true,
+                      "width": 169,
+                      "height": 254,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "images/v2/equipe-ivan-prod.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 16
+                    },
+                    {
+                      "type": "text",
+                      "id": "d5ntZl",
+                      "name": "Nom",
+                      "fill": "$v2-noir",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Ivan Ehouman",
+                      "fontFamily": "$font-display",
+                      "fontSize": 17,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.3
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bbT4x",
+                      "name": "Fonction + LinkedIn",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "R1sdwb",
+                          "name": "Fonction",
+                          "fill": "$v2-gris",
+                          "content": "CTO & co-fondateur",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "IPvqF",
+                          "name": "LinkedIn",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "#FFFFFF",
+                          "cornerRadius": 16,
+                          "stroke": "$v2-ligne",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "ecQL0",
+                              "name": "linkedin",
+                              "width": 15,
+                              "height": 15,
+                              "icon": "linkedin",
+                              "library": "lucide",
+                              "fill": "$v2-noir"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "M9TcFA",
+          "name": "Liste d'attente (sombre)",
+          "width": "fill_container",
+          "layout": "vertical",
+          "padding": [
+            32,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "Pba6c",
+              "name": "Bloc sombre",
+              "clip": true,
+              "width": "fill_container",
+              "height": 540,
+              "fill": [
+                "$v2-noir",
+                {
+                  "type": "image",
+                  "enabled": true,
+                  "url": "images/v2/rayons-mobile-haut.png",
+                  "mode": "stretch"
+                }
+              ],
+              "cornerRadius": 28,
+              "layout": "vertical",
+              "gap": 14,
+              "padding": [
+                36,
+                22
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "JOY6T",
+                  "name": "K",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/logo-k-white.png",
+                    "mode": "contain"
+                  },
+                  "width": 30,
+                  "height": 38
+                },
+                {
+                  "type": "frame",
+                  "id": "WgqI8",
+                  "name": "Espace",
+                  "width": 10,
+                  "height": 6
+                },
+                {
+                  "type": "text",
+                  "id": "fgfVt",
+                  "name": "H2",
+                  "fill": "#FFFFFF",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Soyez parmi les premiers.",
+                  "lineHeight": 1.08,
+                  "textAlign": "center",
+                  "fontFamily": "$font-display",
+                  "fontSize": 40,
+                  "fontWeight": "600",
+                  "letterSpacing": -1.4
+                },
+                {
+                  "type": "text",
+                  "id": "pARm7",
+                  "name": "Texte",
+                  "fill": "#D4D4D4",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Rejoignez la liste d'attente et participez à la construction de votre future expérience financière.",
+                  "lineHeight": 1.5,
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "CqmNg",
+                  "name": "Espace",
+                  "width": 10,
+                  "height": 6
+                },
+                {
+                  "type": "frame",
+                  "id": "B197O5",
+                  "name": "Champ",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 27,
+                  "padding": [
+                    0,
+                    22
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "EFFYQ",
+                      "name": "Libellé",
+                      "fill": "$v2-gris",
+                      "content": "Votre adresse e-mail",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "J0kvC",
+                  "name": "Bouton Rejoindre la liste d'attente",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "$v2-orange",
+                  "cornerRadius": 27,
+                  "gap": 10,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sQ9MG",
+                      "name": "Libellé",
+                      "fill": "#FFFFFF",
+                      "content": "Rejoindre la liste d'attente",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "olwmA",
+                      "x": 244,
+                      "y": 19,
+                      "name": "Icône",
+                      "enabled": false,
+                      "width": 16,
+                      "height": 16,
+                      "icon": "arrow-right",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "teaxp",
+                  "name": "Case à cocher",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "AqSc9",
+                      "name": "Case",
+                      "width": 20,
+                      "height": 20,
+                      "fill": "#FFFFFF00",
+                      "cornerRadius": 5,
+                      "stroke": "#BDBDBD",
+                      "strokeWidth": 1.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "YOKEc",
+                      "name": "Libellé",
+                      "fill": "#D4D4D4",
+                      "textGrowth": "fixed-width",
+                      "width": 268,
+                      "content": "Je souhaite également recevoir des actualités sur KRISMA Partners (commerçants).",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "p4NZmS",
+          "name": "Pied de page",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 24,
+          "padding": [
+            24,
+            20,
+            32,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "j8hlDj",
+              "name": "Logo KRISMA",
+              "gap": 8,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "th63N",
+                  "name": "K",
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "images/logo-k-ink.png",
+                    "mode": "contain"
+                  },
+                  "width": 20,
+                  "height": 25
+                },
+                {
+                  "type": "text",
+                  "id": "U9zYR",
+                  "name": "KRISMA",
+                  "fill": "$v2-noir",
+                  "content": "KRISMA",
+                  "fontFamily": "$font-display",
+                  "fontSize": 20,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "g0y3t4",
+              "name": "Signature",
+              "fill": "$v2-noir",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Plus loin.\nToujours ensemble.",
+              "lineHeight": 1.12,
+              "fontFamily": "$font-display",
+              "fontSize": 30,
+              "fontWeight": "600",
+              "letterSpacing": -1
+            },
+            {
+              "type": "frame",
+              "id": "n4xQzM",
+              "name": "Réseaux",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "ePXVB",
+                  "name": "linkedin",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "linkedin",
+                  "library": "lucide",
+                  "fill": "$v2-noir"
+                },
+                {
+                  "type": "icon",
+                  "id": "v5icig",
+                  "name": "twitter",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "twitter",
+                  "library": "lucide",
+                  "fill": "$v2-noir"
+                },
+                {
+                  "type": "icon",
+                  "id": "irX5R",
+                  "name": "instagram",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "instagram",
+                  "library": "lucide",
+                  "fill": "$v2-noir"
+                },
+                {
+                  "type": "icon",
+                  "id": "Vz89A",
+                  "name": "youtube",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "youtube",
+                  "library": "lucide",
+                  "fill": "$v2-noir"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "HXGeG",
+              "name": "Colonnes 1",
+              "width": "fill_container",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "hNGMk",
+                  "name": "Produit",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZgU9C",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "content": "Produit",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "s2A5s5",
+                      "name": "Fonctionnalités",
+                      "fill": "$v2-gris",
+                      "content": "Fonctionnalités",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "mMd30",
+                      "name": "Pour qui ?",
+                      "fill": "$v2-gris",
+                      "content": "Pour qui ?",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TUNIM",
+                      "name": "KRISMA Partners",
+                      "fill": "$v2-gris",
+                      "content": "KRISMA Partners",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "GUVGf",
+                      "name": "Tarifs (en étude)",
+                      "fill": "$v2-gris",
+                      "content": "Tarifs (en étude)",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "cFFYe",
+                  "name": "Entreprise",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MAFx5",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "content": "Entreprise",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iJ4se",
+                      "name": "Notre avancement",
+                      "fill": "$v2-orange",
+                      "content": "À propos de KRISMA",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "zrCnx",
+                      "name": "Carrières",
+                      "fill": "$v2-gris",
+                      "content": "Carrières",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "k7F55",
+                      "name": "Investisseurs",
+                      "fill": "$v2-gris",
+                      "content": "Investisseurs",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Z1P4h3",
+                      "name": "Devenir partenaire",
+                      "fill": "$v2-gris",
+                      "content": "Devenir partenaire",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "r0jE7",
+              "name": "Colonnes 2",
+              "width": "fill_container",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "xntyZ",
+                  "name": "Ressources",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ucf6h",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "content": "Ressources",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "j0gYeG",
+                      "name": "FAQ",
+                      "fill": "$v2-gris",
+                      "content": "FAQ",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TL3iM",
+                      "name": "Centre d'aide",
+                      "fill": "$v2-gris",
+                      "content": "Centre d'aide",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ypqDo",
+                      "name": "Blog (à venir)",
+                      "fill": "$v2-gris",
+                      "content": "Blog (à venir)",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "KBXsq",
+                      "name": "Contact",
+                      "fill": "$v2-gris",
+                      "content": "Contact",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "U5UL0",
+                  "name": "Légal",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "oBNdR",
+                      "name": "Titre",
+                      "fill": "$v2-noir",
+                      "content": "Légal",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "D4M2x",
+                      "name": "Confidentialité",
+                      "fill": "$v2-gris",
+                      "content": "Confidentialité",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "frj9V",
+                      "name": "Conditions d'utilisation",
+                      "fill": "$v2-gris",
+                      "content": "Conditions d'utilisation",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "AbDFf",
+                      "name": "Mentions légales",
+                      "fill": "$v2-gris",
+                      "content": "Mentions légales",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "e4ziwE",
+              "name": "Filet",
+              "fill": "$v2-ligne",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "Ozfvw",
+              "name": "Bas",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Bi8fs",
+                  "name": "Copyright",
+                  "fill": "$v2-gris",
+                  "content": "© 2026 KRISMA. Tous droits réservés.",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "ChB6s",
+                  "name": "Langue",
+                  "gap": 4,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "meXD8",
+                      "name": "FR",
+                      "fill": "$v2-noir",
+                      "content": "FR",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "NOsKy",
+                      "name": "Chevron",
+                      "width": 15,
+                      "height": 15,
+                      "icon": "chevron-down",
+                      "library": "lucide",
+                      "fill": "$v2-noir"
                     }
                   ]
                 }
