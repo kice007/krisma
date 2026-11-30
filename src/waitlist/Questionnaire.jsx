@@ -31,6 +31,10 @@ const STEP_FIELDS = {
   3: ['local_shop_frequency', 'local_shop_spend', 'interest_cashback'],
   4: ['services', 'willing_to_pay', 'usage_intent'],
 }
+// Q11 : « Peut-être, selon les avantages » retiré du formulaire le 30/11/2026.
+// Le libellé reste dans text.js pour afficher les réponses déjà données (admin, exports).
+const PAY_RETIRED = ['maybe']
+
 const FIELD_Q = { origin_country: 'qo', situation: 'q2', receive_frequency: 'q3', receive_countries: 'q3c', send_frequency: 'q4', send_countries: 'q4c', interest_transfers: 'q5', local_shop_frequency: 'q6', local_shop_spend: 'q7', interest_cashback: 'q8', services: 'q9', willing_to_pay: 'q10', usage_intent: 'q11' }
 const QUESTION_STEP = { q1: 1, qo: 1, q2: 1, q3: 2, q4: 2, q5: 2, q6: 3, q7: 3, q8: 3, q9: 4, q10: 4, q11: 4 }
 
@@ -91,7 +95,11 @@ export default function Questionnaire() {
       if (d.status === 'verified' || d.status === 'suspended') return navigate(PATHS.member, { replace: true })
       const { data } = await supabase.from('questionnaire_responses').select('*').maybeSingle()
       if (!alive) return
-      if (data) setA({ ...EMPTY, ...Object.fromEntries(Object.keys(EMPTY).map((k) => [k, data[k] ?? EMPTY[k]])) })
+      if (data) {
+        const saved = Object.fromEntries(Object.keys(EMPTY).map((k) => [k, data[k] ?? EMPTY[k]]))
+        if (PAY_RETIRED.includes(saved.willing_to_pay)) saved.willing_to_pay = null
+        setA({ ...EMPTY, ...saved })
+      }
       if (d.city) setCity({ name: d.city.name, region: '', country: countryName(d.city.country_code, lang), cc: d.city.country_code })
       setReady(true)
     })()
@@ -320,7 +328,7 @@ export default function Questionnaire() {
             </div>
             <div data-invalid={!!errors.q10}>
               <Question n={11} label={q.pay.label} error={err('q10')}>
-                <Choices name="willing_to_pay" cols={3} options={q.pay.options} value={a.willing_to_pay} onChange={set('willing_to_pay')} />
+                <Choices name="willing_to_pay" options={q.pay.options.filter(([c]) => !PAY_RETIRED.includes(c))} value={a.willing_to_pay} onChange={set('willing_to_pay')} />
                 <p className="flex items-start gap-2 font-body text-[13px] leading-[1.5] text-gris">
                   <Info size={15} className="mt-px shrink-0" />
                   {q.pay.note}
