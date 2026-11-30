@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from './icons'
 import { useLang } from '../i18n'
 import { EASE } from './Reveal'
@@ -51,11 +51,18 @@ export function LangSwitch({ up = false }) {
   )
 }
 
+const MotionLink = motion.create(Link)
+
 export default function Nav() {
   const { t } = useLang()
+  const { pathname } = useLocation()
+  // Hors de l'accueil (page À propos), les ancres « #faq » renvoient vers « /#faq ».
+  const home = pathname === '/'
+  const to = (href) => (href.startsWith('#') && !home ? `/${href}` : href)
+  const isAnchor = (href) => home && href.startsWith('#')
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState('#hero')
+  const [active, setActive] = useState(home ? '#hero' : pathname)
   // Comme sur /waitlist : « Se connecter », ou « Mon espace » pour un inscrit vérifié déjà connecté.
   const [member, setMember] = useState(false)
   useEffect(() => {
@@ -81,16 +88,21 @@ export default function Nav() {
 
   // Highlights the section being read.
   useEffect(() => {
+    if (!home) {
+      setActive(pathname)
+      return
+    }
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`)),
       { rootMargin: '-45% 0px -50% 0px' },
     )
     t.nav.links.forEach((l) => {
+      if (!l.href.startsWith('#')) return
       const el = document.querySelector(l.href)
       if (el) io.observe(el)
     })
     return () => io.disconnect()
-  }, [t])
+  }, [t, home, pathname])
 
   return (
     <>
@@ -103,19 +115,22 @@ export default function Nav() {
         <div
           className={`flex h-14 items-center justify-between rounded-full bg-white pl-5 pr-2.5 transition-shadow duration-500 lg:h-[68px] lg:pl-6 lg:pr-[10px] ${scrolled ? 'shadow-[0_12px_36px_rgba(17,17,17,0.12)]' : ''}`}
         >
-          <a href="#hero" aria-label="KRISMA" className="shrink-0">
+          <Link to={home ? '#hero' : '/'} aria-label="KRISMA" className="shrink-0">
             <img src="/img/landing/k-ink.png" alt="" className="h-[23px] w-[18px] object-contain lg:h-[25px] lg:w-5" />
-          </a>
+          </Link>
           <nav className="hidden items-center gap-[18px] lg:flex xl:gap-[26px]">
-            {t.nav.links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className={`whitespace-nowrap font-body text-[14px] font-medium hover:text-marque ${active === l.href ? 'text-marque' : 'text-noir'}`}
-              >
-                {l.label}
-              </a>
-            ))}
+            {t.nav.links.map((l) => {
+              const cls = `whitespace-nowrap font-body text-[14px] font-medium hover:text-marque ${active === l.href ? 'text-marque' : 'text-noir'}`
+              return isAnchor(l.href) ? (
+                <a key={l.href} href={l.href} className={cls}>
+                  {l.label}
+                </a>
+              ) : (
+                <Link key={l.href} to={to(l.href)} className={cls} aria-current={active === l.href ? 'page' : undefined}>
+                  {l.label}
+                </Link>
+              )
+            })}
           </nav>
           <div className="flex items-center gap-2.5 lg:gap-3.5">
             <LangSwitch />
@@ -154,10 +169,12 @@ export default function Nav() {
             style={{ backgroundImage: 'url(/img/landing/rayons-menu.webp)' }}
           >
             <nav className="flex flex-col">
-              {t.nav.links.map((l, i) => (
-                <motion.a
+              {t.nav.links.map((l, i) => {
+                const M = isAnchor(l.href) ? motion.a : MotionLink
+                return (
+                <M
                   key={l.href}
-                  href={l.href}
+                  {...(isAnchor(l.href) ? { href: l.href } : { to: to(l.href) })}
                   onClick={() => setOpen(false)}
                   initial={{ opacity: 0, x: -32 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -166,8 +183,9 @@ export default function Nav() {
                 >
                   {l.label}
                   {active === l.href && <span className="h-2.5 w-2.5 rounded-full bg-marque" />}
-                </motion.a>
-              ))}
+                </M>
+                )
+              })}
             </nav>
             <motion.div
               initial={{ opacity: 0, y: 24 }}

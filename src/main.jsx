@@ -37,6 +37,7 @@ const AdminTeam = lazy(() => import('./admin/Team'))
 const AdminMessages = lazy(() => import('./admin/Messages'))
 const ChatWidget = lazy(() => import('./chat/ChatWidget'))
 const Legal = lazy(() => import('./legal/Legal'))
+const About = lazy(() => import('./about/About'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -60,6 +61,7 @@ createRoot(document.getElementById('root')).render(
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<App />} />
+            <Route path="/a-propos" element={<About />} />
             <Route path="/waitlist" element={<Home />} />
             <Route path="/waitlist/inscription" element={<SignUp />} />
             <Route path="/waitlist/questionnaire/:step" element={<Questionnaire />} />

@@ -13,7 +13,8 @@ const SLIDES = [
   { src: '/img/landing/photo-5.webp', pos: '72%' },
 ]
 
-export default function PhotoBand() {
+// `className` remplace le fond et les marges de la section (page À propos).
+export default function PhotoBand({ className = 'bg-white lg:pb-[120px]' }) {
   const { t } = useLang()
   const ref = useRef(null)
   const inView = useInView(ref, { margin: '0px 0px -10% 0px' })
@@ -33,7 +34,7 @@ export default function PhotoBand() {
   }, [inView])
 
   return (
-    <section className="bg-white px-5 lg:px-10 lg:pb-[120px] xl:px-[100px]">
+    <section className={`px-5 lg:px-10 xl:px-[100px] ${className}`}>
       <motion.div
         ref={ref}
         className="relative mx-auto h-[430px] max-w-[1240px] overflow-hidden rounded-3xl bg-clair lg:h-[640px] lg:rounded-[36px]"

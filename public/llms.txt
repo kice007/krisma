@@ -22,6 +22,7 @@ Informations clés (novembre 2026) :
 ## Pages
 
 - [Accueil](https://www.krisma.io/) : présentation de KRISMA, fonctionnalités prévues, offre envisagée, FAQ.
+- [À propos](https://www.krisma.io/a-propos) : mission, histoire et fondateurs de KRISMA (Christian Ehouman, CEO et fondateur ; Ivan Ehouman, CTO et co-fondateur).
 - [Liste d'attente](https://www.krisma.io/waitlist) : fonctionnement de la campagne, simulateur de cashback, points, récompenses, KRISMA Map, FAQ.
 - [KRISMA Map](https://www.krisma.io/carte) : carte en direct des commerces proposés.
 - [Classement](https://www.krisma.io/classement) : classement en direct des membres.
