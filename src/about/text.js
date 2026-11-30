@@ -19,7 +19,6 @@ export const FOUNDERS = [
 
 export const ABOUT = {
   fr: {
-    eyebrow: 'À propos de KRISMA',
     title: 'Au-delà des frontières, au cœur du quotidien.',
     story: [
       "KRISMA est né d'une conviction : les services financiers doivent s'adapter à la vie des individus, à leur mobilité, à leurs aspirations et à leurs habitudes du quotidien, et non l'inverse.",
@@ -31,7 +30,6 @@ export const ABOUT = {
     photo: (name) => `Portrait de ${name}`,
     linkedin: (name) => `Profil LinkedIn de ${name} (nouvel onglet)`,
     mission: {
-      eyebrow: 'Notre mission',
       title: 'Une finance plus accessible, plus avantageuse et sans frontières.',
       pillars: [
         ['Mobilité financière', "Des services qui vous suivent, où que vous soyez, entre l'Europe et l'Afrique."],
@@ -40,13 +38,11 @@ export const ABOUT = {
       ],
     },
     origin: {
-      eyebrow: 'Notre point de départ',
       title: "En commençant par l'Afrique et l'Europe.",
       items: ['Rapprocher les individus', 'Renforcer les liens entre les communautés', "Favoriser le dynamisme de l'économie locale"],
     },
   },
   en: {
-    eyebrow: 'About KRISMA',
     title: 'Beyond borders, at the heart of everyday life.',
     story: [
       'KRISMA was born from a conviction: financial services should adapt to people’s lives, their mobility, their aspirations and their everyday habits, not the other way round.',
@@ -58,7 +54,6 @@ export const ABOUT = {
     photo: (name) => `Portrait of ${name}`,
     linkedin: (name) => `${name}’s LinkedIn profile (new tab)`,
     mission: {
-      eyebrow: 'Our mission',
       title: 'Finance that is more accessible, more rewarding and borderless.',
       pillars: [
         ['Financial mobility', 'Services that follow you wherever you are, between Europe and Africa.'],
@@ -67,7 +62,6 @@ export const ABOUT = {
       ],
     },
     origin: {
-      eyebrow: 'Where we start',
       title: 'Starting with Africa and Europe.',
       items: ['Bringing people closer', 'Strengthening the ties between communities', 'Boosting the local economy'],
     },

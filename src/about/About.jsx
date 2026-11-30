@@ -12,10 +12,6 @@ import { ABOUT, FOUNDERS } from './text'
 const LINKEDIN = SOCIALS.find((s) => s.name === 'LinkedIn').d
 const PILLAR_ICONS = [Globe, HandCoins, Store]
 
-function Eyebrow({ children, className = '' }) {
-  return <p className={`font-body text-[12px] font-semibold uppercase tracking-[0.1em] text-marque lg:text-[13px] ${className}`}>{children}</p>
-}
-
 function Founder({ f, a, lang, delay }) {
   return (
     <Reveal delay={delay} y={28} className="flex min-w-0 flex-col gap-3 lg:w-[300px] lg:gap-[18px]">
@@ -62,7 +58,6 @@ export default function About() {
         <main>
           <section id="hero" className="bg-[#f1f1f1] px-5 pb-10 pt-[124px] lg:px-10 lg:pb-[88px] lg:pt-[216px]">
             <Reveal className="mx-auto flex max-w-[980px] flex-col items-center gap-3 text-center lg:gap-6">
-              <Eyebrow>{a.eyebrow}</Eyebrow>
               <h1 className="font-display text-[40px] font-semibold leading-[1.05] tracking-[-1.4px] text-noir lg:text-[80px] lg:leading-[1.02] lg:tracking-[-3.2px]">{a.title}</h1>
             </Reveal>
           </section>
@@ -89,7 +84,6 @@ export default function About() {
           <section id="mission" className="bg-white px-5 pb-16 pt-14 lg:px-10 lg:pb-[120px] lg:pt-20 xl:px-[100px]">
             <div className="mx-auto max-w-[1240px]">
               <Reveal className="flex max-w-[860px] flex-col gap-4 lg:gap-[18px]">
-                <Eyebrow>{a.mission.eyebrow}</Eyebrow>
                 <h2 className="font-display text-[30px] font-semibold leading-[1.08] tracking-[-1px] text-noir lg:text-[48px] lg:leading-[1.06] lg:tracking-[-1.8px]">{a.mission.title}</h2>
               </Reveal>
               <div className="mt-7 grid gap-3 lg:mt-16 lg:grid-cols-3 lg:gap-5">
@@ -114,7 +108,6 @@ export default function About() {
           <section id="origine" className="bg-white px-5 lg:px-10 xl:px-[100px]">
             <Reveal className="mx-auto grid max-w-[1240px] gap-4 rounded-[28px] bg-noir px-6 py-10 lg:grid-cols-2 lg:items-center lg:gap-20 lg:rounded-[36px] lg:px-20 lg:py-[88px]">
               <div className="flex flex-col gap-4 lg:gap-5">
-                <Eyebrow>{a.origin.eyebrow}</Eyebrow>
                 <h2 className="font-display text-[30px] font-semibold leading-[1.08] tracking-[-1px] text-white lg:text-[48px] lg:leading-[1.06] lg:tracking-[-1.8px]">{a.origin.title}</h2>
               </div>
               <ol className="mt-2 flex flex-col gap-3 lg:mt-0">
