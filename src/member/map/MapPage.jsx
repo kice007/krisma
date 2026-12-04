@@ -328,13 +328,16 @@ export default function MapPage() {
     ;(async () => {
       const list = isPreview() ? PREVIEW_CITIES : (await rpc('get_map_cities', { p_query: null }).catch(() => [])) || []
       const wanted = params.get('ville') || m.d?.city?.id
-      let extra = null
-      if (wanted && !list.some((c) => c.id === wanted)) {
-        const { data } = await supabase.from('cities').select('id, name, country_code, country_name, lat, lng').eq('id', wanted).maybeSingle()
-        if (data) extra = { ...data, shops: 0, partners: 0 }
+      // Villes absentes de la liste (sans commerce) : celle demandée et celle du membre,
+      // indispensable pour proposer un commerce.
+      const missingIds = [...new Set([wanted, m.d?.city?.id])].filter((id) => id && !list.some((c) => c.id === id))
+      let extra = []
+      if (missingIds.length && !isPreview()) {
+        const { data } = await supabase.from('cities').select('id, name, country_code, country_name, lat, lng').in('id', missingIds)
+        extra = (data || []).map((c) => ({ ...c, shops: 0, partners: 0 }))
       }
       if (!alive) return
-      const all = extra ? [...list, extra] : list
+      const all = [...list, ...extra]
       setCities(all)
       setCity(all.find((c) => c.id === wanted) || all[0] || null)
     })()
@@ -624,8 +627,8 @@ export default function MapPage() {
         </div>
       </Sheet>
 
-      {/* On attend la liste des villes : sinon la fenêtre s'ouvre sans ville et « Soumettre » ne fait rien. */}
-      {propose && isMember && cities && createPortal(<ProposeDialog t={t} lang={lang} city={homeCity || city} desktop={desktop} onClose={() => setPropose(false)} onDone={afterProposal} />, document.body)}
+      {/* On attend la ville du membre : c'est la seule où il peut proposer (migration 21). */}
+      {propose && isMember && homeCity && createPortal(<ProposeDialog t={t} lang={lang} city={homeCity} desktop={desktop} onClose={() => setPropose(false)} onDone={afterProposal} />, document.body)}
     </div>
   )
 }
