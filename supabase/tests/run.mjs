@@ -157,8 +157,11 @@ ok((await rpc(F0, "toggle_shop_vote", { p_shop_id: s1.shop_id })).voted === true
 await rpc(F0, "toggle_shop_vote", { p_shop_id: s1.shop_id });
 const dup = await rpc(A, "propose_shop", { ...shop, p_name: "Epicerie chez awa", p_lat: 48.88675 });
 ok(dup.result === "duplicate_candidate" && dup.shop.id === s1.shop_id, "nom proche à moins de 80 m → doublon proposé");
-const s2 = await rpc(A, "propose_shop", { ...shop, p_name: "Epicerie chez awa", p_lat: 48.88675, p_force: true });
-ok(s2.result === "created", "« Ce n'est pas le même commerce » → création forcée");
+ok(dup.shop.blocked === true, "même adresse et nom proche → doublon bloqué");
+const s2try = await rpc(A, "propose_shop", { ...shop, p_name: "Alimentation Myrha", p_lat: 48.88675 });
+ok(s2try.result === "duplicate_candidate" && s2try.shop.blocked === false && s2try.shop.same_address === true, "même adresse, autre nom → « Est-ce le même ? »");
+const s2 = await rpc(A, "propose_shop", { ...shop, p_name: "Alimentation Myrha", p_lat: 48.88675, p_force: true });
+ok(s2.result === "created" && s2.flagged === true, "« Ce n'est pas le même commerce » → création, signalée à l'équipe");
 
 const D = await newAnonUser();
 await confirmEmail(D, "ivan@krisma.com");
@@ -283,12 +286,12 @@ const bmk = { p_name: "BMK Paris-Bamako", p_category: "restaurant", p_address: "
 ok((await rpc(A, "propose_shop", bmk)).result === "created", "premier BMK créé");
 const bmk2 = await rpc(G, "propose_shop", { ...bmk, p_lat: 48.8536405, p_lng: 2.3486066 });
 ok(bmk2.result === "duplicate_candidate" && bmk2.shop.name === "BMK Paris-Bamako", "même nom et même adresse à ~190 m → doublon (cas réel)");
-const bmk3 = await rpc(G, "propose_shop", { ...bmk, p_address: "Rue inconnue", p_lat: 48.8575, p_lng: 2.3460102 });
-ok(bmk3.result === "duplicate_candidate", "même nom à ~420 m, adresse différente → doublon");
-const far = await rpc(G, "propose_shop", { ...bmk, p_address: "Avenue de Clichy", p_lat: 48.8880, p_lng: 2.3200 });
+const bmk3 = await rpc(G, "propose_shop", { ...bmk, p_address: "40 rue inconnue", p_lat: 48.8575, p_lng: 2.3460102 });
+ok(bmk3.result === "duplicate_candidate" && bmk3.shop.blocked === false, "même nom à ~420 m, adresse différente → « Est-ce le même ? »");
+const far = await rpc(G, "propose_shop", { ...bmk, p_address: "12 avenue de Clichy", p_lat: 48.8880, p_lng: 2.3200 });
 ok(far.result === "created", "même nom à plusieurs km, autre adresse → nouvelle fiche (autre établissement)");
 const other = await rpc(G, "propose_shop", { ...bmk, p_name: "Chez Fatou Traiteur", p_lat: 48.8537, p_lng: 2.3461 });
-ok(other.result === "duplicate_candidate" ? false : other.result === "created", "autre nom à la même adresse → nouvelle fiche");
+ok(other.result === "duplicate_candidate" && other.shop.blocked === false && other.shop.same_address === true, "autre nom à la même adresse → « Est-ce le même ? » (migration 21)");
 
 console.log("\n15. Doublon exact non contournable (migration 9)");
 const exact = await rpc(G, "propose_shop", { ...bmk, p_lat: 48.8700, p_lng: 2.3700, p_force: true });
@@ -529,6 +532,41 @@ ok(repF.status === "answered", "les réponses de l'équipe ne sont jamais bloqu�
 await db.query("delete from public.chat_threads where token_hash = 'flood-1'");
 ok((await rpc(null, "chat_send", { p_token: "h".repeat(40), p_body: "Bonjour" })).messages.length === 1, "trafic normal : message accepté");
 await expectError(as(null, "select public.chat_flood_guard()"), "permission denied", "chat_flood_guard non appelable");
+
+console.log("\n25. La ville vient de l'adresse, doublons sur l'adresse (migration 21)");
+const nrm = async (a) => (await db.query("select public.norm_address($1) n", [a])).rows[0].n;
+ok((await nrm("14 Av. Voltaire, 95230 Soisy")) === (await nrm("14 avenue voltaire")), "adresse nettoyée : « Av. » = « avenue », sans ville");
+ok((await nrm("8 Rue de l'Église 75018 Paris")) === (await nrm("8 rue de l eglise")), "adresse nettoyée : accents, apostrophe, code postal");
+ok((await nrm("12 bis Bd Barbès")) === (await nrm("12bis boulevard barbes")), "adresse nettoyée : « bis » et « Bd »");
+const soisy = await rpc(A, "ensure_city", { p_source_ref: "relation/76374", p_name: "Soisy-sous-Montmorency", p_country_code: "fr", p_country_name: "France", p_lat: 48.9881, p_lng: 2.3004 });
+await db.query("update public.profiles set city_id = $1 where id in ($2, $3)", [soisy, A, G]);
+const epi = { p_name: "Épicerie Exotique", p_category: "grocery", p_address: "8 Avenue Voltaire, 95230 Soisy-sous-Montmorency", p_city_id: soisy, p_lat: 48.98166, p_lng: 2.29443, p_address_city: "Soisy-sous-Montmorency" };
+const epi1 = await rpc(A, "propose_shop", epi);
+ok(epi1.result === "created" && epi1.flagged === false, "première épicerie enregistrée");
+ok((await db.query("select address_city from public.shops where id = $1", [epi1.shop_id])).rows[0].address_city === "Soisy-sous-Montmorency", "ville de l'adresse enregistrée");
+const kev = { ...epi, p_name: "6 avenue voltaire 95230 Soisy", p_address: "8 Av. Voltaire", p_lat: 48.98167 };
+const kev1 = await rpc(G, "propose_shop", kev);
+ok(kev1.result === "duplicate_candidate" && kev1.shop.id === epi1.shop_id && kev1.shop.same_address === true && kev1.shop.blocked === false, "cas du 04/12 : même adresse, nom différent → « Est-ce le même ? »");
+const kev2 = await rpc(G, "propose_shop", { ...kev, p_force: true });
+ok(kev2.result === "created" && kev2.flagged === true, "« pas le même » → enregistré et signalé");
+ok((await db.query("select possible_duplicate_of from public.shops where id = $1", [kev2.shop_id])).rows[0].possible_duplicate_of === epi1.shop_id, "doublon possible relié à la première fiche");
+const same = await rpc(G, "propose_shop", { ...epi, p_name: "Epicerie exotique", p_lng: 2.29444, p_force: true });
+ok(same.result === "duplicate_candidate" && same.shop.blocked === true, "même adresse et même nom → refusé, même en forçant");
+const sameFar = await rpc(G, "propose_shop", { ...epi, p_name: "Epicerie Exotique Voltaire", p_lat: 48.9830, p_force: true });
+ok(sameFar.result === "duplicate_candidate" && sameFar.shop.blocked === true, "même adresse écrite pareil, repère déplacé → toujours refusé");
+const salon = await rpc(G, "propose_shop", { ...epi, p_name: "Salon Voltaire", p_category: "hair_salon", p_lat: 48.98168 });
+ok(salon.result === "duplicate_candidate" && salon.shop.blocked === false, "autre catégorie à la même adresse → « Est-ce le même ? », sans refus");
+await expectError(rpc(G, "propose_shop", { ...epi, p_name: "Boucherie Sans Numéro", p_category: "butcher", p_address: "Avenue Voltaire", p_lat: 48.9850, p_lng: 2.3050 }), "address_number_required", "adresse sans numéro refusée");
+const man = await rpc(G, "propose_shop", { ...epi, p_name: "Marché de Soisy", p_category: "other", p_address: "Marché couvert, allée 3", p_lat: 48.9900, p_lng: 2.3100, p_manual: true });
+ok(man.result === "created" && (await db.query("select address_manual from public.shops where id = $1", [man.shop_id])).rows[0].address_manual === true, "adresse introuvable placée à la main → enregistrée, marquée « à vérifier »");
+await expectError(rpc(G, "propose_shop", { ...epi, p_name: "Boulangerie de Paris", p_category: "bakery", p_address: "10 rue de Rivoli", p_lat: 48.5, p_lng: 2.9 }), "not_my_city", "repère à plus de 30 km de sa ville → refusé");
+const adm = await as(D, "select * from public.admin_list_shops('review', 'Voltaire', 50, 0)");
+const kevRow = adm.find((x) => x.id === kev2.shop_id);
+ok(kevRow && kevRow.dup_flagged === true && kevRow.dup_same_address === true && kevRow.dup_id === epi1.shop_id, "admin : « doublon possible » signalé, même adresse");
+const manRow = (await as(D, "select * from public.admin_list_shops('review', 'Marché', 50, 0)")).find((x) => x.id === man.shop_id);
+ok(manRow && manRow.address_manual === true, "admin : adresse placée à la main visible");
+await expectError(as(A, "select public.norm_address('x')"), "permission denied", "norm_address non appelable directement");
+await db.query("update public.profiles set city_id = $1 where id in ($2, $3)", [paris, A, G]);
 
 console.log(`\n${passed} réussis, ${failed} échoués`);
 process.exit(failed ? 1 : 0);

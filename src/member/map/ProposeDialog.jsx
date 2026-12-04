@@ -1,53 +1,76 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { AlertCircle, CircleCheck, Heart, LoaderCircle, MapPin, Move, Send, Store, X } from '../../components/icons'
-import { rpc } from '../../lib/supabase'
+import { rpc, supabase } from '../../lib/supabase'
 import { isPreview } from '../../waitlist/flow'
 import { CATEGORY_ICON, STATUS_COLOR, createMap, draftElement, maplibregl } from './maplibre'
 
 const CATS = ['grocery', 'butcher', 'bakery', 'hair_salon', 'restaurant', 'other']
+const OSM = { N: 'node', W: 'way', R: 'relation' }
+const PLACE_TAGS = ['city', 'town', 'village', 'municipality'].map((v) => `&osm_tag=place:${v}`).join('')
+const photonLang = (lang) => (lang === 'fr' ? 'fr' : 'en')
 
-const distKm = (a, b) => {
-  const r = Math.PI / 180
-  const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lng - a.lng) * r) / 2) ** 2
-  return 12742 * Math.asin(Math.sqrt(h))
-}
+// Nom de ville comparable : minuscules, sans accents ni tirets.
+const normCity = (s = '') =>
+  s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
 
-// Position de l'adresse saisie (premier résultat Photon autour de la ville).
-async function geocode(text, near, lang) {
+const placeCity = (p) => p.city || p.town || p.village || p.municipality || null
+
+// La ville de l'adresse est-elle celle du membre ? D'abord par le nom, puis par
+// l'identifiant OpenStreetMap (le nom peut être dans une autre langue : London / Londres).
+async function sameCity(addressCity, point, home, lang) {
+  if (!addressCity) return 'unknown'
+  if (normCity(addressCity) === normCity(home.name)) return 'ok'
+  if (!home.ref) return 'other'
   try {
-    const bias = near ? `&lat=${near.lat}&lon=${near.lng}` : ''
-    const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(text)}&lang=${lang === 'fr' ? 'fr' : 'en'}&limit=1${bias}`)
-    const f = (await res.json()).features?.[0]
-    return f ? { lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] } : null
+    const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(addressCity)}&lang=${photonLang(lang)}&limit=5&lat=${point.lat}&lon=${point.lng}${PLACE_TAGS}`)
+    const json = await res.json()
+    return json.features.some((f) => `${OSM[f.properties.osm_type] || 'node'}/${f.properties.osm_id}` === home.ref) ? 'ok' : 'other'
   } catch {
-    return null
+    // Service d'adresses indisponible : la base contrôle encore la distance à la ville.
+    return 'ok'
   }
 }
 
-// Adresse : suggestions Photon (OpenStreetMap) autour de la ville choisie.
+// Adresse : suggestions Photon (OpenStreetMap) autour de la ville du membre.
+// Seules les adresses avec un numéro de rue peuvent être choisies.
 function AddressInput({ value, onChange, onPick, center, lang, t, invalid }) {
   const [items, setItems] = useState([])
+  const [noNumber, setNoNumber] = useState(false)
   const [typing, setTyping] = useState(false)
   useEffect(() => {
-    if (!typing || value.trim().length < 4) return setItems([])
+    if (!typing || value.trim().length < 4) {
+      setItems([])
+      setNoNumber(false)
+      return
+    }
     const ctrl = new AbortController()
     const timer = setTimeout(async () => {
       try {
         const bias = center ? `&lat=${center.lat}&lon=${center.lng}` : ''
-        const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(value)}&lang=${lang === 'fr' ? 'fr' : 'en'}&limit=5${bias}`, { signal: ctrl.signal })
+        const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(value)}&lang=${photonLang(lang)}&limit=8${bias}`, { signal: ctrl.signal })
         const json = await res.json()
-        setItems(
-          json.features
-            .filter((f) => f.properties.street || f.properties.name)
-            .map((f) => {
-              const p = f.properties
-              const line = [[p.housenumber, p.street || p.name].filter(Boolean).join(' '), [p.postcode, p.city || p.town || p.village].filter(Boolean).join(' ')].filter(Boolean).join(', ')
-              return { label: line, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0], key: `${p.osm_type}${p.osm_id}` }
-            }),
-        )
-      } catch {
-        /* recherche indisponible : l'adresse reste libre, le repère sert de position */
+        const all = json.features.filter((f) => f.properties.street || f.properties.osm_key === 'highway')
+        const usable = all
+          .filter((f) => f.properties.housenumber && f.properties.street)
+          .map((f) => {
+            const p = f.properties
+            const city = placeCity(p)
+            const line = [`${p.housenumber} ${p.street}`, [p.postcode, city].filter(Boolean).join(' ')].filter(Boolean).join(', ')
+            // Un commerce connu d'OpenStreetMap (boutique, restaurant…) : son nom aide à le reconnaître.
+            const poi = p.name && ['shop', 'amenity', 'craft'].includes(p.osm_key) ? p.name : null
+            return { label: line, poi, city, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0], key: `${p.osm_type}${p.osm_id}` }
+          })
+        const seen = new Set()
+        setItems(usable.filter((it) => !seen.has(it.poi ? it.key : it.label) && seen.add(it.poi ? it.key : it.label)).slice(0, 5))
+        setNoNumber(usable.length === 0 && all.length > 0)
+      } catch (e) {
+        if (e.name !== 'AbortError') setItems([])
       }
     }, 300)
     return () => {
@@ -85,31 +108,38 @@ function AddressInput({ value, onChange, onPick, center, lang, t, invalid }) {
                 className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left font-body text-[14px] hover:bg-clair"
               >
                 <MapPin size={15} className="shrink-0 text-gris" />
-                {it.label}
+                <span className="min-w-0">
+                  {it.poi && <span className="block font-semibold">{it.poi}</span>}
+                  <span className={it.poi ? 'block text-[13px] text-gris' : ''}>{it.label}</span>
+                </span>
               </button>
             </li>
           ))}
         </ul>
       )}
+      {noNumber && items.length === 0 && <p className="mt-1.5 font-body text-[13px] text-[#9a3412]">{t.needNumber}</p>}
     </div>
   )
 }
 
-// Petite carte avec le repère déplaçable.
-function PinMap({ point, category, onMove, t }) {
+// Petite carte avec le repère : fixe pour une adresse choisie, déplaçable si on la place à la main.
+function PinMap({ point, category, onMove, draggable, t }) {
   const el = useRef(null)
   const mp = useRef(null)
   const mk = useRef(null)
+  const drag = useRef(draggable)
+  drag.current = draggable
   useEffect(() => {
     const m = createMap(el.current, { center: [point.lat, point.lng], zoom: 16, scrollZoom: false })
-    const marker = new maplibregl.Marker({ element: draftElement(category), anchor: 'bottom', draggable: true }).setLngLat([point.lng, point.lat]).addTo(m)
+    const marker = new maplibregl.Marker({ element: draftElement(category), anchor: 'bottom', draggable }).setLngLat([point.lng, point.lat]).addTo(m)
     marker.on('dragend', () => {
       const p = marker.getLngLat()
-      onMove({ lat: p.lat, lng: p.lng }, true)
+      onMove({ lat: p.lat, lng: p.lng })
     })
     m.on('click', (e) => {
+      if (!drag.current) return
       marker.setLngLat(e.lngLat)
-      onMove({ lat: e.lngLat.lat, lng: e.lngLat.lng }, true)
+      onMove({ lat: e.lngLat.lat, lng: e.lngLat.lng })
     })
     mp.current = m
     mk.current = marker
@@ -118,36 +148,48 @@ function PinMap({ point, category, onMove, t }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   useEffect(() => {
+    mk.current?.setDraggable(draggable)
+  }, [draggable])
+  useEffect(() => {
     mk.current?.setLngLat([point.lng, point.lat])
     mp.current?.easeTo({ center: [point.lng, point.lat], duration: 300 })
   }, [point.lat, point.lng])
   useEffect(() => {
-    const el = mk.current?.getElement()
-    if (el) el.innerHTML = draftElement(category).innerHTML
+    const node = mk.current?.getElement()
+    if (node) node.innerHTML = draftElement(category).innerHTML
   }, [category])
   return (
     <div className="relative isolate h-[150px] overflow-hidden rounded-2xl lg:h-[160px]">
       <div ref={el} className="km-map absolute inset-0" style={{ position: 'absolute' }} />
-      <span className="pointer-events-none absolute bottom-2 left-2 z-10 flex h-7 items-center gap-1.5 rounded-full bg-white/95 px-2.5 font-body text-[12px] text-gris">
-        <Move size={13} />
-        {t.dragHint}
-      </span>
+      {draggable && (
+        <span className="pointer-events-none absolute bottom-2 left-2 z-10 flex h-7 items-center gap-1.5 rounded-full bg-white/95 px-2.5 font-body text-[12px] text-gris">
+          <Move size={13} />
+          {t.dragHint}
+        </span>
+      )}
     </div>
   )
 }
 
 // W13 / W13b / M16 / M17 — Proposer un commerce, ou soutenir le doublon trouvé.
+// La ville vient de l'adresse et doit être celle du membre (migration 21).
 export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone }) {
   const f = t.form
+  const home = city
+  const [homeRef, setHomeRef] = useState(null)
   const [name, setName] = useState('')
   const [category, setCategory] = useState(null)
   const [address, setAddress] = useState('')
-  const [point, setPoint] = useState(city ? { lat: city.lat, lng: city.lng } : { lat: 48.8566, lng: 2.3522 })
-  // Origine du repère : aucune, adresse choisie dans la liste, ou déplacé à la main.
-  const [pinSource, setPinSource] = useState('none')
-  const placed = pinSource !== 'none'
-  const [notice, setNotice] = useState(null)
-  const [shopCity, setShopCity] = useState(city ? { ...city, existing: true, country: city.country_name, cc: city.country_code } : null)
+  // Adresse choisie dans la liste : { label, city, lat, lng }
+  const [picked, setPicked] = useState(null)
+  // « Je ne trouve pas mon adresse » : repère placé à la main + description libre
+  const [manual, setManual] = useState(false)
+  const [manualText, setManualText] = useState('')
+  const [manualCity, setManualCity] = useState(null)
+  const [pinMoved, setPinMoved] = useState(false)
+  const [point, setPoint] = useState({ lat: home.lat, lng: home.lng })
+  // Ville de l'adresse : idle | checking | ok | other | unknown
+  const [cityState, setCityState] = useState('idle')
   const [details, setDetails] = useState('')
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -155,13 +197,16 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
   const [dup, setDup] = useState(null)
   const [done, setDone] = useState(null)
 
-  // La ville peut arriver après l'ouverture : on la reprend dès qu'elle est connue.
+  // Identifiant OpenStreetMap de la ville du membre, pour comparer les villes.
   useEffect(() => {
-    if (!city || shopCity) return
-    setShopCity({ ...city, existing: true, country: city.country_name, cc: city.country_code })
-    if (pinSource === 'none') setPoint({ lat: city.lat, lng: city.lng })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [city])
+    if (isPreview()) return
+    supabase
+      .from('cities')
+      .select('source_ref')
+      .eq('id', home.id)
+      .maybeSingle()
+      .then(({ data }) => setHomeRef(data?.source_ref || null))
+  }, [home.id])
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && !busy && onClose()
@@ -169,21 +214,55 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
     return () => window.removeEventListener('keydown', onKey)
   }, [busy, onClose])
 
-  const missing = { name: !name.trim(), category: !category, address: address.trim().length < 3, city: !shopCity }
-  const invalid = Object.values(missing).some(Boolean)
-
-  const cityId = async () => {
-    if (shopCity.existing) return shopCity.id
-    return rpc('ensure_city', {
-      p_source_ref: shopCity.ref,
-      p_name: shopCity.name,
-      p_country_code: shopCity.cc,
-      p_country_name: shopCity.country,
-      p_lat: shopCity.lat,
-      p_lng: shopCity.lng,
-      p_admin_area: shopCity.region || null,
-    })
+  const checkCity = async (addrCity, pt) => {
+    setCityState('checking')
+    setCityState(await sameCity(addrCity, pt, { name: home.name, ref: homeRef }, lang))
   }
+
+  const pick = (it) => {
+    setAddress(it.label)
+    setPicked(it)
+    setPoint({ lat: it.lat, lng: it.lng })
+    if (it.poi && !name.trim()) setName(it.poi)
+    checkCity(it.city, it)
+  }
+
+  // Repère placé à la main : la ville est déduite de sa position.
+  const movePin = async (pt) => {
+    setPoint(pt)
+    setPinMoved(true)
+    setCityState('checking')
+    try {
+      const res = await fetch(`https://photon.komoot.io/reverse?lat=${pt.lat}&lon=${pt.lng}&lang=${photonLang(lang)}&limit=1`)
+      const p = (await res.json()).features?.[0]?.properties
+      const c = p ? placeCity(p) || (p.osm_key === 'place' ? p.name : null) : null
+      setManualCity(c)
+      checkCity(c, pt)
+    } catch {
+      setManualCity(null)
+      setCityState('ok')
+    }
+  }
+
+  const switchManual = (on) => {
+    setManual(on)
+    setPicked(null)
+    setAddress('')
+    setManualText('')
+    setManualCity(null)
+    setPinMoved(false)
+    setCityState('idle')
+    setPoint({ lat: home.lat, lng: home.lng })
+    setError(null)
+  }
+
+  const addrCity = manual ? manualCity : picked?.city
+  const missing = {
+    name: !name.trim(),
+    category: !category,
+    address: manual ? manualText.trim().length < 3 || !pinMoved : !picked,
+  }
+  const invalid = Object.values(missing).some(Boolean) || cityState === 'other' || cityState === 'checking' || (cityState === 'unknown' && !manual)
 
   const send = async (force = false) => {
     setTried(true)
@@ -195,39 +274,21 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
       return
     }
     setBusy(true)
-    setNotice(null)
     try {
-      // Le repère doit correspondre à l'adresse : sinon on le replace et on fait vérifier.
-      let pt = point
-      if (pinSource !== 'address') {
-        const g = await geocode(`${address.trim()}, ${shopCity.name}`, shopCity, lang)
-        if (g && pinSource === 'none') {
-          pt = g
-          setPoint(g)
-          setPinSource('address')
-        } else if (g && distKm(pt, g) > 0.5) {
-          setPoint(g)
-          setPinSource('address')
-          setNotice(f.pinMoved)
-          return
-        } else if (!g && pinSource === 'none') {
-          setError(f.pinRequired)
-          return
-        }
-      }
-      const cid = await cityId()
       const res = await rpc('propose_shop', {
         p_name: name.trim(),
         p_category: category,
-        p_address: address.trim(),
-        p_city_id: cid,
-        p_lat: pt.lat,
-        p_lng: pt.lng,
+        p_address: manual ? manualText.trim() : picked.label,
+        p_city_id: home.id,
+        p_lat: point.lat,
+        p_lng: point.lng,
         p_details: details.trim() || null,
         p_force: force,
+        p_address_city: addrCity || null,
+        p_manual: manual,
       })
-      if (res.result === 'duplicate_candidate') setDup({ ...res.shop, cityId: cid })
-      else setDone({ kind: 'created', shopId: res.shop_id, cityId: cid, name: name.trim() })
+      if (res.result === 'duplicate_candidate') setDup({ ...res.shop, cityId: home.id })
+      else setDone({ kind: 'created', shopId: res.shop_id, cityId: home.id, name: name.trim() })
     } catch (err) {
       setError(t.errors[err.code] || t.errors.generic)
     } finally {
@@ -253,7 +314,15 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
       {extra && <span className="font-body text-[13px] text-gris">{extra}</span>}
     </div>
   )
-  const req = (k) => tried && missing[k] && <p className="mt-1.5 font-body text-[13px] text-[#b91c1c]">{f.required}</p>
+  const req = (k, text = f.required) => tried && missing[k] && <p className="mt-1.5 font-body text-[13px] text-[#b91c1c]">{text}</p>
+
+  // Message sous le champ Ville
+  let cityNote
+  if (cityState === 'checking') cityNote = <p className="mt-1.5 font-body text-[13px] text-gris">{f.checkingCity}</p>
+  else if (cityState === 'other') cityNote = <p className="mt-1.5 rounded-xl bg-[#fef2f2] px-3 py-2 font-body text-[13px] text-[#b91c1c]">{f.otherCity(addrCity, home.name)}</p>
+  else if (cityState === 'unknown' && !manual) cityNote = <p className="mt-1.5 rounded-xl bg-[#fef2f2] px-3 py-2 font-body text-[13px] text-[#b91c1c]">{f.unknownCity}</p>
+  else cityNote = <p className="mt-1.5 font-body text-[13px] text-gris">{f.cityRule(home.name)}</p>
+  const cityShown = cityState === 'ok' || cityState === 'other' ? addrCity || home.name : null
 
   let body
   if (done) {
@@ -274,12 +343,10 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
               setDone(null)
               setDup(null)
               setName('')
-              setAddress('')
               setDetails('')
               setCategory(null)
-              setPinSource('none')
-              setNotice(null)
               setTried(false)
+              switchManual(false)
             }}
             className="flex h-12 cursor-pointer items-center justify-center rounded-full border border-ligne px-6 font-body text-[15px] font-semibold"
           >
@@ -291,6 +358,7 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
   } else if (dup) {
     const I = CATEGORY_ICON[dup.category] || Store
     const c = STATUS_COLOR[dup.public_status] || '#111111'
+    const ask = !dup.blocked && dup.same_address
     body = (
       <div className="flex flex-col gap-5">
         <div>
@@ -303,7 +371,7 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
         <div className="flex flex-col gap-3.5 rounded-[20px] border border-[#fdba74] bg-[#fff7ed] p-5">
           <p className="flex items-center gap-2.5 font-body text-[16px] font-semibold text-[#c2410c]">
             <AlertCircle size={19} />
-            {f.dupTitle}
+            {ask ? f.dupSameTitle : f.dupTitle}
           </p>
           <div className="flex items-center gap-3.5 rounded-2xl bg-white p-3.5">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px]" style={{ background: `${c}1f`, color: c }}>
@@ -314,7 +382,7 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
               <span className="block font-body text-[13px] text-gris">{[dup.address, t.status[dup.public_status], f.supports(dup.votes)].join(' · ')}</span>
             </span>
           </div>
-          <p className="font-body text-[14px] leading-[1.55] text-[#9a3412]">{dup.blocked ? f.dupBlocked : f.dupText}</p>
+          <p className="font-body text-[14px] leading-[1.55] text-[#9a3412]">{dup.blocked ? f.dupBlocked : ask ? f.dupAsk : f.dupText}</p>
         </div>
         {error && <p className="font-body text-[14px] text-[#b91c1c]">{error}</p>}
         <div className="flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
@@ -324,7 +392,7 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
             </button>
           ) : (
             <button type="button" onClick={() => send(true)} disabled={busy} className="flex h-12 cursor-pointer items-center justify-center rounded-full border border-ligne px-5 font-body text-[15px] font-semibold">
-              {f.notSame}
+              {ask ? f.sendAnyway : f.notSame}
             </button>
           )}
           <button type="button" onClick={support} disabled={busy} className="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-noir px-5 font-body text-[15px] font-semibold text-white">
@@ -375,47 +443,65 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
         </div>
         <div>
           {label(f.address)}
-          <AddressInput
-            value={address}
-            onChange={setAddress}
-            onPick={(it) => {
-              setAddress(it.label)
-              setPoint({ lat: it.lat, lng: it.lng })
-              setPinSource('address')
-              setNotice(null)
-            }}
-            center={shopCity ? { lat: shopCity.lat, lng: shopCity.lng } : null}
-            lang={lang}
-            t={f}
-            invalid={tried && missing.address}
-          />
-          {req('address')}
-          <div className="mt-2.5">
-            <PinMap
-              point={point}
-              category={category}
-              t={f}
-              onMove={(ll) => {
-                setPoint({ lat: ll.lat, lng: ll.lng })
-                setPinSource('manual')
-              }}
-            />
-          </div>
-          {notice ? (
-            <p className="mt-2 rounded-xl bg-[#fff7ed] px-3 py-2 font-body text-[13px] text-[#9a3412]">{notice}</p>
+          {manual ? (
+            <>
+              <p className="mb-2 font-body text-[13px] text-gris">{f.manualHint}</p>
+              <div className="mb-2.5">
+                <PinMap point={point} category={category} t={f} draggable onMove={movePin} />
+              </div>
+              {req('address', !pinMoved ? f.pinRequiredManual : f.required)}
+              <input
+                value={manualText}
+                maxLength={200}
+                onChange={(e) => setManualText(e.target.value)}
+                placeholder={f.manualPh}
+                aria-label={f.address}
+                className={`mt-1 h-14 w-full rounded-2xl border-[1.5px] px-[18px] font-body text-[16px] outline-none placeholder:text-gris ${tried && pinMoved && manualText.trim().length < 3 ? 'border-[#dc2626] bg-white' : 'border-transparent bg-clair focus:border-noir focus:bg-white'}`}
+              />
+              <button type="button" onClick={() => switchManual(false)} className="mt-2 cursor-pointer font-body text-[13px] font-semibold underline underline-offset-2">
+                {f.backToList}
+              </button>
+            </>
           ) : (
-            !placed && <p className="mt-1.5 font-body text-[13px] text-gris">{f.addressHint}</p>
+            <>
+              <AddressInput
+                value={address}
+                onChange={(v) => {
+                  setAddress(v)
+                  if (picked) {
+                    setPicked(null)
+                    setCityState('idle')
+                  }
+                }}
+                onPick={pick}
+                center={{ lat: home.lat, lng: home.lng }}
+                lang={lang}
+                t={f}
+                invalid={tried && missing.address}
+              />
+              {req('address', f.pickRequired)}
+              {picked ? (
+                <div className="mt-2.5">
+                  <PinMap point={point} category={category} t={f} draggable={false} onMove={() => {}} />
+                </div>
+              ) : (
+                <p className="mt-1.5 font-body text-[13px] text-gris">{f.addressHint}</p>
+              )}
+              <button type="button" onClick={() => switchManual(true)} className="mt-2 cursor-pointer font-body text-[13px] font-semibold underline underline-offset-2">
+                {f.notFound}
+              </button>
+            </>
           )}
         </div>
         <div>
           {label(f.city)}
-          {/* Ville verrouillée : celle du questionnaire (on ne propose que dans sa ville). */}
-          <div className="flex h-14 w-full items-center gap-2.5 rounded-2xl bg-clair px-[18px] font-body text-[16px]">
+          {/* Ville verrouillée : déduite de l'adresse, elle doit être celle du membre. */}
+          <div className={`flex h-14 w-full items-center gap-2.5 rounded-2xl px-[18px] font-body text-[16px] ${cityState === 'other' ? 'border-[1.5px] border-[#dc2626] bg-white' : 'bg-clair'}`}>
             <MapPin size={18} className="shrink-0 text-gris" />
-            <span className="truncate">{[shopCity?.name, shopCity?.country].filter(Boolean).join(', ')}</span>
+            {cityShown ? <span className="truncate">{cityShown}</span> : <span className="truncate text-gris">{f.cityEmpty}</span>}
+            {cityState === 'checking' && <LoaderCircle size={16} className="ml-auto shrink-0 animate-spin text-gris" />}
           </div>
-          <p className="mt-1.5 font-body text-[13px] text-gris">{f.cityLocked}</p>
-          {req('city')}
+          {cityNote}
         </div>
         <div>
           {label(desktop ? f.details : f.detailsShort, f.optional)}
@@ -426,7 +512,7 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
           <button type="button" onClick={onClose} className="hidden h-12 cursor-pointer items-center rounded-full border border-ligne px-6 font-body text-[15px] font-semibold sm:flex">
             {f.cancel}
           </button>
-          <button type="submit" disabled={busy} className="flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-marque px-6 font-body text-[15px] font-semibold text-white hover:bg-[#f06e1b] sm:flex-none">
+          <button type="submit" disabled={busy || cityState === 'checking'} className="flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-marque px-6 font-body text-[15px] font-semibold text-white hover:bg-[#f06e1b] disabled:opacity-60 sm:flex-none">
             {busy ? <LoaderCircle size={16} className="animate-spin" /> : <Send size={16} />}
             {f.submit}
           </button>

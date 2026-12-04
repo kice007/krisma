@@ -55,8 +55,13 @@ function Checks({ shop }) {
   else if (!geo.ok) items.push(row('bad', 'Adresse introuvable sur OpenStreetMap'))
   else if (geo.d <= 300) items.push(row('ok', `Adresse trouvée (OpenStreetMap), repère à ${fmt(geo.d)} m`))
   else items.push(row('warn', `Adresse trouvée, mais le repère est à ${fmt(geo.d)} m de l’adresse`))
-  items.push(shop.dup_id ? row('bad', `Doublon probable : « ${shop.dup_name} » (${shop.dup_address}) à ${fmt(shop.dup_distance)} m`) : row('ok', 'Aucun commerce proche avec un nom similaire'))
+  if (shop.address_manual) items.push(row('warn', 'Adresse introuvable dans la liste : le membre a placé le repère à la main, adresse à vérifier'))
+  if (shop.dup_id) {
+    const where = shop.dup_same_address ? 'à la même adresse' : `à ${fmt(shop.dup_distance)} m`
+    items.push(row('bad', `${shop.dup_flagged ? 'Doublon possible (le membre dit que ce n’est pas le même)' : 'Doublon probable'} : « ${shop.dup_name} » (${shop.dup_address}), ${where}`))
+  } else items.push(row('ok', 'Aucun commerce à la même adresse ni de nom proche à côté'))
   items.push(shop.proposer_city === shop.city ? row('ok', 'Ville identique à celle du membre') : row('warn', `Ville du membre : ${shop.proposer_city || 'inconnue'}`))
+  if (shop.address_city && shop.address_city !== shop.city) items.push(row('warn', `Ville de l’adresse : ${shop.address_city}`))
   items.push(row('warn', 'Existence à confirmer (fiche Google, site, réseaux sociaux)'))
   return <ul className="flex flex-col gap-2.5">{items}</ul>
 }
@@ -248,7 +253,7 @@ export default function Shops() {
             <ul className="flex flex-col gap-1">
               {rows.map((s) => {
                 const I = CATEGORY_ICON[s.category]
-                const flag = s.status === 'proposed' && s.dup_id ? ['Doublon probable', 'orange'] : SHOP_STATUS[s.status]
+                const flag = s.status === 'proposed' && s.dup_id ? [s.dup_flagged ? 'Doublon possible' : 'Doublon probable', 'orange'] : s.status === 'proposed' && s.address_manual ? ['Adresse à vérifier', 'orange'] : SHOP_STATUS[s.status]
                 return (
                   <li key={s.id}>
                     <button type="button" onClick={() => setSel(s)} className={`flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border p-3 text-left ${sel?.id === s.id ? 'border-noir' : 'border-transparent hover:bg-clair'}`}>
