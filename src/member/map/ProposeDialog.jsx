@@ -155,6 +155,14 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
   const [dup, setDup] = useState(null)
   const [done, setDone] = useState(null)
 
+  // La ville peut arriver après l'ouverture : on la reprend dès qu'elle est connue.
+  useEffect(() => {
+    if (!city || shopCity) return
+    setShopCity({ ...city, existing: true, country: city.country_name, cc: city.country_code })
+    if (pinSource === 'none') setPoint({ lat: city.lat, lng: city.lng })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [city])
+
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && !busy && onClose()
     window.addEventListener('keydown', onKey)
@@ -407,6 +415,7 @@ export default function ProposeDialog({ t, lang, city, desktop, onClose, onDone 
             <span className="truncate">{[shopCity?.name, shopCity?.country].filter(Boolean).join(', ')}</span>
           </div>
           <p className="mt-1.5 font-body text-[13px] text-gris">{f.cityLocked}</p>
+          {req('city')}
         </div>
         <div>
           {label(desktop ? f.details : f.detailsShort, f.optional)}
