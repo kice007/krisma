@@ -624,7 +624,8 @@ export default function MapPage() {
         </div>
       </Sheet>
 
-      {propose && isMember && createPortal(<ProposeDialog t={t} lang={lang} city={homeCity || city} desktop={desktop} onClose={() => setPropose(false)} onDone={afterProposal} />, document.body)}
+      {/* On attend la liste des villes : sinon la fenêtre s'ouvre sans ville et « Soumettre » ne fait rien. */}
+      {propose && isMember && cities && createPortal(<ProposeDialog t={t} lang={lang} city={homeCity || city} desktop={desktop} onClose={() => setPropose(false)} onDone={afterProposal} />, document.body)}
     </div>
   )
 }
