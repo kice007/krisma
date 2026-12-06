@@ -19,6 +19,7 @@ export default function Members() {
   const [city, setCity] = useState('')
   const [country, setCountry] = useState('')
   const [flagged, setFlagged] = useState(false)
+  const [pay, setPay] = useState('')
   const [page, setPage] = useState(0)
   const [rows, setRows] = useState(null)
   const [cities, setCities] = useState([])
@@ -32,7 +33,7 @@ export default function Members() {
     const t = setTimeout(() => setQ(search.trim()), 300)
     return () => clearTimeout(t)
   }, [search])
-  useEffect(() => setPage(0), [q, status, city, country, flagged])
+  useEffect(() => setPage(0), [q, status, city, country, flagged, pay])
   useEffect(() => {
     setRows(null)
     rpc('admin_list_members', {
@@ -43,8 +44,9 @@ export default function Members() {
       p_flagged: flagged,
       p_limit: PAGE,
       p_offset: page * PAGE,
+      p_pay: pay || null,
     }).then(setRows, (e) => setError(errText(e)))
-  }, [q, status, city, country, flagged, page])
+  }, [q, status, city, country, flagged, pay, page])
 
   const countries = useMemo(() => [...new Set(cities.map((c) => c.country_code))].sort(), [cities])
   const total = rows?.[0] ? Number(rows[0].total) : 0
@@ -76,6 +78,7 @@ export default function Members() {
         <Select label="Ville" value={city} onChange={setCity} options={[['', 'toutes'], ...cities.filter((c) => c.members > 0).map((c) => [c.city_id, c.city])]} />
         <Select label="Pays" value={country} onChange={setCountry} options={[['', 'tous'], ...countries.map((c) => [c, countryName(c, 'fr')])]} />
         <Select label="Statut" value={status} onChange={setStatus} options={[['', 'tous'], ...Object.entries(MEMBER_STATUS).map(([k, [l]]) => [k, l])]} />
+        <Select label="4,99 €/mois (Q11)" value={pay} onChange={setPay} options={[['', 'tous'], ...QA.pay.options, ['none', 'sans réponse']]} />
         <button
           type="button"
           aria-pressed={flagged}
@@ -93,10 +96,10 @@ export default function Members() {
           <Empty>Aucun membre ne correspond à ces filtres.</Empty>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[880px] border-collapse text-left font-body text-[14px]">
+            <table className="w-full min-w-[960px] border-collapse text-left font-body text-[14px]">
               <thead className="text-[12px] text-gris">
                 <tr className="border-b border-ligne">
-                  {['Membre', 'E-mail', 'Ville', 'Statut', 'Points', 'Filleuls', 'Inscrit le', 'Signal'].map((h) => (
+                  {['Membre', 'E-mail', 'Ville', '4,99 €', 'Statut', 'Points', 'Filleuls', 'Inscrit le', 'Signal'].map((h) => (
                     <th key={h} className="px-5 py-3.5 font-medium">
                       {h}
                     </th>
@@ -116,6 +119,7 @@ export default function Members() {
                       </td>
                       <td className="max-w-[240px] truncate px-5 py-3.5">{m.email}</td>
                       <td className="px-5 py-3.5">{m.city || '—'}</td>
+                      <td className="px-5 py-3.5">{PAY_SHORT[m.willing_to_pay] || '—'}</td>
                       <td className="px-5 py-3.5">
                         <Badge tone={tone}>{label}</Badge>
                       </td>
@@ -153,6 +157,7 @@ export default function Members() {
 }
 
 const QA = TEXT.fr.q
+const PAY_SHORT = { yes: 'Oui', maybe: 'Peut-être', no: 'Non' }
 const opt = (list, code) => (code ? (list.find(([c]) => c === code) || [null, code])[1] : '—')
 
 // AM3 — Fiche d'un membre : signaux, réponses, points (corrections), filleuls.
