@@ -8,7 +8,8 @@
 // l'inscription (+170, +50 au parrain), et la personne arrive sur
 // /waitlist/bienvenue, qui l'envoie choisir son mot de passe.
 //
-// Appel (secret CRON_SECRET dans l'en-tête x-cron-secret) :
+// Appel avec l'en-tête x-reminder-secret = secret REMINDER_SECRET (propre à cette fonction,
+// créé dans Supabase > Edge Functions > Secrets) :
 //   POST /functions/v1/verify-reminder            → liste, sans rien envoyer
 //   POST /functions/v1/verify-reminder?send=1     → envoie
 // Un e-mail par personne au plus : profiles.verify_reminder_sent_at.
@@ -18,7 +19,7 @@ import { render, type Row } from '../send-emails/templates.ts'
 const SITE = Deno.env.get('SITE_URL') ?? 'https://www.krisma.io'
 const FROM = Deno.env.get('EMAIL_FROM') ?? 'KRISMA <waitlist@krisma.io>'
 const RESEND = Deno.env.get('RESEND_API_KEY')
-const CRON_SECRET = Deno.env.get('CRON_SECRET')
+const SECRET = Deno.env.get('REMINDER_SECRET')
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false, autoRefreshToken: false },
@@ -28,7 +29,7 @@ const mask = (e: string) => e.replace(/^(.{2}).*(@.*)$/, '$1•••$2')
 
 Deno.serve(async (req) => {
   // Sans secret configuré, la fonction refuse tout : elle génère des liens de connexion.
-  if (!CRON_SECRET || req.headers.get('x-cron-secret') !== CRON_SECRET) {
+  if (!SECRET || req.headers.get('x-reminder-secret') !== SECRET) {
     return Response.json({ error: 'forbidden' }, { status: 403 })
   }
   const send = new URL(req.url).searchParams.get('send') === '1'
