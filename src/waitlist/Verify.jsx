@@ -4,7 +4,7 @@ import { Inbox, Mail, MousePointerClick, RotateCw, Timer } from '../components/i
 import { currentUser, supabase } from '../lib/supabase'
 import FlowLayout, { Loading, useT } from './Layout'
 import { Alert, Btn, Field, Sub, Title, Turnstile, captchaEnabled, useCaptcha } from './ui'
-import { EMAIL_RE, mailboxUrl, store } from './store'
+import { EMAIL_RE, store } from './store'
 import { errorText } from './text'
 import { PATHS, emailVerified, isPreview, myDashboard, refreshAfterConfirm, sendConfirmation } from './flow'
 
@@ -109,7 +109,6 @@ export default function Verify() {
   }
 
   if (!ready) return <Loading />
-  const box = mailboxUrl(email)
   const mm = `${Math.floor(wait / 60)}:${String(wait % 60).padStart(2, '0')}`
 
   return (
@@ -162,11 +161,6 @@ export default function Verify() {
             {notice && <p className="font-body text-[14px] font-medium text-vert">{notice}</p>}
             {captchaEnabled && wait <= 0 && <Turnstile key={captcha.key} onToken={captcha.onToken} lang={lang} />}
             <div className="flex w-full flex-col justify-center gap-2.5 sm:flex-row">
-              {box && (
-                <a href={box} target="_blank" rel="noreferrer" className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-noir px-6 font-body text-[15px] font-semibold text-white hover:bg-[#2b2b2b] lg:h-14">
-                  {v.open}
-                </a>
-              )}
               <Btn type="button" tone="ghost" icon={RotateCw} busy={busy} disabled={wait > 0} onClick={resend}>
                 {wait > 0 ? `${v.resend} (${mm})` : v.resend}
               </Btn>

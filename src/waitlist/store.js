@@ -39,15 +39,3 @@ export const publicName = (first, last) => [cleanName(first), cleanName(last) ? 
 // Mot de passe : 8 caractères, une majuscule, une minuscule, un chiffre.
 export const passwordRules = (p) => [p.length >= 8, /[a-z]/.test(p) && /[A-Z]/.test(p), /\d/.test(p)]
 
-// Lien direct vers la messagerie la plus probable, d'après le domaine.
-export function mailboxUrl(email) {
-  const d = (email.split('@')[1] || '').toLowerCase()
-  if (['gmail.com', 'googlemail.com'].includes(d)) return 'https://mail.google.com/mail/u/0/#inbox'
-  if (/^(outlook|hotmail|live|msn)\./.test(d)) return 'https://outlook.live.com/mail/'
-  if (/^yahoo\./.test(d)) return 'https://mail.yahoo.com/'
-  if (['icloud.com', 'me.com', 'mac.com'].includes(d)) return 'https://www.icloud.com/mail'
-  if (['proton.me', 'protonmail.com', 'pm.me'].includes(d)) return 'https://mail.proton.me/'
-  if (['orange.fr', 'wanadoo.fr'].includes(d)) return 'https://messagerie.orange.fr/'
-  if (['gmx.fr', 'gmx.com', 'gmx.net'].includes(d)) return 'https://www.gmx.fr/'
-  return null
-}
