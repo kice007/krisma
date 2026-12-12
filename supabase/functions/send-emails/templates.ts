@@ -1,4 +1,4 @@
-// Modèles des e-mails de campagne (maquettes E2 à E4 + campagne v1.0), FR / EN.
+// Modèles des e-mails de campagne (maquettes E2 à E4 + campagne V3), FR / EN.
 // Même habillage que les e-mails d'authentification (supabase/templates).
 
 export type Template =
@@ -65,38 +65,28 @@ export function render(row: Row, site: string, pts: Points = DEFAULT_POINTS) {
       : ['Tu as répondu au questionnaire KRISMA, merci ! Mais ton adresse e-mail n’a jamais été confirmée : ton inscription est en attente, sans points pour toi ni pour la personne qui t’a invité·e.', `Un clic sur le bouton ci-dessous confirme ton adresse, valide ton inscription et te crédite tes ${pts.signup} points. Tu choisiras ensuite ton mot de passe.`, '<span style="color:#6b6b6b;">Ce lien est personnel, valable 24 heures et ne fonctionne qu’une seule fois.</span>']
     cta = [en ? 'Confirm my address' : 'Confirmer mon adresse', String(row.payload.link ?? site)]
   } else if (row.template === 'welcome') {
-    const num = row.payload.signup_number ? n(row.payload.signup_number) : null
-    if (row.payload.group === 'standard') {
-      // Groupe standard (n° 10 001 à 20 000) : 3 mois offerts, ni points ni classement.
-      head = ['3', en ? 'months free' : 'mois offerts']
-      subject = en ? 'Your place on the KRISMA waitlist is confirmed' : 'Ta place sur la liste d’attente KRISMA est confirmée'
-      title = en ? 'Your place is reserved!' : 'Ta place est réservée !'
-      paragraphs = en
-        ? [`Your sign-up is confirmed: you are member no. ${num ?? '—'} of the KRISMA waitlist, in the standard group. The 10,000 priority places are taken, but your first 3 months of subscription are free.`, 'You can still suggest the shops in your neighbourhood on KRISMA Map and vote for your favourites: they help KRISMA choose its first partners.', '<span style="color:#6b6b6b;">Your free months start when your KRISMA account is activated.</span>']
-        : [`Ton inscription est validée : tu es le membre n° ${num ?? '—'} de la liste d’attente KRISMA, dans le groupe standard. Les 10 000 places prioritaires sont prises, mais tes 3 premiers mois d’abonnement sont offerts.`, 'Tu peux toujours proposer les commerces de ton quartier sur KRISMA Map et voter pour tes favoris : ils aident KRISMA à choisir ses premiers partenaires.', '<span style="color:#6b6b6b;">Tes mois offerts démarrent à l’activation de ton compte KRISMA.</span>']
-      cta = [en ? 'Go to my space' : 'Voir mon espace', `${site}/espace`]
-    } else {
-      head = [`+${n(row.payload.points ?? pts.signup)}`, 'points']
-      subject = en ? `Welcome among the first 10,000 KRISMA members: +${n(row.payload.points ?? pts.signup)} points` : `Bienvenue parmi les 10 000 premiers membres KRISMA : +${n(row.payload.points ?? pts.signup)} points`
-      title = en ? 'Welcome among the first 10,000!' : 'Bienvenue parmi les 10 000 premiers !'
-      paragraphs = en
-        ? [`Your sign-up is confirmed${num ? `: you are member no. ${num}, in the priority group` : ''}. Your first 3 months of subscription are free and your first ${n(row.payload.points ?? pts.signup)} points are credited. You are currently ${rank} on the leaderboard.`, `To win up to 24 extra months: refer your friends (+${pts.referral} points per confirmed referral), suggest the shops in your neighbourhood (+${pts.shop} points per approved shop) and vote for your favourites (+${pts.vote} points). You need at least 500 points and a place in the top 2,000 when the campaign closes.`, 'Not in the top 2,000? Every 3 confirmed referrals still give you 1 more month (up to 3).']
-        : [`Ton inscription est validée${num ? ` : tu es le membre n° ${num}, dans le groupe prioritaire` : ''}. Tes 3 premiers mois d’abonnement sont offerts et tes ${n(row.payload.points ?? pts.signup)} premiers points sont crédités. Tu es actuellement ${rank} au classement.`, `Pour gagner jusqu’à 24 mois de plus : parraine tes proches (+${pts.referral} points par parrainage validé), propose les commerces de ton quartier (+${pts.shop} points par commerce validé) et vote pour tes favoris (+${pts.vote} points). Il faut au moins 500 points et une place dans le top 2 000 à la clôture.`, 'Pas dans le top 2 000 ? Chaque tranche de 3 parrainages validés te donne quand même 1 mois de plus (jusqu’à 3).']
-      box = [en ? 'Your referral link' : 'Ton lien de parrainage', shortLink]
-      cta = [en ? 'Go to my space' : 'Voir mon espace', `${site}/espace`]
-    }
+    // Campagne V3 : même e-mail pour tous, sans numéro ni groupe.
+    const got = n(row.payload.points ?? pts.signup)
+    head = [`+${got}`, 'points']
+    subject = en ? `Welcome to the KRISMA community: +${got} points` : `Bienvenue dans la communauté KRISMA : +${got} points`
+    title = en ? 'Welcome to the KRISMA community!' : 'Bienvenue dans la communauté KRISMA !'
+    paragraphs = en
+      ? [`Your sign-up is confirmed. Your first 3 months of subscription are free and your first ${got} points are credited. You are currently ${rank} on the leaderboard.`, `Every rank can change until the campaign closes: your commitment counts, not your sign-up date. Refer your friends (+${pts.referral} points per confirmed referral), suggest the shops in your neighbourhood (+${pts.shop} points per approved shop) and vote for your favourites (+${pts.vote} points).`, 'At closing, the Top 2,000 with at least 500 points win 6 to 24 extra months. Elsewhere in the Top 10,000, every 3 confirmed referrals give 1 more month (up to 3).']
+      : [`Ton inscription est validée. Tes 3 premiers mois d’abonnement sont offerts et tes ${got} premiers points sont crédités. Tu es actuellement ${rank} au classement.`, `Tous les rangs peuvent évoluer jusqu’à la clôture : c’est ton engagement qui compte, pas ta date d’inscription. Parraine tes proches (+${pts.referral} points par parrainage validé), propose les commerces de ton quartier (+${pts.shop} points par commerce validé) et vote pour tes favoris (+${pts.vote} points).`, 'À la clôture, le Top 2 000 avec au moins 500 points gagne de 6 à 24 mois de plus. Ailleurs dans le Top 10 000, chaque tranche de 3 parrainages validés donne 1 mois de plus (jusqu’à 3).']
+    box = [en ? 'Your referral link' : 'Ton lien de parrainage', shortLink]
+    cta = [en ? 'Go to my space' : 'Voir mon espace', `${site}/espace`]
   } else if (row.template === 'month_unlocked') {
-    // 3e, 6e ou 9e parrainage validé (groupe prioritaire).
+    // 3e, 6e ou 9e parrainage validé. V3 : mois provisoires, acquis seulement dans le Top 10 000 final.
     const months = Number(row.payload.months ?? 1)
     const refs = Number(row.payload.referrals ?? months * 3)
     head = [`+${months}`, en ? (months > 1 ? 'months' : 'month') : 'mois']
     const ordFr = ['', 'premier', 'deuxième', 'troisième'][months] ?? `${months}e`
     const ordEn = ['', 'first', 'second', 'third'][months] ?? `${months}th`
-    subject = en ? `You unlocked your ${ordEn} referral month` : `Tu as débloqué ton ${ordFr} mois de parrainage`
+    subject = en ? `You unlocked your ${ordEn} provisional referral month` : `Tu as débloqué ton ${ordFr} mois de parrainage provisoire`
     title = en ? `${refs} confirmed referrals: +${months} ${months > 1 ? 'months' : 'month'}` : `${refs} parrainages validés : +${months} mois`
     paragraphs = en
-      ? [`Thanks to your link, ${refs} friends have confirmed their sign-up. You now earn ${months} referral ${months > 1 ? 'months' : 'month'} on top of your 3 free months.`, months < 3 ? 'Three more confirmed referrals unlock the next month (3 months maximum).' : 'That is the referral maximum. To go further, aim for the top 2,000 with at least 500 points: up to 24 extra months.', '<span style="color:#6b6b6b;">Ranking and referral rewards do not add up: only the better of the two is added to your 3 months. Rewards stay provisional until the campaign closes and results are checked.</span>']
-      : [`Grâce à ton lien, ${refs} proches ont validé leur inscription. Tu gagnes ${months} mois de parrainage en plus de tes 3 mois offerts.`, months < 3 ? 'Encore 3 parrainages validés pour débloquer le mois suivant (3 mois au plus).' : 'C’est le maximum du parrainage. Pour aller plus loin, vise le top 2 000 avec au moins 500 points : jusqu’à 24 mois de plus.', '<span style="color:#6b6b6b;">Classement et parrainage ne se cumulent pas : seule la meilleure des deux récompenses s’ajoute à tes 3 mois. Récompense provisoire jusqu’à la clôture et la vérification des résultats.</span>']
+      ? [`Thanks to your link, ${refs} friends have confirmed their sign-up. That is ${months} referral ${months > 1 ? 'months' : 'month'} on top of your 3 free months, if you finish in the Top 10,000.`, months < 3 ? 'Three more confirmed referrals unlock the next month (3 months maximum). Each referral also gives you points to climb the leaderboard.' : 'That is the referral maximum. To go further, aim for the Top 2,000 with at least 500 points: up to 24 extra months.', '<span style="color:#6b6b6b;">This reward is provisional: it only counts if you are in the Top 10,000 when the campaign closes. Ranking and referral rewards do not add up: only one of the two is added to your 3 months.</span>']
+      : [`Grâce à ton lien, ${refs} proches ont validé leur inscription. Cela représente ${months} mois de parrainage en plus de tes 3 mois offerts, si tu termines dans le Top 10 000.`, months < 3 ? 'Encore 3 parrainages validés pour débloquer le mois suivant (3 mois au plus). Chaque parrainage te rapporte aussi des points pour grimper au classement.' : 'C’est le maximum du parrainage. Pour aller plus loin, vise le Top 2 000 avec au moins 500 points : jusqu’à 24 mois de plus.', '<span style="color:#6b6b6b;">Récompense provisoire : elle ne compte que si tu es dans le Top 10 000 à la clôture. Classement et parrainage ne se cumulent pas : une seule des deux récompenses s’ajoute à tes 3 mois.</span>']
     box = [en ? 'Your referral link' : 'Ton lien de parrainage', shortLink]
     cta = [en ? 'See my rewards' : 'Voir mes récompenses', `${site}/espace`]
   } else if (row.template === 'campaign_closed') {
@@ -111,30 +101,20 @@ export function render(row: Row, site: string, pts: Points = DEFAULT_POINTS) {
     const detail = en
       ? rm > 0 ? `3 free months + ${rm} months from the leaderboard${r ? `, rank ${r}` : ''}` : fm > 0 ? `3 free months + ${fm} referral ${fm > 1 ? 'months' : 'month'}` : '3 free months'
       : rm > 0 ? `3 mois offerts + ${rm} mois du classement${r ? `, rang ${r}` : ''}` : fm > 0 ? `3 mois offerts + ${fm} mois de parrainage` : '3 mois offerts'
-    paragraphs = row.payload.group === 'standard'
-      ? en
-        ? ['Thank you! The KRISMA pre-registration campaign is over: sign-ups are now closed.', 'Your 3 free months of subscription are confirmed. They will start when your KRISMA account is activated.']
-        : ['Merci ! La campagne de préinscription KRISMA est terminée : les inscriptions sont maintenant fermées.', 'Tes 3 mois d’abonnement offerts sont confirmés. Ils démarreront à l’activation de ton compte KRISMA.']
-      : en
-        ? ['Thank you! The KRISMA pre-registration campaign is over: sign-ups and points are now stopped.', `Your provisional reward: <strong>${n(total)} months of subscription free</strong> (${detail}).`, 'The team is now checking referrals and shops before publishing the final results in your space. Your free months will start when your KRISMA account is activated.']
-        : ['Merci ! La campagne de préinscription KRISMA est terminée : les inscriptions et les gains de points sont arrêtés.', `Ta récompense provisoire : <strong>${n(total)} mois d’abonnement offerts</strong> (${detail}).`, 'L’équipe vérifie maintenant les parrainages et les commerces avant de publier les résultats définitifs dans ton espace. Tes mois offerts démarreront à l’activation de ton compte KRISMA.']
+    paragraphs = en
+      ? ['Thank you! The KRISMA pre-registration campaign is over: sign-ups and points are now stopped.', `Your provisional reward: <strong>${n(total)} months of subscription free</strong> (${detail}).`, 'The team is now checking referrals and shops before publishing the final results in your space. Your free months will start when your KRISMA account is activated.']
+      : ['Merci ! La campagne de préinscription KRISMA est terminée : les inscriptions et les gains de points sont arrêtés.', `Ta récompense provisoire : <strong>${n(total)} mois d’abonnement offerts</strong> (${detail}).`, 'L’équipe vérifie maintenant les parrainages et les commerces avant de publier les résultats définitifs dans ton espace. Tes mois offerts démarreront à l’activation de ton compte KRISMA.']
     cta = [en ? 'See my space' : 'Voir mon espace', `${site}/espace`]
   } else if (row.template === 'campaign_announce') {
-    // Annonce des nouvelles récompenses aux membres déjà inscrits (une fois).
-    const num = row.payload.signup_number ? n(row.payload.signup_number) : '—'
-    const standard = row.payload.group === 'standard'
-    head = [standard ? '3' : '27', en ? (standard ? 'months free' : 'months free, at most') : standard ? 'mois offerts' : 'mois offerts au plus']
-    subject = en ? 'New KRISMA rewards: up to 27 months free' : 'Nouvelles récompenses KRISMA : jusqu’à 27 mois offerts'
+    // Annonce des règles V3 aux membres déjà inscrits (une fois, bouton de l'admin).
+    head = ['27', en ? 'months free, at most' : 'mois offerts au plus']
+    subject = en ? 'KRISMA rewards: your commitment counts, not your sign-up date' : 'Récompenses KRISMA : ton engagement compte, pas ta date d’inscription'
     title = en ? 'The KRISMA rewards are changing' : 'Les récompenses KRISMA évoluent'
     const li = (t: string) => `• ${t}`
-    paragraphs = standard
-      ? en
-        ? [`You are member no. ${num} of the waitlist, in the standard group.`, 'The list is now limited to 20,000 places. Whatever happens, your first 3 months of subscription are free.']
-        : [`Tu es le membre n° ${num} de la liste d’attente, dans le groupe standard.`, 'La liste est désormais limitée à 20 000 places. Quoi qu’il arrive, tes 3 premiers mois d’abonnement sont offerts.']
-      : en
-        ? [`Good news: you are member no. ${num}, so you are among the first 10,000 members (priority group).`, [li('Your first 3 months of subscription are free, whatever happens.'), li('The leaderboard now rewards the top 2,000 (with at least 500 points): from 6 to 24 extra months depending on your rank.'), li('New: every 3 confirmed referrals give you 1 more month (up to 3), even outside the leaderboard. Ranking and referral rewards do not add up: the better one counts.')].join('<br>'), `Your points are kept: ${n(row.points)} points, rank ${rank}.`, 'The list is limited to 20,000 places: share your link while priority places remain.']
-        : [`Bonne nouvelle : tu es le membre n° ${num}, tu fais donc partie des 10 000 premiers inscrits (groupe prioritaire).`, [li('Tes 3 premiers mois d’abonnement sont offerts, quoi qu’il arrive.'), li('Le classement récompense désormais le top 2 000 (avec au moins 500 points) : de 6 à 24 mois de plus selon ton rang.'), li('Nouveau : chaque tranche de 3 parrainages validés te donne 1 mois de plus (jusqu’à 3), même hors du classement. Classement et parrainage ne se cumulent pas : la meilleure des deux récompenses compte.')].join('<br>'), `Tes points sont conservés : ${n(row.points)} points, rang ${rank}.`, 'La liste est limitée à 20 000 places : partage ton lien tant qu’il reste des places prioritaires.']
-    if (!standard) box = [en ? 'Your referral link' : 'Ton lien de parrainage', shortLink]
+    paragraphs = en
+      ? ['We have updated the waitlist rules so that everyone gets the same chance, whenever they signed up.', [li('Your first 3 months of subscription are free, whatever happens.'), li('At closing, the Top 2,000 with at least 500 points win 6 to 24 extra months depending on their rank.'), li('Elsewhere in the Top 10,000, every 3 confirmed referrals give 1 more month (up to 3). The two rewards do not add up.'), li('Every rank can change until closing: nothing is secured at sign-up, and the sign-up date never breaks a tie.')].join('<br>'), `Your points are kept: ${n(row.points)} points, rank ${rank}.`]
+      : ['Nous avons fait évoluer les règles de la liste d’attente pour que chacun ait les mêmes chances, quelle que soit sa date d’inscription.', [li('Tes 3 premiers mois d’abonnement sont offerts, quoi qu’il arrive.'), li('À la clôture, le Top 2 000 avec au moins 500 points gagne de 6 à 24 mois de plus selon son rang.'), li('Ailleurs dans le Top 10 000, chaque tranche de 3 parrainages validés donne 1 mois de plus (jusqu’à 3). Les deux récompenses ne se cumulent pas.'), li('Tous les rangs peuvent évoluer jusqu’à la clôture : rien n’est acquis à l’inscription, et la date d’inscription ne départage jamais les égalités.')].join('<br>'), `Tes points sont conservés : ${n(row.points)} points, rang ${rank}.`]
+    box = [en ? 'Your referral link' : 'Ton lien de parrainage', shortLink]
     cta = [en ? 'See my rewards' : 'Voir mes récompenses', `${site}/espace`]
   } else if (row.template === 'referral_awarded') {
     const points = Number(row.payload.points ?? pts.referral)

@@ -12,9 +12,9 @@ const STATUS = {
   final: ['Récompenses figées', 'dark', 'Les récompenses définitives sont enregistrées et visibles dans l’espace des membres.'],
 }
 const EMAILS = [
-  ['welcome', 'Bienvenue (prioritaire ou standard)'],
+  ['welcome', 'Bienvenue'],
   ['month_unlocked', 'Mois de parrainage débloqué'],
-  ['campaign_announce', 'Annonce des nouvelles récompenses'],
+  ['campaign_announce', 'Annonce des règles V3'],
   ['campaign_closed', 'Clôture de la campagne'],
 ]
 const KINDS = ['signup', 'referral', 'shop', 'vote']
@@ -79,7 +79,7 @@ function PointsRow({ row, canEdit, onSaved }) {
   )
 }
 
-// Campagne v1.0 : statut, barème, récompenses, e-mails et exports.
+// Campagne V3 : statut, barème, récompenses (Top 2 000 / Top 10 000), e-mails et exports.
 export default function Campaign() {
   const { canSuper } = useAdmin()
   const [c, setC] = useState(null)
@@ -109,7 +109,6 @@ export default function Campaign() {
   const [label, tone, help] = STATUS[c.status]
   const final = c.status === 'final'
   const takenPct = Math.min(100, (c.places_taken / c.capacity) * 100)
-  const priorityLeft = Math.max(0, c.priority_size - c.places_taken)
   const r = c.rewards || {}
 
   const actions = {
@@ -134,7 +133,7 @@ export default function Campaign() {
     },
     announce: {
       title: 'Envoyer l’annonce ?',
-      text: `Les ${fmt(c.members)} membres inscrits reçoivent l’e-mail « Nouvelles récompenses KRISMA : jusqu’à 27 mois offerts » : leur numéro, leur groupe, les 3 mois offerts, les paliers du top 2 000, le mois par tranche de 3 parrainages, leurs points et leur rang. Elle ne part qu’une seule fois.`,
+      text: `Les ${fmt(c.members)} membres inscrits reçoivent l’e-mail « Récompenses KRISMA : ton engagement compte, pas ta date d’inscription » : les 3 mois garantis, les paliers du Top 2 000 (500 pts au moins), le mois par tranche de 3 parrainages dans le Top 10 000, le classement qui bouge jusqu’à la clôture, leurs points et leur rang. Elle ne part qu’une seule fois.`,
       confirm: 'Envoyer à tous',
       tone: 'orange',
       run: () => rpc('admin_send_campaign_announce'),
@@ -144,7 +143,7 @@ export default function Campaign() {
 
   return (
     <div>
-      <PageHead title="Campagne" sub={`${fmt(c.capacity)} places, dont ${fmt(c.priority_size)} prioritaires · récompenses ${final ? 'définitives' : 'provisoires'}`}>
+      <PageHead title="Campagne" sub={`${fmt(c.capacity)} places · bonus pour le Top ${fmt(c.bonus_size)} au rang final · récompenses ${final ? 'définitives' : 'provisoires'}`}>
         {[
           ['rewards', 'Récompenses'],
           ['ranking', 'Classement'],
@@ -166,14 +165,13 @@ export default function Campaign() {
           <p className="mt-2 font-body text-[14px] text-gris">{help}</p>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <Stat label="places prises" value={fmt(c.places_taken)} sub={`sur ${fmt(c.capacity)}`} />
-            <Stat label="places prioritaires restantes" value={fmt(priorityLeft)} />
-            <Stat label="places restantes au total" value={fmt(Math.max(0, c.capacity - c.places_taken))} />
+            <Stat label="places restantes" value={fmt(Math.max(0, c.capacity - c.places_taken))} />
+            <Stat label="remplissage" value={`${fmt(Math.floor(takenPct))} %`} />
           </div>
-          <div className="relative mt-5 h-2 rounded-full bg-clair">
+          <div className="mt-5 h-2 rounded-full bg-clair">
             <div className="h-full rounded-full bg-marque" style={{ width: `${Math.max(takenPct, 0.6)}%` }} />
-            <span className="absolute -top-1 h-4 w-px bg-noir" style={{ left: `${(c.priority_size / c.capacity) * 100}%` }} aria-hidden="true" />
           </div>
-          <p className="mt-2 font-body text-[12px] text-gris">Repère : fin des places prioritaires ({fmt(c.priority_size)})</p>
+          <p className="mt-2 font-body text-[12px] text-gris">Aucune règle ne change à la 10 000e inscription : le Top 10 000 se calcule sur le rang final.</p>
           {(c.closed_at || c.finalized_at) && (
             <p className="mt-4 font-body text-[13px] text-gris">
               {c.closed_at && `Close le ${date(c.closed_at, true)}${c.closed_by ? ` par ${c.closed_by}` : ' (liste pleine)'}`}
@@ -204,7 +202,7 @@ export default function Campaign() {
                 </>
               )}
               {final && <p className="font-body text-[14px] text-gris">La campagne est terminée. Les exports donnent les récompenses définitives.</p>}
-              <p className="font-body text-[12px] leading-[1.5] text-gris">La campagne se ferme aussi toute seule au {fmt(c.capacity)}e numéro.</p>
+              <p className="font-body text-[12px] leading-[1.5] text-gris">La campagne se ferme aussi toute seule à la {fmt(c.capacity)}e inscription validée.</p>
             </div>
           ) : (
             <p className="mt-3 font-body text-[14px] text-gris">Seul un super-admin peut clôturer la campagne, figer les récompenses ou modifier le barème.</p>
@@ -217,12 +215,13 @@ export default function Campaign() {
           <h2 className="font-body text-[15px] font-semibold">Récompenses</h2>
           <Badge tone={final ? 'dark' : 'neutral'}>{final ? 'Définitives' : 'Provisoires'}</Badge>
         </div>
-        <p className="mt-1 font-body text-[13px] text-gris">3 mois pour chacun, plus le classement (top 2 000, 500 pts au moins) ou, à défaut, le parrainage. Pas de cumul.</p>
-        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-          <Stat label="membres prioritaires" value={fmt(r.priority)} />
-          <Stat label="membres standard" value={fmt(r.standard)} />
+        <p className="mt-1 font-body text-[13px] text-gris">3 mois pour chacun. Bonus de classement : Top {fmt(c.top_size)} avec {fmt(c.min_points)} pts au moins. Sinon, dans le Top {fmt(c.bonus_size)} : 1 mois par tranche de 3 parrainages (3 au plus). Pas de cumul. Les rangs bougent jusqu’à la clôture.</p>
+        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+          <Stat label={`membres dans le Top ${fmt(c.top_size)}`} value={fmt(r.in_top2000)} sub={r.top2000_under_min ? `dont ${fmt(r.top2000_under_min)} sous ${fmt(c.min_points)} pts` : null} />
+          <Stat label={`membres dans le Top ${fmt(c.bonus_size)}`} value={fmt(r.in_top10000)} />
           <Stat label="gagnants du classement" value={fmt(r.ranking_winners)} />
-          <Stat label="gagnants du parrainage" value={fmt(r.referral_winners)} sub="hors classement" />
+          <Stat label="gagnants du parrainage" value={fmt(r.referral_winners)} sub="Top 10 000, sans bonus de classement" />
+          <Stat label="membres avec un bonus" value={fmt(r.bonus_winners)} />
           <Stat label="mois offerts au total" value={fmt(r.total_months)} />
           <Stat label="mois en plus des 3 offerts" value={fmt(r.extra_months)} />
         </div>
@@ -231,7 +230,7 @@ export default function Campaign() {
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
         <Card>
           <h2 className="font-body text-[15px] font-semibold">Barème des points</h2>
-          <p className="mt-1 font-body text-[13px] text-gris">S’applique aux prochains gains. Les points déjà gagnés gardent leur valeur. Le groupe standard ne gagne aucun point.</p>
+          <p className="mt-1 font-body text-[13px] text-gris">S’applique aux prochains gains. Les points déjà gagnés gardent leur valeur. Tous les membres validés gagnent des points.</p>
           <ul className="mt-2">
             {KINDS.map((k) => {
               const row = (c.points || []).find((p) => p.kind === k)
@@ -280,7 +279,7 @@ export default function Campaign() {
               </p>
             ) : (
               <>
-                <p className="mt-1 font-body text-[13px] leading-[1.5] text-gris">Présente les nouvelles récompenses (jusqu’à 27 mois offerts) aux {fmt(c.members)} membres actuels. Une seule fois.</p>
+                <p className="mt-1 font-body text-[13px] leading-[1.5] text-gris">Présente les règles V3 (3 mois garantis, Top 2 000 et Top 10 000 au rang final) aux {fmt(c.members)} membres actuels. Une seule fois.</p>
                 {canSuper && c.status === 'open' && (
                   <Button tone="orange" icon={Megaphone} className="mt-3" onClick={() => setAsk('announce')}>
                     Envoyer l’annonce

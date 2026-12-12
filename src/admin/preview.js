@@ -132,18 +132,18 @@ Object.assign(PREVIEW, {
   },
 })
 
-// Campagne v1.0
+// Campagne V3 (classement de tous les membres, pas de groupe)
 const CAMP_ROWS = Array.from({ length: 40 }, (_, i) => {
-  const rank = i < 30 ? i + 1 : null
-  const points = rank ? 1600 - i * 40 : 0
-  const referrals = rank ? Math.max(0, 26 - i) : 0
-  const rm = rank && points >= 500 ? (rank <= 10 ? 24 : 18) : 0
-  const fm = rank ? Math.min(3, Math.floor(referrals / 3)) : 0
-  return { signup_number: i + 1, member_group: rank ? 'priority' : 'standard', rank, pseudo: `Membre ${i + 1}`, email: `membre${i + 1}@exemple.fr`, points, referrals, ranking_months: rm, referral_months: fm, total_months: 3 + (rm || fm), final: false }
+  const rank = i + 1
+  const points = Math.max(170, 1600 - i * 40)
+  const referrals = Math.max(0, 26 - i)
+  const rm = points >= 500 ? (rank <= 10 ? 24 : 18) : 0
+  const fm = rm ? 0 : Math.min(3, Math.floor(referrals / 3))
+  return { member_id: 40 - i, rank, guaranteed_months: 3, pseudo: `Membre ${i + 1}`, email: `membre${i + 1}@exemple.fr`, points, referrals, ranking_months: rm, referral_months: fm, total_months: 3 + (rm || fm), final: false }
 })
 Object.assign(PREVIEW, {
   admin_get_campaign: {
-    status: 'open', capacity: 20000, priority_size: 10000, places_taken: 3640, closed_at: null, closed_by: null, finalized_at: null,
+    status: 'open', capacity: 20000, bonus_size: 10000, top_size: 2000, min_points: 500, places_taken: 3640, closed_at: null, closed_by: null, finalized_at: null,
     announce_sent_at: null, announce_sent_by: null, members: 3640,
     points: [
       { kind: 'signup', points: 170, updated_at: ago(400), updated_by: null },
@@ -151,7 +151,7 @@ Object.assign(PREVIEW, {
       { kind: 'shop', points: 20, updated_at: ago(400), updated_by: null },
       { kind: 'vote', points: 5, updated_at: ago(400), updated_by: null },
     ],
-    rewards: { priority: 3640, standard: 0, ranking_winners: 212, referral_winners: 388, total_months: 15210, extra_months: 4290 },
+    rewards: { in_top2000: 2000, in_top10000: 3640, top2000_under_min: 1788, ranking_winners: 212, referral_winners: 388, bonus_winners: 600, total_months: 15210, extra_months: 4290 },
     emails: { welcome: { queued: 2, sent: 3601, skipped: 0, failed: 0 }, month_unlocked: { queued: 0, sent: 412, skipped: 19, failed: 1 } },
   },
   admin_set_points: null,
