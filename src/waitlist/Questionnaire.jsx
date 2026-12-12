@@ -5,8 +5,7 @@ import { currentUser, rpc, supabase } from '../lib/supabase'
 import FlowLayout, { Loading, useT } from './Layout'
 import { Alert, Btn, Choices, CityInput, CountryPicker, Question, Title } from './ui'
 import { WORLD, countryName, errorText } from './text'
-import { PATHS, isPreview, myDashboard, sendConfirmation } from './flow'
-import { store } from './store'
+import { PATHS, emailVerified, isPreview, myDashboard } from './flow'
 
 const EMPTY = {
   origin_country: null,
@@ -93,6 +92,9 @@ export default function Questionnaire() {
       if (!alive) return
       if (d.status === 'none') return navigate(PATHS.signup, { replace: true })
       if (d.status === 'verified' || d.status === 'suspended') return navigate(PATHS.member, { replace: true })
+      // Pas de questionnaire tant que l'adresse n'est pas vérifiée (migration 23).
+      if (!(await emailVerified())) return navigate(PATHS.verify, { replace: true })
+      if (!alive) return
       const { data } = await supabase.from('questionnaire_responses').select('*').maybeSingle()
       if (!alive) return
       if (data) {
@@ -164,16 +166,6 @@ export default function Questionnaire() {
       return
     }
     if (res.status === 'verified') return navigate(PATHS.welcome)
-    // En attente de l'e-mail : envoie le lien de confirmation s'il ne l'a pas encore été.
-    const user = await currentUser()
-    const email = store.email()
-    if (!user.email && !user.new_email && email) {
-      try {
-        await sendConfirmation(email, lang)
-      } catch (err) {
-        return navigate(PATHS.verify, { state: { sendError: err.code || err.message } })
-      }
-    }
     navigate(PATHS.verify)
   }
 
@@ -193,6 +185,7 @@ export default function Questionnaire() {
       else await finish()
     } catch (err) {
       if (err.code === 'questionnaire_locked') return navigate(PATHS.member)
+      if (err.code === 'email_not_verified') return navigate(PATHS.verify)
       if (err.code === 'registration_not_started' || err.code === 'not_authenticated') return navigate(PATHS.signup)
       setError(errorText(t, err))
     } finally {
@@ -218,7 +211,7 @@ export default function Questionnaire() {
 
   return (
     <FlowLayout
-      step={1}
+      step={2}
       mobileTitle={q.mobileTitle}
       onBack={prev}
       center={false}

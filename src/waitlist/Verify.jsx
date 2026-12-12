@@ -6,11 +6,12 @@ import FlowLayout, { Loading, useT } from './Layout'
 import { Alert, Btn, Field, Sub, Title, Turnstile, captchaEnabled, useCaptcha } from './ui'
 import { EMAIL_RE, mailboxUrl, store } from './store'
 import { errorText } from './text'
-import { PATHS, isPreview, myDashboard, sendConfirmation } from './flow'
+import { PATHS, emailVerified, isPreview, myDashboard, refreshAfterConfirm, sendConfirmation } from './flow'
 
 const COOLDOWN = 60
 
-// W07 — Vérifie ta boîte mail. La page passe seule à W08 dès que le lien est cliqué.
+// W07 — Vérifie ta boîte mail, juste après l'inscription (migration 23 : plus de
+// questionnaire sans adresse vérifiée). La page passe seule à la suite dès que le lien est cliqué.
 export default function Verify() {
   const { t, lang } = useT()
   const v = t.verify
@@ -37,8 +38,10 @@ export default function Verify() {
       if (!user) return navigate(PATHS.signup, { replace: true })
       const d = await myDashboard()
       if (!alive) return
-      if (d.status === 'verified') return navigate(PATHS.welcome, { replace: true })
-      if (d.status === 'draft' || d.status === 'none') return navigate(PATHS.question(1), { replace: true })
+      if (d.status === 'none') return navigate(PATHS.signup, { replace: true })
+      if (d.status === 'verified' || d.status === 'suspended') return navigate(PATHS.welcome, { replace: true })
+      if (await emailVerified()) return navigate(d.status === 'draft' ? PATHS.question(1) : PATHS.welcome, { replace: true })
+      if (!alive) return
       const pending = user.new_email || user.email || ''
       setEmail(pending || store.email())
       setEditing(!pending)
@@ -54,8 +57,10 @@ export default function Verify() {
   useEffect(() => {
     if (!ready || isPreview()) return
     const check = async () => {
+      if (!(await emailVerified())) return
+      await refreshAfterConfirm()
       const d = await myDashboard()
-      if (d.status === 'verified') navigate(PATHS.welcome, { replace: true })
+      navigate(d.status === 'draft' ? PATHS.question(1) : PATHS.welcome, { replace: true })
     }
     const id = setInterval(check, 4000)
     window.addEventListener('focus', check)
@@ -108,7 +113,7 @@ export default function Verify() {
   const mm = `${Math.floor(wait / 60)}:${String(wait % 60).padStart(2, '0')}`
 
   return (
-    <FlowLayout step={2} mobileTitle={v.mobileTitle} backTo={PATHS.question(4)}>
+    <FlowLayout step={1} mobileTitle={v.mobileTitle} backTo={PATHS.signup}>
       <div className="flex flex-col items-center gap-6 text-center">
         <div className="flex h-28 w-28 items-center justify-center rounded-full bg-clair">
           <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-noir">
@@ -141,6 +146,9 @@ export default function Verify() {
                 <Mail size={15} className="shrink-0" />
                 <span className="truncate">{email}</span>
               </span>
+            </div>
+            <div className="w-full text-left">
+              <Alert tone="warn">{v.warn}</Alert>
             </div>
             <ul className="flex w-full flex-col gap-3 rounded-[20px] bg-clair p-5 text-left font-body text-[14px] leading-[1.45] text-noir">
               {[Timer, MousePointerClick, Inbox].map((Icon, i) => (

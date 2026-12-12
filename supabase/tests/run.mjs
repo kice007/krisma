@@ -88,10 +88,11 @@ const FULL = {
   local_shop_frequency: "weekly", local_shop_spend: "100_249", interest_cashback: "fairly",
   services: ["account_card", "cashback"], willing_to_pay: "maybe", usage_intent: "primary",
 };
-async function register(uid, fullName, { code = null, email, confirmFirst = false } = {}) {
+async function register(uid, fullName, { code = null, email, confirmFirst = true } = {}) {
   const [first, ...rest] = fullName.split(" ");
   await rpc(uid, "start_registration", { p_first_name: first, p_last_name: rest.join(" "), p_accept_rules: true, p_consent_marketing: false, p_locale: "fr", p_referral_code: code });
-  if (confirmFirst) await confirmEmail(uid, email);
+  // Migration 23 : l'e-mail est vérifié avant le questionnaire.
+  if (confirmFirst && email) await confirmEmail(uid, email);
   await rpc(uid, "set_my_city", PARIS);
   await rpc(uid, "save_questionnaire", { p_answers: JSON.stringify(FULL) });
   const res = await rpc(uid, "complete_questionnaire");
@@ -101,11 +102,10 @@ async function register(uid, fullName, { code = null, email, confirmFirst = fals
 const total = async (uid) => (await db.query("select points from public.member_totals where id = $1", [uid])).rows[0]?.points ?? 0;
 
 // --- Scénarios -----------------------------------------------------------------
-console.log("\n1. Inscription standard (questionnaire puis e-mail)");
+console.log("\n1. Inscription standard (e-mail vérifié, puis questionnaire)");
 const A = await newAnonUser();
 const resA = await register(A, "Amina Kouassi", { email: "amina@gmail.com" });
-ok(resA.status === "awaiting_email", "questionnaire terminé → en attente de l'e-mail");
-ok((await db.query("select status from public.profiles where id=$1", [A])).rows[0].status === "verified", "e-mail confirmé → inscription validée");
+ok(resA.status === "verified", "questionnaire terminé avec e-mail vérifié → inscription validée");
 ok((await total(A)) === 170, "+170 points attribués");
 await db.query("select public.finalize_registration($1)", [A]);
 ok((await db.query("select count(*)::int n from public.point_events where user_id=$1 and kind='signup'", [A])).rows[0].n === 1, "pas de double attribution des 170 points");
@@ -131,6 +131,7 @@ ok((await total(A)) === 220, "parrain : +50");
 console.log("\n4. Questionnaire incomplet");
 const C = await newAnonUser();
 await rpc(C, "start_registration", { p_first_name: "Kevin", p_last_name: "Coulibaly", p_accept_rules: true });
+await confirmEmail(C, "kevin@gmail.com");
 await rpc(C, "save_questionnaire", { p_answers: JSON.stringify({ situation: "student", receive_frequency: "rarely" }) });
 const resC = await rpc(C, "complete_questionnaire");
 ok(resC.status === "incomplete" && resC.missing.includes("q1") && resC.missing.includes("q3"), `questions manquantes : ${resC.missing.join(", ")}`);
@@ -438,6 +439,7 @@ ok((await rpc(J, "get_my_origin_country")) === "MA", "pays d'origine renseigné 
 await expectError(rpc(J, "set_my_origin_country", { p_country: "Maroc" }), "invalid_answer", "code pays invalide refusé");
 const L = await newAnonUser();
 await rpc(L, "start_registration", { p_first_name: "Lamine", p_last_name: "Diop", p_accept_rules: true, p_consent_marketing: false, p_locale: "fr", p_referral_code: null });
+await confirmEmail(L, "lamine@gmail.com");
 await rpc(L, "save_questionnaire", { p_answers: JSON.stringify({ origin_country: "sn" }) });
 ok((await rpc(L, "get_my_origin_country")) === "SN", "pays d'origine enregistré par le questionnaire");
 await expectError(rpc(L, "save_questionnaire", { p_answers: JSON.stringify({ origin_country: "SEN" }) }), "invalid_answer", "code à 3 lettres refusé");
@@ -567,6 +569,49 @@ const manRow = (await as(D, "select * from public.admin_list_shops('review', 'Ma
 ok(manRow && manRow.address_manual === true, "admin : adresse placée à la main visible");
 await expectError(as(A, "select public.norm_address('x')"), "permission denied", "norm_address non appelable directement");
 await db.query("update public.profiles set city_id = $1 where id in ($2, $3)", [paris, A, G]);
+
+console.log("\n26. E-mail vérifié avant le questionnaire (migration 23)");
+const V = await newAnonUser();
+await rpc(V, "start_registration", { p_first_name: "Valérie", p_last_name: "Tano", p_accept_rules: true, p_consent_marketing: false, p_locale: "fr", p_referral_code: codeA });
+ok((await db.query("select status from public.profiles where id=$1", [V])).rows[0].status === "draft", "inscription commencée sans e-mail vérifié");
+await expectError(rpc(V, "set_my_city", PARIS), "email_not_verified", "ville (Q1) refusée sans e-mail vérifié");
+await expectError(rpc(V, "save_questionnaire", { p_answers: JSON.stringify(FULL) }), "email_not_verified", "réponses refusées sans e-mail vérifié");
+await expectError(rpc(V, "complete_questionnaire"), "email_not_verified", "fin du questionnaire refusée sans e-mail vérifié");
+ok((await rpc(V, "my_email_verified")) === false, "my_email_verified : faux avant le clic");
+await confirmEmail(V, "valerie@gmail.com");
+ok((await db.query("select status from public.profiles where id=$1", [V])).rows[0].status === "draft", "clic sur le lien avant le questionnaire : rien n'est validé, aucun point");
+ok((await total(V)) === 0, "pas de points tant que le questionnaire n'est pas fini");
+ok((await rpc(V, "my_email_verified")) === true, "my_email_verified : vrai après le clic");
+const beforeV = await total(A);
+await rpc(V, "set_my_city", PARIS);
+await rpc(V, "save_questionnaire", { p_answers: JSON.stringify(FULL) });
+const resV = await rpc(V, "complete_questionnaire");
+ok(resV.status === "verified" && (await total(V)) === 170, "questionnaire fini → inscription validée, +170");
+ok((await total(A)) === beforeV + 50, "parrain : +50 à la validation du filleul");
+await expectError(as(V, "select public.save_questionnaire_core('{}'::jsonb)"), "permission denied", "save_questionnaire_core non appelable directement");
+await expectError(as(V, "select public.complete_questionnaire_core()"), "permission denied", "complete_questionnaire_core non appelable directement");
+await expectError(rpc(null, "my_email_verified"), "permission denied", "my_email_verified refusé aux visiteurs");
+
+// Inscrit de l'ancien parcours : questionnaire terminé, e-mail jamais vérifié.
+const W = await newAnonUser();
+await rpc(W, "start_registration", { p_first_name: "Wassim", p_last_name: "Ouattara", p_accept_rules: true, p_consent_marketing: false, p_locale: "fr", p_referral_code: null });
+await db.query("update public.profiles set status = 'questionnaire_done', questionnaire_completed_at = now() - interval '10 days' where id = $1", [W]);
+ok((await total(W)) === 0, "ancien parcours, e-mail non vérifié : aucun point");
+await confirmEmail(W, "wassim@gmail.com");
+const wRow = (await db.query("select status, verified_at from public.profiles where id=$1", [W])).rows[0];
+ok(wRow.status === "verified" && (await total(W)) === 170, "clic tardif sur le lien → inscription validée, +170");
+ok(Date.now() - new Date(wRow.verified_at).getTime() < 60000, "classé à la date de vérification (pas de la fin du questionnaire)");
+
+// Lien de connexion du rappel : l'adresse est posée sans confirmation, puis confirmée au clic.
+const X = await newAnonUser();
+await rpc(X, "start_registration", { p_first_name: "Xavier", p_last_name: "Gnamien", p_accept_rules: true, p_consent_marketing: false, p_locale: "fr", p_referral_code: null });
+await db.query("update public.profiles set status = 'questionnaire_done' where id = $1", [X]);
+await db.query("update auth.users set email = 'xavier@gmail.com' where id = $1", [X]);
+ok((await db.query("select is_anonymous from auth.users where id=$1", [X])).rows[0].is_anonymous === true, "adresse posée sans confirmation : toujours anonyme, aucun point");
+await db.query("update auth.users set email_confirmed_at = now() where id = $1", [X]);
+const xRow = (await db.query("select u.is_anonymous, p.status from auth.users u join public.profiles p on p.id = u.id where u.id=$1", [X])).rows[0];
+ok(xRow.is_anonymous === false && xRow.status === "verified", "clic sur le lien du rappel → plus anonyme, inscription validée");
+await expectError(as(X, "update public.profiles set verify_reminder_sent_at = now() where id = auth.uid()"), "permission denied", "un membre ne peut pas modifier la date du rappel");
 
 console.log(`\n${passed} réussis, ${failed} échoués`);
 process.exit(failed ? 1 : 0);

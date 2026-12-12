@@ -38,13 +38,29 @@ export async function resumePath() {
     case 'questionnaire_done':
       return PATHS.verify
     case 'draft':
-      return PATHS.question(1)
+      return (await emailVerified()) ? PATHS.question(1) : PATHS.verify
     default:
       return PATHS.signup
   }
 }
 
-// Le mot de passe est choisi juste après la vérification de l'e-mail.
+// L'adresse doit être vérifiée avant le questionnaire (migration 23) : la base
+// est la seule source fiable (le jeton de session peut dater d'avant le clic).
+export async function emailVerified() {
+  try {
+    return !!(await rpc('my_email_verified'))
+  } catch {
+    return false
+  }
+}
+
+// Après le clic sur le lien (souvent dans un autre onglet) : recharge la session
+// de cet onglet pour qu'elle ne soit plus marquée « anonyme ».
+export async function refreshAfterConfirm() {
+  await supabase.auth.refreshSession().catch(() => {})
+}
+
+// Le mot de passe est choisi à la fin, une fois l'inscription validée.
 export async function hasPassword() {
   try {
     const n = await rpc('get_my_name')

@@ -6,9 +6,10 @@ import FlowLayout, { Loading, useT } from './Layout'
 import { Alert, Btn, Checkbox, Field, Sub, Title, Turnstile, useCaptcha } from './ui'
 import { EMAIL_RE, NAME_RE, captureReferral, cleanName, publicName, store } from './store'
 import { errorText } from './text'
-import { PATHS, myDashboard } from './flow'
+import { PATHS, emailVerified, myDashboard, sendConfirmation } from './flow'
 
 // W02 — Inscription : prénom, nom, e-mail, consentements, parrain éventuel.
+// Envoie aussitôt le lien de vérification : le questionnaire n'ouvre qu'après le clic.
 export default function SignUp() {
   const { t, lang } = useT()
   const s = t.signup
@@ -53,6 +54,8 @@ export default function SignUp() {
             setLast(n.last_name || '')
             setRules(true)
           }
+          // Adresse déjà saisie (lien envoyé ou confirmé) : on la remet dans le champ.
+          if (user.new_email || user.email) setEmail(user.new_email || user.email)
         }
       }
       if (alive) setReady(true)
@@ -89,8 +92,17 @@ export default function SignUp() {
         p_locale: lang,
         p_referral_code: store.ref() || null,
       })
-      store.setEmail(email.trim().toLowerCase())
-      navigate(PATHS.question(1))
+      const address = email.trim().toLowerCase()
+      store.setEmail(address)
+      if (await emailVerified()) return navigate(PATHS.question(1))
+      // Lien déjà envoyé à cette adresse : pas de nouvel envoi (le bouton « Renvoyer » est sur la page suivante).
+      if ((await currentUser())?.new_email === address) return navigate(PATHS.verify)
+      try {
+        await sendConfirmation(address, lang)
+      } catch (err) {
+        return navigate(PATHS.verify, { state: { sendError: err.code || err.message } })
+      }
+      navigate(PATHS.verify)
     } catch (err) {
       if (err.code === 'already_registered') return navigate(PATHS.login)
       setError(errorText(t, err))
