@@ -878,5 +878,18 @@ ok(ps30.state === 1 && ps30.bonus_size === 10000 && ps30.places_left === 20000 -
 ok((await q("select count(*)::int n from public.member_totals t join public.profiles p on p.id = t.id where p.signup_number is null"))[0].n === 0, "membres sans numéro (compte témoin) toujours hors classement");
 await expectError(as(T29, "select * from public.campaign_bonus(1, 600, 0, 10000)"), "permission denied", "calcul interne non appelable directement");
 
+// Scénario 31 — pg-safeupdate (actif en production, absent de PGlite) :
+// aucune fonction ne doit modifier ou supprimer sans WHERE, sinon « UPDATE requires a WHERE clause ».
+console.log("\n31. Requêtes sans WHERE (pg-safeupdate)");
+const fns31 = await q("select p.proname, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prolang = (select oid from pg_language where lanname = 'plpgsql')");
+const bad31 = [];
+for (const f of fns31) {
+  const src = f.prosrc.replace(/--[^\n]*/g, "");
+  for (const m of src.matchAll(/\b(update\s+public\.\w+\s+set|delete\s+from\s+public\.\w+)[^;]*;/gis)) {
+    if (!/\bwhere\b/i.test(m[0])) bad31.push(`${f.proname} : ${m[0].replace(/\s+/g, " ").slice(0, 70)}`);
+  }
+}
+ok(bad31.length === 0, bad31.length ? `UPDATE/DELETE sans WHERE : ${bad31.join(" | ")}` : `aucune des ${fns31.length} fonctions ne modifie sans WHERE`);
+
 console.log(`\n${passed} réussis, ${failed} échoués`);
 process.exit(failed ? 1 : 0);
