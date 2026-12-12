@@ -613,5 +613,116 @@ const xRow = (await db.query("select u.is_anonymous, p.status from auth.users u 
 ok(xRow.is_anonymous === false && xRow.status === "verified", "clic sur le lien du rappel → plus anonyme, inscription validée");
 await expectError(as(X, "update public.profiles set verify_reminder_sent_at = now() where id = auth.uid()"), "permission denied", "un membre ne peut pas modifier la date du rappel");
 
+console.log("\n27. Campagne v1.0 : numéros, groupes, récompenses, clôture (migration 24)");
+const q = async (sql, params = []) => (await db.query(sql, params)).rows;
+const camp = async () => (await q("select * from public.campaign_settings"))[0];
+const numOf = async (uid) => (await q("select signup_number from public.profiles where id=$1", [uid]))[0].signup_number;
+const nums = await q("select signup_number n from public.profiles where signup_number is not null order by 1");
+const noNum = await q("select count(*)::int n from public.profiles where status in ('verified','suspended') and signup_number is null");
+ok(nums.length > 0 && noNum[0].n === 0 && new Set(nums.map((r) => r.n)).size === nums.length, `chaque inscription validée a un numéro unique (${nums.length} numéros)`);
+ok((await camp()).last_number === nums[nums.length - 1].n, "compteur de la campagne = dernier numéro attribué (jamais réutilisé)");
+await expectError(as(A, "update public.profiles set signup_number = 1 where id = auth.uid()"), "permission denied", "un membre ne peut pas changer son numéro");
+await expectError(rpc(null, "get_my_rewards"), "permission denied", "récompenses refusées aux visiteurs");
+const rules = await rpc(null, "get_campaign_rules");
+ok(rules.capacity === 20000 && rules.priority_size === 10000 && rules.tiers.length === 7 && rules.tiers[0].months === 24 && rules.tiers[6].months === 6, "règles publiques : 20 000 places, 10 000 prioritaires, 7 paliers de 24 à 6 mois");
+ok(rules.points.signup === 170 && rules.points.referral === 50 && rules.points.shop === 20 && rules.points.vote === 5, "barème par défaut : 170 / 50 / 20 / 5");
+
+const fx = async (fn, arg) => (await q(`select public.${fn}($1) v`, [arg]))[0].v;
+ok((await fx("reward_tier_months", 1)) === 24 && (await fx("reward_tier_months", 10)) === 24 && (await fx("reward_tier_months", 11)) === 18
+  && (await fx("reward_tier_months", 100)) === 15 && (await fx("reward_tier_months", 101)) === 12 && (await fx("reward_tier_months", 500)) === 9
+  && (await fx("reward_tier_months", 1000)) === 7 && (await fx("reward_tier_months", 2000)) === 6 && (await fx("reward_tier_months", 2001)) === 0, "sept paliers du classement calculés aux bornes");
+ok((await fx("referral_months", 2)) === 0 && (await fx("referral_months", 3)) === 1 && (await fx("referral_months", 5)) === 1
+  && (await fx("referral_months", 8)) === 2 && (await fx("referral_months", 9)) === 3 && (await fx("referral_months", 15)) === 3, "1 mois par tranche de 3 parrainages, plafonné à 3");
+
+// Membres neufs pour des calculs nets
+const P1 = await newAnonUser(); await register(P1, "Paule Aka", { email: "paule@gmail.com" });
+const P2 = await newAnonUser(); await register(P2, "Pierre Bamba", { email: "pierre@gmail.com" });
+ok((await numOf(P2)) === (await numOf(P1)) + 1, "numéros consécutifs pour deux validations successives");
+const w1 = (await q("select payload from public.email_outbox where user_id=$1 and template='welcome'", [P1]))[0].payload;
+ok(w1.group === "priority" && w1.signup_number === (await numOf(P1)) && w1.points === 170, "e-mail de bienvenue : numéro et groupe prioritaire");
+const r0 = await rpc(P1, "get_my_rewards");
+ok(r0.group === "priority" && r0.total_months === 3 && r0.applied === "none" && r0.tier === null && r0.min_points_left === 330, "170 pts : 3 mois, rien de plus, 330 pts avant le minimum");
+ok(r0.next_tier.from === 1001 && r0.next_tier.points_needed === 330, "palier suivant : 1 001 à 2 000, il manque 330 pts");
+
+const giveRefs = async (uid, n, at = null) => {
+  for (let i = 0; i < n; i++) await q("insert into public.point_events (user_id, kind, source_id, points, status, awarded_at) values ($1, 'referral', gen_random_uuid(), 0, 'awarded', coalesce($2::timestamptz, now()))", [uid, at]);
+};
+await giveRefs(P1, 3);
+const r1 = await rpc(P1, "get_my_rewards");
+ok(r1.points === 320 && r1.referrals === 3 && r1.ranking_months === 0 && r1.referral_months === 1 && r1.total_months === 4 && r1.applied === "referral", "3 parrainages, moins de 500 pts : 3 + 1 mois de parrainage");
+ok(r1.referrals_to_next === 3, "encore 3 parrainages pour le mois suivant");
+await giveRefs(P1, 4);
+const r2 = await rpc(P1, "get_my_rewards");
+ok(r2.points === 520 && r2.referral_months === 2 && r2.ranking_months === 24 && r2.total_months === 27 && r2.applied === "ranking", "520 pts dans le top 10 : 24 mois du classement, sans cumul avec les 2 mois de parrainage (27 au total)");
+ok(r2.tier.from === 1 && r2.tier.months === 24 && r2.next_tier === null, "palier actuel 1 à 10, pas de palier au-dessus");
+ok(r2.referrals_to_next === 2, "7 parrainages : encore 2 pour le 3e mois");
+
+// Égalité : celui qui a atteint son score en premier passe devant
+await giveRefs(P2, 7, "2020-01-01");
+const rk = async (uid) => Number((await q("select rank from public.member_ranking where id=$1", [uid]))[0].rank);
+ok((await rk(P2)) < (await rk(P1)), "à points égaux, celui qui a atteint son score en premier passe devant (même validé après)");
+const lb27 = await as(P1, "select rank, is_me from public.get_leaderboard(null, 200, 0)");
+ok(Number(lb27.find((x) => x.is_me).rank) === (await rk(P1)), "le classement public suit la même règle");
+
+// Barème modifiable par le super-admin, sans toucher aux points déjà gagnés
+await expectError(rpc(P1, "admin_set_points", { p_kind: "referral", p_points: 60 }), "forbidden", "un membre ne peut pas changer le barème");
+await expectError(rpc(D, "admin_set_points", { p_kind: "referral", p_points: -1 }), "invalid_points", "barème négatif refusé");
+await rpc(D, "admin_set_points", { p_kind: "referral", p_points: 60 });
+const P3 = await newAnonUser(); await register(P3, "Prisca Yao", { email: "prisca@gmail.com", code: (await q("select referral_code c from public.profiles where id=$1", [P2]))[0].c });
+ok((await q("select points from public.point_events where kind='referral' and source_id=$1", [P3]))[0].points === 60, "nouveau barème appliqué au parrainage suivant (60)");
+ok((await q("select count(*)::int n from public.point_events where user_id=$1 and kind='referral' and points=50", [P2]))[0].n === 7, "anciens parrainages gardent leurs 50 pts");
+ok((await q("select count(*)::int n from public.admin_audit_log where action='set_points'"))[0].n === 1, "changement de barème inscrit dans l'historique");
+await rpc(D, "admin_set_points", { p_kind: "referral", p_points: 50 });
+
+// Clôture manuelle puis réouverture
+await expectError(rpc(P1, "admin_close_campaign"), "forbidden", "un membre ne peut pas clôturer");
+await rpc(D, "admin_close_campaign");
+ok((await camp()).status === "closed", "clôture manuelle par le super-admin");
+const Z = await newAnonUser();
+await expectError(rpc(Z, "start_registration", { p_first_name: "Zoé", p_last_name: "Kra", p_accept_rules: true }), "campaign_closed", "campagne fermée : plus d'inscription");
+const beforeClosed = await total(P1);
+await giveRefs(P1, 1);
+ok((await total(P1)) === beforeClosed, "campagne fermée : plus aucun point");
+await rpc(D, "admin_reopen_campaign");
+ok((await camp()).status === "open", "réouverture possible tant que la liste n'est pas pleine");
+
+// Groupe standard : on réduit les places pour tester les bornes
+const L27 = (await camp()).last_number;
+await q("update public.campaign_settings set priority_size = $1, capacity = $2", [L27, L27 + 2]);
+ok((await rpc(null, "get_public_stats")).state === 2 && (await rpc(null, "get_public_stats")).priority_left === 0, "places prioritaires prises : état 2");
+const beforeP1 = await total(P1);
+const S1 = await newAnonUser(); await register(S1, "Sita Konan", { email: "sita@gmail.com", code: (await q("select referral_code c from public.profiles where id=$1", [P1]))[0].c });
+ok((await numOf(S1)) === L27 + 1, "le suivant reçoit le numéro " + (L27 + 1));
+ok((await total(S1)) === 0 && (await q("select count(*)::int n from public.point_events where user_id=$1", [S1]))[0].n === 0, "groupe standard : aucun point");
+ok((await q("select count(*)::int n from public.member_totals where id=$1", [S1]))[0].n === 0, "groupe standard : absent du classement");
+ok((await total(P1)) === beforeP1 + 50, "un prioritaire gagne le parrainage d'un inscrit standard");
+const rs = await rpc(S1, "get_my_rewards");
+ok(rs.group === "standard" && rs.total_months === 3 && rs.signup_number === L27 + 1, "groupe standard : 3 mois offerts");
+const wS = (await q("select payload from public.email_outbox where user_id=$1 and template='welcome'", [S1]))[0].payload;
+ok(wS.group === "standard" && wS.points === 0, "e-mail de bienvenue : groupe standard, sans points");
+const S2 = await newAnonUser(); await register(S2, "Serge Tia", { email: "serge@gmail.com", code: (await q("select referral_code c from public.profiles where id=$1", [S1]))[0].c });
+ok((await q("select count(*)::int n from public.point_events where kind='referral' and source_id=$1", [S2]))[0].n === 0, "un parrain standard ne gagne rien");
+ok((await numOf(S2)) === L27 + 2 && (await camp()).status === "closed", "dernière place prise : la campagne se ferme toute seule");
+const ps = await rpc(null, "get_public_stats");
+ok(ps.state === 3 && ps.places_left === 0 && ps.places_taken === L27 + 2, "compteurs publics : état 3, plus aucune place");
+await expectError(rpc(D, "admin_reopen_campaign"), "campaign_cannot_reopen", "liste pleine : pas de réouverture");
+const Y = await newAnonUser();
+await expectError(rpc(Y, "start_registration", { p_first_name: "Yao", p_last_name: "Kra", p_accept_rules: true }), "campaign_closed", "liste pleine : plus d'inscription");
+
+// Récompenses définitives
+const live = await rpc(D, "admin_get_campaign");
+ok(live.rewards.standard === 2 && live.rewards.ranking_winners >= 2 && live.rewards.total_months > 0, "admin : groupes, gagnants et total de mois provisoires");
+await expectError(rpc(P1, "admin_finalize_campaign"), "forbidden", "un membre ne peut pas figer les récompenses");
+const nFinal = await rpc(D, "admin_finalize_campaign");
+ok(nFinal === (await q("select count(*)::int n from public.profiles where status='verified' and signup_number is not null"))[0].n, "récompenses figées pour chaque membre validé");
+const rF = await rpc(P1, "get_my_rewards");
+ok(rF.provisional === false && rF.total_months === 27 && rF.campaign_status === "final", "après validation : récompense définitive (27 mois)");
+await giveRefs(P1, 3);
+ok((await rpc(P1, "get_my_rewards")).total_months === 27, "campagne figée : plus rien ne bouge");
+const exp27 = await as(D, "select * from public.admin_export_rewards()");
+ok(exp27.length === nFinal && exp27.every((x) => x.final === true), "export des récompenses définitives");
+await expectError(as(P1, "select * from public.admin_export_rewards()"), "forbidden", "export refusé aux membres");
+await expectError(as(P1, "select * from public.campaign_rewards_live()"), "permission denied", "calcul interne non appelable directement");
+
 console.log(`\n${passed} réussis, ${failed} échoués`);
 process.exit(failed ? 1 : 0);

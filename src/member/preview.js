@@ -39,6 +39,32 @@ export const PREVIEW_MEMBER = {
   ],
 }
 
+// Campagne v1.0 : ?apercu (membre prioritaire), ?apercu=top (top 250), ?apercu=standard (après le 10 000e).
+const RULES = {
+  capacity: 20000, priority_size: 10000, initial_months: 3, min_points: 500, top_size: 2000, referral_step: 3, referral_cap: 3,
+  points: { signup: 170, referral: 50, shop: 20, vote: 5 }, status: 'open',
+  tiers: [[1, 10, 24], [11, 50, 18], [51, 100, 15], [101, 250, 12], [251, 500, 9], [501, 1000, 7], [1001, 2000, 6]].map(([from, to, months]) => ({ from, to, months })),
+}
+const REWARDS = {
+  priority: {
+    group: 'priority', signup_number: 4182, members_total: 12481, rank: 1248, points: 290, min_points: 500, min_points_left: 210,
+    initial_months: 3, ranking_months: 0, referrals: 2, referral_months: 0, referrals_to_next: 1, applied: 'none', total_months: 3,
+    tier: null, next_tier: { from: 1001, to: 2000, months: 6, points_needed: 231 }, campaign_status: 'open', provisional: true,
+  },
+  top: {
+    group: 'priority', signup_number: 318, members_total: 12481, rank: 184, points: 1270, min_points: 500, min_points_left: 0,
+    initial_months: 3, ranking_months: 12, referrals: 20, referral_months: 3, referrals_to_next: null, applied: 'ranking', total_months: 15,
+    tier: { from: 101, to: 250, months: 12 }, next_tier: { from: 51, to: 100, months: 15, points_needed: 85 }, campaign_status: 'open', provisional: true,
+  },
+  standard: { group: 'standard', signup_number: 12304, members_total: 12481, initial_months: 3, total_months: 3, campaign_status: 'open', provisional: true },
+}
+const variant = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('apercu') : ''
+const rw = REWARDS[variant] || REWARDS.priority
+PREVIEW_MEMBER.rules = RULES
+PREVIEW_MEMBER.rewards = rw
+if (rw.group === 'standard') Object.assign(PREVIEW_MEMBER, { points: 0, rank: null, rank_week_ago: null, breakdown: {}, history: [] })
+if (variant === 'top') Object.assign(PREVIEW_MEMBER, { points: 1270, rank: 184, rank_week_ago: 240, breakdown: { signup: 170, referral: 1000, shop: 60, vote: 40 } })
+
 const NAMES = [
   ['Mariam D.', 1610, 'Lyon', 24, 12], ['Kofi A.', 1420, 'Montreuil', 21, 10], ['Zaneb E.', 1380, 'Bruxelles', 20, 11],
   ['Amadou B.', 1290, 'Paris', 18, 9], ['Céline N.', 1220, 'Bordeaux', 17, 10], ['Ibrahim K.', 1130, 'Marseille', 16, 8],
