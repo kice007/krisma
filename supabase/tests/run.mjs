@@ -770,5 +770,48 @@ await expectError(rpc(D, "admin_send_campaign_announce"), "already_sent", "annon
 await giveRefs(M28, 3);
 ok((await mu(M28)).length === 1, "campagne close : plus d'e-mail de mois débloqué");
 
+console.log("\n29. Recette §17 : cas restants (seuil 500, non-cumul, barème, fraude, droits)");
+await q("delete from public.campaign_results");
+await q("update public.campaign_settings set status='open', capacity=20000, priority_size=10000, closed_at=null, closed_by=null, finalized_at=null");
+const add29 = async (uid, kind, n = 1, status = "awarded") => {
+  for (let i = 0; i < n; i++) await q("insert into public.point_events (user_id, kind, source_id, points, status, awarded_at) values ($1, $2::public.point_kind, gen_random_uuid(), 0, $3::public.point_status, case when $3::text = 'awarded' then now() end)", [uid, kind, status]);
+};
+const T29 = await newAnonUser(); await register(T29, "Tanoh Seri", { email: "tanoh@gmail.com" });
+await add29(T29, "referral", 6); await add29(T29, "shop", 1); await add29(T29, "vote", 1);
+const t495 = await rpc(T29, "get_my_rewards");
+ok(t495.points === 495 && t495.ranking_months === 0 && t495.min_points_left === 5, "495 pts : sous le minimum de 500, aucun mois du classement");
+ok(t495.referral_months === 2 && t495.total_months === 5 && t495.applied === "referral", "495 pts et 6 parrainages : la récompense de parrainage s'applique (3 + 2 mois)");
+await add29(T29, "vote", 1);
+const t500 = await rpc(T29, "get_my_rewards");
+ok(t500.points === 500 && t500.ranking_months > 0 && t500.applied === "ranking" && t500.total_months === 3 + t500.ranking_months, "500 pts pile : le classement s'applique et remplace le parrainage");
+const fx29 = async (fn, arg) => (await q(`select public.${fn}($1) v`, [arg]))[0].v;
+ok(3 + Math.max((await fx29("reward_tier_months", 150)) || 0, 0) === 15 && (await fx29("referral_months", 15)) === 3, "exemple du document : 150e avec 15 parrainages = 3 + 12 mois, soit 15 (pas 18)");
+
+// Barème : un changement ne vaut que pour les gains suivants
+await expectError(rpc(T29, "admin_set_points", { p_kind: "referral", p_points: 60 }), "forbidden", "un membre ne peut pas changer le barème");
+await expectError(rpc(D, "admin_set_points", { p_kind: "referral", p_points: 1001 }), "invalid_points", "barème plafonné à 1 000");
+await rpc(D, "admin_set_points", { p_kind: "referral", p_points: 60 });
+await add29(T29, "referral", 1);
+const vals29 = (await q("select points from public.point_events where user_id=$1 and kind='referral' order by id", [T29])).map((r) => r.points);
+ok(vals29.slice(0, 6).every((v) => v === 50) && vals29[6] === 60, "barème modifié : les anciens parrainages gardent 50, le nouveau vaut 60");
+ok((await q("select count(*)::int n from public.admin_audit_log where action='set_points'"))[0].n >= 1, "changement de barème inscrit au journal");
+await rpc(D, "admin_set_points", { p_kind: "referral", p_points: 50 });
+
+// Fraude : les points suspendus ou annulés ne comptent pas
+const before29 = await rpc(T29, "get_my_rewards");
+await add29(T29, "referral", 3, "suspended");
+const after29 = await rpc(T29, "get_my_rewards");
+ok(after29.points === before29.points && after29.referrals === before29.referrals, "parrainages suspendus : ni points ni mois de parrainage");
+
+// Droits : visiteurs et membres
+for (const fn of ["admin_get_campaign", "admin_close_campaign", "admin_finalize_campaign", "admin_send_campaign_announce"]) {
+  await expectError(rpc(null, fn), "permission denied", `visiteur : ${fn} refusé`);
+  await expectError(rpc(T29, fn), "forbidden", `membre : ${fn} refusé`);
+}
+await expectError(as(T29, "insert into public.point_events (user_id, kind, source_id, points, status) values (auth.uid(), 'referral', gen_random_uuid(), 500, 'awarded')"), "permission denied", "un membre ne peut pas s'ajouter des points");
+await expectError(as(T29, "update public.points_config set points = 999"), "permission denied", "un membre ne peut pas toucher au barème");
+await expectError(as(T29, "update public.campaign_settings set status = 'closed'"), "permission denied", "un membre ne peut pas fermer la campagne");
+await expectError(as(null, "select * from public.email_outbox"), "permission denied", "la file d'e-mails est fermée aux visiteurs");
+
 console.log(`\n${passed} réussis, ${failed} échoués`);
 process.exit(failed ? 1 : 0);
