@@ -72,6 +72,10 @@ export const WAITLIST_FAQ = {
         'En rejoignant la communauté KRISMA, tu bénéficies d’un accès prioritaire au lancement, tu participes à la construction de nos futurs services et tu contribues au développement du réseau KRISMA Partners dans ta ville.',
         'Tu peux également tenter de remporter des récompenses avant même le lancement.',
       ]],
+      ['Quels avantages puis-je obtenir en rejoignant la liste d’attente ?', [
+        'Tous les préinscrits bénéficient de leurs 3 premiers mois d’abonnement offerts. Les 10 000 premiers bénéficient également d’un accès prioritaire et peuvent gagner jusqu’à 24 mois supplémentaires.',
+        'La liste d’attente est limitée à 20 000 inscriptions validées.',
+      ]],
       ['La préinscription est-elle gratuite et sans engagement ?', [
         'Oui ! Rejoindre la liste d’attente KRISMA est entièrement gratuit et ne t’engage pas à ouvrir un compte lors du lancement.',
       ]],
@@ -87,18 +91,24 @@ export const WAITLIST_FAQ = {
           ['Voter pour un commerce', '+5'],
         ] } },
         'Plus tu participes, plus tu cumules de points et améliores ta position au classement.',
+        'Seuls les 10 000 premiers inscrits gagnent des points et participent au classement.',
       ]],
-      ['Quelles sont les récompenses et comment y être éligible ?', [
-        'Les récompenses seront dévoilées prochainement.',
-        { note: { title: 'Pour être éligible aux récompenses, tu dois remplir deux conditions :', items: [
-          'Cumuler au minimum 500 points.',
-          'Figurer parmi les 2 000 membres les mieux classés à la clôture de la campagne.',
+      ['Comment gagner des mois d’abonnement supplémentaires ?', [
+        'Si tu fais partie des 10 000 premiers inscrits, tu peux gagner des points en invitant tes proches, en proposant des commerces et en votant pour des commerces.',
+        { note: { title: 'À la clôture, le top 2 000 avec au moins 500 points gagne des mois en plus :', items: [
+          'Places 1 à 10 : 24 mois, places 11 à 50 : 18 mois, places 51 à 100 : 15 mois.',
+          'Places 101 à 250 : 12 mois, places 251 à 500 : 9 mois, places 501 à 1 000 : 7 mois, places 1 001 à 2 000 : 6 mois.',
         ] } },
+        'Tu peux également gagner jusqu’à 3 mois supplémentaires grâce au parrainage (1 mois par tranche de 3 parrainages validés) si tu ne remportes pas de récompense au classement.',
+      ]],
+      ['Puis-je cumuler les récompenses du classement et du parrainage ?', [
+        'Non. Les deux mécanismes ne sont pas cumulables. Ta récompense applicable s’ajoute à tes 3 mois initialement offerts.',
+        'Exemple : à la 150e place avec plus de 500 points et 15 parrainages validés, tu obtiens 3 mois + 12 mois du classement, soit 15 mois offerts.',
       ]],
       ["Comment inviter quelqu'un à rejoindre KRISMA ?", [
         'Après ton inscription, tu disposes d’un lien de parrainage personnel.',
         'Il te suffit de partager ce lien avec tes amis, ta famille, tes collègues ou ton entourage via WhatsApp, SMS ou les réseaux sociaux.',
-        'Chaque personne qui valide son inscription grâce à ton lien te rapporte 50 points.',
+        'Si tu fais partie des 10 000 premiers inscrits, chaque personne qui valide son inscription grâce à ton lien te rapporte 50 points, et chaque tranche de 3 parrainages validés compte pour un mois offert.',
         'Tu peux inviter autant de personnes que tu le souhaites.',
       ]],
       ["Qu'est-ce que KRISMA Map ?", [
@@ -118,9 +128,17 @@ export const WAITLIST_FAQ = {
         'Chaque nouveau commerce proposé et validé te rapporte 20 points.',
         'Tu peux proposer autant de commerces que tu le souhaites dans ta ville.',
       ]],
-      ['Puis-je encore gagner une récompense si plus de 2 000 personnes sont déjà inscrites ?', [
-        'Bien sûr ! Ta position au classement dépend du nombre de points que tu as cumulés et non simplement de ton ordre d’inscription.',
-        'Tu peux donc rejoindre la communauté à tout moment pendant la campagne, cumuler des points et intégrer les 2 000 premières places du classement.',
+      ['Puis-je continuer à inviter mes proches après les 10 000 premières inscriptions ?', [
+        'Oui. Si tu fais partie des 10 000 premiers inscrits, tu peux continuer à gagner des points et à parrainer tes proches jusqu’à la clôture de la campagne.',
+      ]],
+      ['Quand mes mois offerts commencent-ils ?', [
+        'Tes mois offerts commencent à la date d’activation effective de ton compte KRISMA, et non à la date de préinscription ou de clôture de la campagne.',
+      ]],
+      ['Tous les services KRISMA sont-ils gratuits pendant cette période ?', [
+        'Non. L’offre concerne uniquement l’abonnement KRISMA. Les autres frais (transferts d’argent, carte physique, autres services) restent soumis à la tarification applicable.',
+      ]],
+      ['Quand les récompenses seront-elles définitives ?', [
+        'Les récompenses seront confirmées après la clôture de la campagne et la vérification des résultats.',
       ]],
     ],
   },
@@ -130,6 +148,10 @@ export const WAITLIST_FAQ = {
       ['Why join the KRISMA waitlist?', [
         'By joining the KRISMA community, you get priority access at launch, you help shape our future services and you help grow the KRISMA Partners network in your city.',
         'You can also try to win rewards before the launch.',
+      ]],
+      ['What do I get by joining the waitlist?', [
+        'Everyone on the list gets their first 3 months of subscription free. The first 10,000 also get priority access and can win up to 24 extra months.',
+        'The waitlist is limited to 20,000 confirmed sign-ups.',
       ]],
       ['Is signing up free and with no commitment?', [
         'Yes! Joining the KRISMA waitlist is completely free and does not commit you to opening an account at launch.',
@@ -146,18 +168,24 @@ export const WAITLIST_FAQ = {
           ['Vote for a shop', '+5'],
         ] } },
         'The more you take part, the more points you collect and the higher you climb on the leaderboard.',
+        'Only the first 10,000 sign-ups earn points and are ranked.',
       ]],
-      ['What are the rewards and how do I qualify?', [
-        'The rewards will be revealed soon.',
-        { note: { title: 'To qualify for the rewards, you must meet two conditions:', items: [
-          'Collect at least 500 points.',
-          'Be among the 2,000 highest-ranked members when the campaign closes.',
+      ['How do I earn extra months of subscription?', [
+        'If you are one of the first 10,000 sign-ups, you earn points by inviting friends, suggesting shops and voting for shops.',
+        { note: { title: 'At closing, the top 2,000 with at least 500 points win extra months:', items: [
+          'Places 1 to 10: 24 months, places 11 to 50: 18 months, places 51 to 100: 15 months.',
+          'Places 101 to 250: 12 months, places 251 to 500: 9 months, places 501 to 1,000: 7 months, places 1,001 to 2,000: 6 months.',
         ] } },
+        "You can also earn up to 3 extra months through referrals (1 month for every 3 confirmed referrals) if you don't win a leaderboard reward.",
+      ]],
+      ['Can I combine leaderboard and referral rewards?', [
+        "No. The two don't add up. The reward that applies is added to your 3 initial free months.",
+        'Example: in 150th place with over 500 points and 15 confirmed referrals, you get 3 months + 12 leaderboard months, so 15 free months.',
       ]],
       ['How do I invite someone to join KRISMA?', [
         'Once you have signed up, you get a personal referral link.',
         'Just share it with your friends, family, colleagues or anyone around you via WhatsApp, text message or social media.',
-        'Each person who confirms their sign-up through your link earns you 50 points.',
+        'If you are one of the first 10,000 sign-ups, each person who confirms their sign-up through your link earns you 50 points, and every 3 confirmed referrals count towards a free month.',
         'You can invite as many people as you like.',
       ]],
       ['What is KRISMA Map?', [
@@ -177,9 +205,17 @@ export const WAITLIST_FAQ = {
         'Each new shop you suggest that gets approved earns you 20 points.',
         'You can suggest as many shops in your city as you like.',
       ]],
-      ['Can I still win a reward if more than 2,000 people have already signed up?', [
-        'Of course! Your position on the leaderboard depends on the points you have collected, not simply on when you signed up.',
-        'So you can join the community at any time during the campaign, collect points and make it into the top 2,000 on the leaderboard.',
+      ['Can I keep inviting friends after the first 10,000 sign-ups?', [
+        'Yes. If you are one of the first 10,000 sign-ups, you can keep earning points and referring friends until the campaign closes.',
+      ]],
+      ['When do my free months start?', [
+        'Your free months start on the day your KRISMA account is actually activated, not when you pre-register or when the campaign closes.',
+      ]],
+      ['Are all KRISMA services free during that time?', [
+        'No. The offer covers the KRISMA subscription only. Other fees (money transfers, the physical card, other services) follow the applicable pricing.',
+      ]],
+      ['When will the rewards be final?', [
+        'Rewards will be confirmed after the campaign closes and the results are checked.',
       ]],
     ],
   },

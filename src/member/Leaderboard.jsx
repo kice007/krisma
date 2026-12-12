@@ -5,6 +5,7 @@ import { rpc } from '../lib/supabase'
 import { PATHS, isPreview } from '../waitlist/flow'
 import { PREVIEW_AROUND, PREVIEW_BOARD } from './preview'
 import { fmt, initials, useMT, useMember } from './Shell'
+import { TIERS, TIER_TONE, tierOf } from '../lib/campaign'
 
 // Classement paginé : 20 membres par page.
 const PAGE = 20
@@ -85,6 +86,28 @@ function Banner({ rows, me, d, t, lang }) {
   )
 }
 
+function TierChip({ r, t, className = '' }) {
+  const tier = tierOf(Number(r.rank), Number(r.points))
+  if (!tier) return <span className={`font-body text-[14px] text-gris ${className}`}>—</span>
+  return <span className={`inline-flex h-7 w-fit items-center whitespace-nowrap rounded-full px-2.5 font-body text-[12px] font-bold ${TIER_TONE[tier.index]} ${className}`}>{t.dash.plusMonths(tier.months)}</span>
+}
+
+// Légende : les sept paliers et leurs couleurs.
+function TierLegend({ t, lang }) {
+  return (
+    <section className="rounded-[24px] bg-white p-5 lg:px-6">
+      <p className="font-body text-[13px] font-medium text-gris">{t.board.tiers}</p>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {TIERS.map((x, i) => (
+          <li key={x.from} className={`inline-flex h-8 items-center rounded-full px-3 font-body text-[13px] font-semibold ${TIER_TONE[i]}`}>
+            {t.board.tierChip(fmt(x.from, lang), fmt(x.to, lang), x.months)}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 function Row({ r, t, lang, last }) {
   return (
     <li className={`-mx-5 grid grid-cols-[64px_1fr_auto] items-center gap-3 px-5 py-3.5 lg:-mx-6 lg:grid-cols-[130px_1fr_180px_130px_130px_120px] lg:gap-0 lg:px-6 lg:py-4 ${last ? '' : 'border-b border-ligne'} ${r.is_me ? 'bg-[#fff3ea]' : ''}`}>
@@ -95,12 +118,17 @@ function Row({ r, t, lang, last }) {
           <span className={`flex items-center gap-2 truncate font-body text-[15px] ${r.is_me ? 'font-bold' : 'font-medium'}`}>
             <span className="truncate">{r.pseudo}</span>
           </span>
-          <span className="block truncate font-body text-[12px] text-gris lg:hidden">{r.city}</span>
+          <span className="flex items-center gap-2 lg:hidden">
+            <span className="truncate font-body text-[12px] text-gris">{r.city}</span>
+            {tierOf(Number(r.rank), Number(r.points)) && <TierChip r={r} t={t} className="h-5 px-2 text-[11px]" />}
+          </span>
         </span>
       </span>
       <span className="hidden truncate font-body text-[15px] text-gris lg:block">{r.city || '—'}</span>
       <span className="hidden font-body text-[15px] tabular-nums lg:block">{fmt(r.referrals, lang)}</span>
-      <span className="hidden font-body text-[15px] tabular-nums lg:block">{fmt(r.shops, lang)}</span>
+      <span className="hidden lg:block">
+        <TierChip r={r} t={t} />
+      </span>
       <span className="text-right font-body text-[15px] font-bold tabular-nums">
         {fmt(r.points, lang)}
         <span className="hidden lg:inline"> {t.pts}</span>
@@ -270,6 +298,8 @@ export default function Leaderboard() {
       ) : (
         <>
           <Banner rows={top} me={me} d={d} t={t} lang={lang} />
+          {d?.rewards?.group === 'standard' && <p className="rounded-[20px] bg-white p-5 font-body text-[14px]">{b.standardNote}</p>}
+          <TierLegend t={t} lang={lang} />
           {(list.length > 0 || pages > 1) && (
             <section ref={table} className="scroll-mt-28 rounded-[24px] bg-white px-5 lg:px-6">
               <div className="hidden grid-cols-[130px_1fr_180px_130px_130px_120px] border-b border-ligne py-4 font-body text-[13px] font-medium text-gris lg:grid">

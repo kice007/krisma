@@ -4,7 +4,7 @@ import { rpc } from './supabase'
 // Chiffres publics de la liste d'attente (get_public_stats) : inscrits validés,
 // validés aujourd'hui, pays représentés, derniers inscrits (« Prénom N. »).
 // Rafraîchis toutes les 30 secondes tant que l'onglet est visible.
-const EMPTY = { members: null, today: null, countries: null, latest: [] }
+const EMPTY = { members: null, today: null, countries: null, latest: [], capacity: 20000, prioritySize: 10000, taken: null, priorityLeft: null, placesLeft: null, state: 1 }
 let cache = null
 
 export function usePublicStats(every = 30000) {
@@ -15,7 +15,19 @@ export function usePublicStats(every = 30000) {
       if (document.visibilityState === 'hidden') return
       try {
         const s = await rpc('get_public_stats')
-        cache = { members: Number(s.members), today: Number(s.today), countries: Number(s.countries), latest: s.latest || [] }
+        // Campagne v1.0 (migration 24) : places prises et restantes, état 1/2/3.
+        cache = {
+          members: Number(s.members), today: Number(s.today), countries: Number(s.countries), latest: s.latest || [],
+          capacity: Number(s.capacity ?? 20000), prioritySize: Number(s.priority_size ?? 10000),
+          taken: s.places_taken == null ? null : Number(s.places_taken),
+          priorityLeft: s.priority_left == null ? null : Number(s.priority_left),
+          placesLeft: s.places_left == null ? null : Number(s.places_left),
+          state: Number(s.state ?? 1),
+        }
+        // Développement : ?etat=2 ou ?etat=3 pour voir les autres états de la campagne.
+        const forced = import.meta.env.DEV && Number(new URLSearchParams(window.location.search).get('etat'))
+        if (forced === 2) cache = { ...cache, taken: 12481, members: 12481, priorityLeft: 0, placesLeft: 7519, state: 2 }
+        if (forced === 3) cache = { ...cache, taken: 20000, members: 20000, priorityLeft: 0, placesLeft: 0, state: 3 }
         if (alive) setStats(cache)
       } catch {
         /* hors ligne : on garde les derniers chiffres */

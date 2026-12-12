@@ -4,9 +4,12 @@ import Button from '../components/Button'
 import Rays from '../components/Rays'
 import Reveal from '../components/Reveal'
 import { useLang } from '../i18n'
+import { CampaignStats } from '../components/Campaign'
+import { usePublicStats } from '../lib/publicStats'
 
 export default function Waitlist() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
+  const stats = usePublicStats()
   const w = t.waitlist
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.5'] })
@@ -29,9 +32,16 @@ export default function Waitlist() {
           {w.text}
         </Reveal>
 
-        <Reveal delay={0.24} className="relative mt-1.5 lg:mt-3">
+        <Reveal delay={0.2} className="relative mt-3 w-full max-w-[760px] text-left text-white lg:mt-5">
+          <CampaignStats s={stats} lang={lang} dark />
+        </Reveal>
+
+        <Reveal delay={0.24} className="relative mt-3 flex flex-wrap justify-center gap-3 lg:mt-5">
           <Button href="/waitlist" className="h-[54px] whitespace-nowrap px-8 lg:h-[58px]">
             {w.cta}
+          </Button>
+          <Button href="/waitlist#recompenses" tone="blanc" className="h-[54px] whitespace-nowrap px-8 lg:h-[58px]">
+            {w.rewards}
           </Button>
         </Reveal>
       </motion.div>

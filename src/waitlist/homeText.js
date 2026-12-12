@@ -3,7 +3,7 @@
 const fr = {
   nav: {
     links: [
-      { label: 'Accueil', href: '#accueil' },
+      { label: 'Récompenses', href: '#recompenses' },
       { label: 'Étapes', href: '#etapes' },
       { label: 'Fonctionnement', href: '#points' },
       { label: 'KRISMA Map', href: '#carte' },
@@ -19,7 +19,7 @@ const fr = {
   hero: {
     word: 'WAITLIST',
     invited: (p) => `Invité·e par ${p}`,
-    lead: 'Le top 2 000 du classement sera récompensé.',
+    lead: 'Les premiers arrivés seront les mieux récompensés.',
     title: ['Prends ta place', 'chez KRISMA.'],
     sub: 'Inscris-toi, gagne des points, parraine tes proches et vote pour les commerces de ta ville.',
     start: 'Commencer mon inscription',
@@ -30,7 +30,7 @@ const fr = {
     live: 'En direct',
     today: (n) => `+${n} aujourd'hui`,
     countries: (n) => `${n} pays`,
-    facts: ["2 minutes pour t'inscrire", '12 questions, 4 thèmes', '+170 points dès la validation'],
+    facts: ["2 minutes pour t'inscrire", '10 000 accès prioritaires', "Jusqu'à 27 mois offerts"],
     latest: (n) => `${n} vient de s'inscrire`,
     chips: ['+20 · Commerce validé', '+50 · Parrainage vérifié', '+5 · Vote pour un commerce'],
   },
@@ -104,12 +104,6 @@ const fr = {
     shopName: 'Épicerie Chez Awa',
     shopStatus: 'Validé · +20',
   },
-  rewards: {
-    eyebrow: 'TOP 2 000',
-    title: 'Le top 2 000 sera récompensé.',
-    text: 'À la clôture de la campagne, les 2 000 membres les mieux classés avec au moins 500 points seront récompensés. La liste reste ouverte à tous : ce sont tes points qui comptent, pas ton ordre d’inscription. À points égaux, le premier inscrit passe devant. Récompenses et date de clôture annoncées prochainement.',
-    rules: 'Lire le règlement',
-  },
   map: {
     eyebrow: 'KRISMA Map',
     title: 'Propose les commerces de ta ville.',
@@ -137,7 +131,7 @@ const fr = {
   },
   final: {
     title: 'Prêt·e à prendre ta place ?',
-    sub: "L'inscription prend 2 minutes. Tes 170 premiers points t'attendent.",
+    sub: "L'inscription prend 2 minutes. Tes 3 premiers mois d'abonnement offerts t'attendent.",
   },
   footer: {
     links: [
@@ -154,7 +148,7 @@ const fr = {
 const en = {
   nav: {
     links: [
-      { label: 'Home', href: '#accueil' },
+      { label: 'Rewards', href: '#recompenses' },
       { label: 'Steps', href: '#etapes' },
       { label: 'How it works', href: '#points' },
       { label: 'KRISMA Map', href: '#carte' },
@@ -170,18 +164,18 @@ const en = {
   hero: {
     word: 'WAITLIST',
     invited: (p) => `Invited by ${p}`,
-    lead: 'The top 2,000 on the leaderboard will be rewarded.',
+    lead: 'The earliest will be the best rewarded.',
     title: ['Claim your place', 'at KRISMA.'],
     sub: 'Sign up, earn points, refer your friends and vote for the shops in your city.',
     start: 'Start my sign-up',
     login: 'Log in',
     members: (n) => (n === 1 ? 'member' : 'members'),
-    open: '2,000 rewarded spots',
+    open: '3 free months for everyone',
     openSub: 'Sign-ups are open',
     live: 'Live',
     today: (n) => `+${n} today`,
     countries: (n) => `${n} ${n === '1' ? 'country' : 'countries'}`,
-    facts: ['2 minutes to sign up', '12 questions, 4 themes', '+170 points once confirmed'],
+    facts: ['2 minutes to sign up', '10,000 priority places', 'Up to 27 free months'],
     latest: (n) => `${n} just signed up`,
     chips: ['+20 · Shop approved', '+50 · Referral confirmed', '+5 · Vote for a shop'],
   },
@@ -255,12 +249,6 @@ const en = {
     shopName: 'Épicerie Chez Awa',
     shopStatus: 'Approved · +20',
   },
-  rewards: {
-    eyebrow: 'TOP 2,000',
-    title: 'The top 2,000 will be rewarded.',
-    text: 'When the campaign closes, the 2,000 highest-ranked members with at least 500 points will be rewarded. The list is open to everyone: your points count, not when you signed up. When points are tied, whoever signed up first ranks higher. Rewards and closing date to be announced soon.',
-    rules: 'Read the rules',
-  },
   map: {
     eyebrow: 'KRISMA Map',
     title: 'Suggest the shops in your city.',
@@ -288,7 +276,7 @@ const en = {
   },
   final: {
     title: 'Ready to claim your place?',
-    sub: 'Sign-up takes 2 minutes. Your first 170 points are waiting.',
+    sub: 'Sign-up takes 2 minutes. Your first 3 months of subscription free are waiting.',
   },
   footer: {
     links: [

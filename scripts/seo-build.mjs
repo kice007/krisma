@@ -9,6 +9,7 @@ import { PAGES, SITE } from '../src/seo/pages.js'
 import { HOME_FAQ, WAITLIST_FAQ, faqPlain } from '../src/data/faq.js'
 import { ABOUT, FOUNDERS } from '../src/about/text.js'
 import { HOME } from '../src/waitlist/homeText.js'
+import { CAMPAIGN_TEXT } from '../src/data/campaignText.js'
 import { MTEXT } from '../src/member/text.js'
 import { LEGAL } from '../src/legal/text.js'
 
@@ -39,6 +40,7 @@ function legalHtml(doc) {
 }
 
 const h = HOME.fr
+const cp = { ...CAMPAIGN_TEXT.fr, rewards: { ...CAMPAIGN_TEXT.fr.rewards, tiers: ['Places 1 à 10 : 24 mois en plus (27 au total)', 'Places 11 à 50 : 18 mois en plus (21 au total)', 'Places 51 à 100 : 15 mois en plus (18 au total)', 'Places 101 à 250 : 12 mois en plus (15 au total)', 'Places 251 à 500 : 9 mois en plus (12 au total)', 'Places 501 à 1 000 : 7 mois en plus (10 au total)', 'Places 1 001 à 2 000 : 6 mois en plus (9 au total)'] } }
 const ab = ABOUT.fr
 const rules = MTEXT.fr.rules
 
@@ -75,8 +77,14 @@ const CONTENT = {
       <h2>${esc(h.points.title)}</h2>
       <p>${esc(h.points.sub)}</p>
       ${list([h.points.signup, h.points.referral, h.points.shop, h.points.vote].map(([v, t, d]) => `${v} — ${t} : ${d}`))}
-      <h2>${esc(h.rewards.title)}</h2>
-      <p>${esc(h.rewards.text)}</p>
+      <h2>${esc(cp.title)}</h2>
+      ${cp.text.map((x) => `<p>${esc(x)}</p>`).join('')}
+      ${list(cp.highlights)}
+      <h2>${esc(cp.rewards.title)}</h2>
+      <p>${esc(cp.rewards.sub)}</p>
+      ${list(cp.rewards.tiers)}
+      <p>${esc(cp.rewards.referral.sub)} ${esc(cp.rewards.noCumul)}</p>
+      <p>${esc(cp.rewards.activation)}</p>
       <h2>${esc(h.map.title)}</h2>
       <p>${esc(h.map.text)}</p>
       ${faqHtml(WAITLIST_FAQ.fr)}
@@ -116,8 +124,9 @@ const CONTENT = {
   '/classement': {
     html: `
       <h1>Classement de la liste d’attente KRISMA</h1>
-      <p>${esc(h.rewards.text)}</p>
-      <p>Le classement affiche le prénom et l’initiale du nom des membres. À points égaux, le membre inscrit le plus tôt passe devant.</p>
+      <p>Classement provisoire réservé aux 10 000 premiers inscrits. À la clôture, le top 2 000 avec au moins 500 points gagne de 6 à 24 mois d’abonnement en plus des 3 mois offerts à tous.</p>
+      ${list(cp.rewards.tiers)}
+      <p>Le classement affiche le prénom et l’initiale du nom des membres. À points égaux, le membre qui a atteint son score en premier passe devant.</p>
       ${link('/waitlist', 'Rejoindre la liste d’attente')}`,
   },
   '/reglement': {

@@ -20,6 +20,7 @@ import { MTEXT } from '../member/text'
 import LiveMap from './LiveMap'
 import { captureReferral, store } from './store'
 import { PATHS, myDashboard, waitForSession } from './flow'
+import { CampaignSection, RewardsGrid } from '../components/Campaign'
 
 const VIOLET = '#a351fc'
 
@@ -790,27 +791,6 @@ function Bento({ t }) {
   )
 }
 
-// Récompenses : bloc noir aux rayons orange, contenu centré.
-function Rewards({ t, start, signupHref }) {
-  return (
-    <section className="px-5 pb-16 lg:px-10 lg:pb-24 xl:px-[120px]">
-      <Reveal className="relative mx-auto flex max-w-[1200px] flex-col items-center gap-[18px] overflow-hidden rounded-[28px] bg-noir px-6 py-16 text-center lg:min-h-[420px] lg:justify-center lg:py-24">
-        <img src="/img/landing/rayons-liste.webp" alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
-        <h2 className="relative font-display text-[34px] font-bold leading-[1.05] tracking-[-1.2px] text-white lg:text-[52px] lg:tracking-[-1.8px]">{t.title}</h2>
-        <p className="relative max-w-[640px] font-body text-[16px] leading-[1.6] text-[#d4d4d4] lg:text-[17px]">{t.text}</p>
-        <div className="relative mt-2 flex flex-wrap justify-center gap-3">
-          <Link to={signupHref} className="inline-flex h-[52px] items-center rounded-full bg-marque px-7 font-body text-[15px] font-semibold text-white hover:bg-[#f06e1b]">
-            {start}
-          </Link>
-          <Link to="/reglement" className="inline-flex h-[52px] items-center rounded-full bg-white px-6 font-body text-[15px] font-semibold text-noir">
-            {t.rules}
-          </Link>
-        </div>
-      </Reveal>
-    </section>
-  )
-}
-
 // KRISMA Map, version verticale : en-tête, la vraie carte en direct, trois actions.
 const ACTION_TONES = [
   [Plus, '#fd8030', '#fff1e7'],
@@ -887,10 +867,11 @@ export default function Home() {
       <Header h={h} member={member} signupHref={signupHref} />
       <main>
         <Hero h={h.hero} s={stats} lang={lang} signupHref={signupHref} member={member} referrer={referrer} />
+        <CampaignSection s={stats} lang={lang} signupHref={signupHref} />
         <Simulator t={h.simulator} lang={lang} />
         <Steps t={h.steps} />
         <Bento t={h.points} />
-        <Rewards t={h.rewards} start={h.hero.start} signupHref={signupHref} />
+        <RewardsGrid lang={lang} signupHref={signupHref} start={h.hero.start} closed={stats.state === 3} />
         <MapSection t={h.map} lang={lang} />
         <RulesSection t={h.rules} lang={lang} />
         <Faq f={WAITLIST_FAQ[lang]} />

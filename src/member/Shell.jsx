@@ -34,8 +34,13 @@ function useMemberData() {
   const [state, setState] = useState({ loading: true, d: null })
   const refresh = useCallback(async () => {
     if (isPreview()) return PREVIEW_MEMBER
-    const res = await myDashboard()
-    setState({ loading: false, d: res.status && res.status !== 'none' ? res : null })
+    // Campagne v1.0 : récompenses et règles chargées avec le tableau de bord.
+    const [res, rewards, rules] = await Promise.all([
+      myDashboard(),
+      rpc('get_my_rewards').catch(() => null),
+      rpc('get_campaign_rules').catch(() => null),
+    ])
+    setState({ loading: false, d: res.status && res.status !== 'none' ? { ...res, rewards, rules } : null })
     return res
   }, [])
   useEffect(() => {
@@ -153,10 +158,12 @@ function Header({ m, t, full }) {
           </div>
           {m.d ? (
             <>
-              <Link to="/espace/points" className="hidden h-11 items-center gap-2 rounded-full bg-noir px-4 font-body text-[14px] font-semibold text-white lg:flex">
-                <Sparkles size={15} />
-                {fmt(m.d.points)} {t.pts}
-              </Link>
+              {m.d.rewards?.group !== 'standard' && (
+                <Link to="/espace/points" className="hidden h-11 items-center gap-2 rounded-full bg-noir px-4 font-body text-[14px] font-semibold text-white lg:flex">
+                  <Sparkles size={15} />
+                  {fmt(m.d.points)} {t.pts}
+                </Link>
+              )}
               <div className="hidden lg:block">
                 <AccountMenu d={m.d} t={t} />
               </div>
