@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChartColumn, Globe as External, LayoutDashboard, LogOut, Menu, MessageCircle, ShieldCheck, ShieldX, Store, Trophy, Users, X } from '../components/icons'
+import { ChartColumn, Gift, Globe as External, LayoutDashboard, LogOut, Menu, MessageCircle, ShieldCheck, ShieldX, Store, Trophy, Users, X } from '../components/icons'
 import { supabase } from '../lib/supabase'
 import { arpc as rpc } from './api'
 import { Loading } from '../waitlist/Layout'
@@ -17,6 +17,7 @@ const NAV = [
   ['/admin/messages', MessageCircle, 'Messages', 'Messages'],
   ['/admin/membres', Users, 'Utilisateurs', 'Membres'],
   ['/admin/commerces', Store, 'Commerces', 'Commerces'],
+  ['/admin/campagne', Gift, 'Campagne'],
   ['/admin/points', Trophy, 'Points & classement', 'Points'],
   ['/admin/statistiques', ChartColumn, 'Statistiques'],
   ['/admin/equipe', ShieldCheck, 'Équipe & accès'],

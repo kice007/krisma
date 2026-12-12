@@ -131,3 +131,33 @@ Object.assign(PREVIEW, {
     by_kind: { visitor: 92, member: 47, registrant: 9 }, by_locale: { fr: 121, en: 27 }, by_day: [],
   },
 })
+
+// Campagne v1.0
+const CAMP_ROWS = Array.from({ length: 40 }, (_, i) => {
+  const rank = i < 30 ? i + 1 : null
+  const points = rank ? 1600 - i * 40 : 0
+  const referrals = rank ? Math.max(0, 26 - i) : 0
+  const rm = rank && points >= 500 ? (rank <= 10 ? 24 : 18) : 0
+  const fm = rank ? Math.min(3, Math.floor(referrals / 3)) : 0
+  return { signup_number: i + 1, member_group: rank ? 'priority' : 'standard', rank, pseudo: `Membre ${i + 1}`, email: `membre${i + 1}@exemple.fr`, points, referrals, ranking_months: rm, referral_months: fm, total_months: 3 + (rm || fm), final: false }
+})
+Object.assign(PREVIEW, {
+  admin_get_campaign: {
+    status: 'open', capacity: 20000, priority_size: 10000, places_taken: 3640, closed_at: null, closed_by: null, finalized_at: null,
+    announce_sent_at: null, announce_sent_by: null, members: 3640,
+    points: [
+      { kind: 'signup', points: 170, updated_at: ago(400), updated_by: null },
+      { kind: 'referral', points: 50, updated_at: ago(3), updated_by: 'Christ Ivan' },
+      { kind: 'shop', points: 20, updated_at: ago(400), updated_by: null },
+      { kind: 'vote', points: 5, updated_at: ago(400), updated_by: null },
+    ],
+    rewards: { priority: 3640, standard: 0, ranking_winners: 212, referral_winners: 388, total_months: 15210, extra_months: 4290 },
+    emails: { welcome: { queued: 2, sent: 3601, skipped: 0, failed: 0 }, month_unlocked: { queued: 0, sent: 412, skipped: 19, failed: 1 } },
+  },
+  admin_set_points: null,
+  admin_close_campaign: null,
+  admin_reopen_campaign: null,
+  admin_finalize_campaign: 3640,
+  admin_send_campaign_announce: 3640,
+  admin_export_rewards: CAMP_ROWS,
+})

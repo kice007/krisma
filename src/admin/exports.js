@@ -127,3 +127,48 @@ export async function exportChat() {
     'krisma-questions',
   )
 }
+
+// Exports CSV de la campagne (point-virgule + BOM : s'ouvrent tels quels dans Excel en français).
+function saveCsv(head, rows, name) {
+  const cell = (v) => {
+    const s = v == null ? '' : String(v)
+    return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+  }
+  const csv = '\uFEFF' + [head, ...rows].map((r) => r.map(cell).join(';')).join('\r\n')
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+  const a = Object.assign(document.createElement('a'), { href: url, download: `${name}-${day()}.csv` })
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+// kind : 'rewards' (récompenses), 'ranking' (classement, prioritaires classés), 'members' (tous les numérotés)
+// Lecture par pages de 1 000 (limite de l'API), jusqu'à 20 000 lignes.
+async function rewardRows() {
+  const out = []
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase.rpc('admin_export_rewards').range(from, from + 999)
+    if (error) throw error
+    out.push(...data)
+    if (data.length < 1000) return out
+  }
+}
+
+export async function exportCampaignCsv(kind, preview = null) {
+  const rows = (preview ? await preview('admin_export_rewards') : await rewardRows()) || []
+  const group = (g) => (g === 'priority' ? 'Prioritaire' : 'Standard')
+  const state = rows[0]?.final ? 'définitif' : 'provisoire'
+  if (kind === 'ranking') {
+    const r = rows.filter((x) => x.rank != null).sort((a, b) => a.rank - b.rank)
+    return saveCsv(['Rang', 'Pseudo', 'E-mail', 'N° inscription', 'Points', 'Parrainages', 'Mois du classement'], r.map((x) => [x.rank, x.pseudo, x.email, x.signup_number, x.points, x.referrals, x.ranking_months]), 'krisma-classement')
+  }
+  if (kind === 'members') {
+    return saveCsv(['N° inscription', 'Groupe', 'Pseudo', 'E-mail', 'Points', 'Rang'], rows.map((x) => [x.signup_number, group(x.member_group), x.pseudo, x.email, x.points, x.rank ?? '']), 'krisma-membres-campagne')
+  }
+  return saveCsv(
+    ['N° inscription', 'Groupe', 'Pseudo', 'E-mail', 'Rang', 'Points', 'Parrainages', 'Mois du classement', 'Mois de parrainage', 'Récompense retenue', 'Total mois offerts', 'Statut'],
+    rows.map((x) => [x.signup_number, group(x.member_group), x.pseudo, x.email, x.rank ?? '', x.points, x.referrals, x.ranking_months, x.referral_months, x.ranking_months > 0 ? 'Classement' : x.referral_months > 0 ? 'Parrainage' : 'Aucune', x.total_months, state]),
+    'krisma-recompenses',
+  )
+}

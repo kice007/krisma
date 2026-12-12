@@ -35,6 +35,7 @@ const AdminPoints = lazy(() => import('./admin/Points'))
 const AdminStats = lazy(() => import('./admin/Stats'))
 const AdminTeam = lazy(() => import('./admin/Team'))
 const AdminMessages = lazy(() => import('./admin/Messages'))
+const AdminCampaign = lazy(() => import('./admin/Campaign'))
 const ChatWidget = lazy(() => import('./chat/ChatWidget'))
 const Legal = lazy(() => import('./legal/Legal'))
 const About = lazy(() => import('./about/About'))
@@ -91,6 +92,7 @@ createRoot(document.getElementById('root')).render(
               <Route path="statistiques" element={<AdminStats />} />
               <Route path="equipe" element={<AdminTeam />} />
               <Route path="messages" element={<AdminMessages />} />
+              <Route path="campagne" element={<AdminCampaign />} />
             </Route>
             <Route path="/conditions" element={<Navigate to="/reglement" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />

@@ -724,5 +724,51 @@ ok(exp27.length === nFinal && exp27.every((x) => x.final === true), "export des 
 await expectError(as(P1, "select * from public.admin_export_rewards()"), "forbidden", "export refusé aux membres");
 await expectError(as(P1, "select * from public.campaign_rewards_live()"), "permission denied", "calcul interne non appelable directement");
 
+console.log("\n28. E-mails de la campagne : mois débloqué, clôture, annonce (migration 25)");
+const nClosed = (await q("select count(*)::int n from public.email_outbox where template='campaign_closed'"))[0].n;
+ok(nClosed === nFinal, "clôture au 20 000e numéro : un e-mail de clôture par membre numéroté");
+const cP1 = (await q("select payload from public.email_outbox where template='campaign_closed' and user_id=$1", [P1]))[0].payload;
+ok(cP1.group === "priority" && cP1.total_months === 27 && cP1.ranking_months === 24, "e-mail de clôture : récompense provisoire du membre (27 mois)");
+const cS1 = (await q("select payload from public.email_outbox where template='campaign_closed' and user_id=$1", [S1]))[0].payload;
+ok(cS1.group === "standard" && cS1.total_months === 3, "e-mail de clôture : groupe standard, 3 mois");
+
+await q("delete from public.campaign_results");
+await q("update public.campaign_settings set status='open', capacity=20000, priority_size=10000, closed_at=null, closed_by=null, finalized_at=null");
+const mu = async (uid) => (await q("select payload from public.email_outbox where user_id=$1 and template='month_unlocked' order by id", [uid])).map((r) => r.payload);
+const R28 = await newAnonUser(); await register(R28, "Rose Yao", { email: "rose@gmail.com" });
+await giveRefs(R28, 2);
+ok((await mu(R28)).length === 0, "2 parrainages : pas d'e-mail");
+await giveRefs(R28, 1);
+let m28 = await mu(R28);
+ok(m28.length === 1 && m28[0].months === 1 && m28[0].referrals === 3, "3e parrainage validé : e-mail « 1 mois débloqué »");
+await giveRefs(R28, 6);
+m28 = await mu(R28);
+ok(m28.length === 3 && m28[1].months === 2 && m28[2].months === 3, "6e et 9e parrainages : 2 puis 3 mois");
+await giveRefs(R28, 3);
+ok((await mu(R28)).length === 3, "au-delà de 9 parrainages : plus d'e-mail (plafond de 3 mois)");
+const M28 = await newAnonUser(); await register(M28, "Marc Ehui", { email: "marc@gmail.com" });
+await giveRefs(M28, 3);
+const ev28 = (await q("select id from public.point_events where user_id=$1 and kind='referral' order by id limit 1", [M28]))[0].id;
+await q("update public.point_events set status='revoked' where id=$1", [ev28]);
+await q("update public.point_events set status='awarded' where id=$1", [ev28]);
+ok((await mu(M28)).length === 1, "parrainage annulé puis rétabli : pas de second e-mail");
+
+await expectError(rpc(P1, "admin_send_campaign_announce"), "forbidden", "un membre ne peut pas envoyer l'annonce");
+const members28 = (await q("select count(*)::int n from public.profiles where status='verified' and signup_number is not null"))[0].n;
+const nAnn = await rpc(D, "admin_send_campaign_announce");
+ok(nAnn === members28, `annonce : un e-mail par membre numéroté (${nAnn})`);
+const a28 = (await q("select payload from public.email_outbox where template='campaign_announce' and user_id=$1", [P1]))[0].payload;
+ok(a28.group === "priority" && a28.signup_number === (await numOf(P1)), "annonce : numéro et groupe du membre");
+await expectError(rpc(D, "admin_send_campaign_announce"), "already_sent", "l'annonce ne part qu'une fois");
+const ag28 = await rpc(D, "admin_get_campaign");
+ok(ag28.announce_sent_at && ag28.members === members28 && ag28.emails.campaign_announce.queued === nAnn && ag28.emails.month_unlocked.queued >= 4, "admin : date de l'annonce et suivi des envois");
+
+await rpc(D, "admin_close_campaign");
+const closed28 = await q("select user_id, count(*)::int n from public.email_outbox where template='campaign_closed' group by user_id");
+ok(closed28.length === members28 && closed28.every((r) => r.n === 1), "clôture manuelle : les nouveaux membres reçoivent l'e-mail, personne ne le reçoit deux fois");
+await expectError(rpc(D, "admin_send_campaign_announce"), "already_sent", "annonce refusée après coup");
+await giveRefs(M28, 3);
+ok((await mu(M28)).length === 1, "campagne close : plus d'e-mail de mois débloqué");
+
 console.log(`\n${passed} réussis, ${failed} échoués`);
 process.exit(failed ? 1 : 0);

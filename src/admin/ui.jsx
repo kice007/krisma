@@ -172,5 +172,10 @@ const ERRORS = {
   cannot_change_self: 'Tu ne peux pas modifier ton propre rôle.',
   invalid_email: 'Adresse e-mail invalide.',
   user_not_found: 'Membre introuvable.',
+  invalid_points: 'Le barème va de 0 à 1 000 points.',
+  campaign_not_open: 'La campagne n’est plus ouverte.',
+  campaign_cannot_reopen: 'La liste est pleine : la campagne ne peut pas rouvrir.',
+  campaign_not_closed: 'Clôture d’abord la campagne.',
+  already_sent: 'L’annonce a déjà été envoyée.',
 }
 export const errText = (e) => ERRORS[e?.code] || ERRORS[e?.message] || 'Une erreur est survenue. Réessaie.'
