@@ -298,7 +298,6 @@ export default function Leaderboard() {
       ) : (
         <>
           <Banner rows={top} me={me} d={d} t={t} lang={lang} />
-          {d?.rewards?.group === 'standard' && <p className="rounded-[20px] bg-white p-5 font-body text-[14px]">{b.standardNote}</p>}
           <TierLegend t={t} lang={lang} />
           {(list.length > 0 || pages > 1) && (
             <section ref={table} className="scroll-mt-28 rounded-[24px] bg-white px-5 lg:px-6">

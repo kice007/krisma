@@ -36,12 +36,12 @@ export const PAGES = [
     fr: {
       title: 'Liste d’attente KRISMA — 3 mois offerts, jusqu’à 27 mois',
       description:
-        'Rejoins la liste d’attente KRISMA (20 000 places) : 3 mois d’abonnement offerts pour tous, accès prioritaire pour les 10 000 premiers et jusqu’à 24 mois de plus grâce au classement ou au parrainage.',
+        'Rejoins la liste d’attente KRISMA (20 000 places) : 3 mois d’abonnement offerts pour tous et jusqu’à 24 mois de plus pour les 10 000 membres les mieux classés. Ton engagement compte, pas ta date d’inscription.',
     },
     en: {
       title: 'KRISMA waitlist — 3 free months, up to 27 months',
       description:
-        'Join the KRISMA waitlist (20,000 places): 3 months of subscription free for everyone, priority access for the first 10,000 and up to 24 more months through the leaderboard or referrals.',
+        'Join the KRISMA waitlist (20,000 places): 3 months of subscription free for everyone and up to 24 more months for the 10,000 best-ranked members. Your commitment counts, not your sign-up date.',
     },
   },
   {
@@ -80,11 +80,11 @@ export const PAGES = [
     priority: '0.6',
     fr: {
       title: 'Classement de la liste d’attente KRISMA',
-      description: 'Le classement provisoire des 10 000 premiers inscrits à la liste d’attente KRISMA. À la clôture, le top 2 000 avec au moins 500 points gagne de 6 à 24 mois d’abonnement offerts.',
+      description: 'Le classement provisoire de la liste d’attente KRISMA. À la clôture, le Top 2 000 avec au moins 500 points gagne de 6 à 24 mois d’abonnement offerts, et le Top 10 000 jusqu’à 3 mois grâce au parrainage.',
     },
     en: {
       title: 'KRISMA waitlist leaderboard',
-      description: 'The provisional leaderboard of the first 10,000 KRISMA waitlist sign-ups. At closing, the top 2,000 with at least 500 points win 6 to 24 months of subscription free.',
+      description: 'The provisional KRISMA waitlist leaderboard. At closing, the Top 2,000 with at least 500 points win 6 to 24 months of subscription free, and the Top 10,000 up to 3 months through referrals.',
     },
   },
   {

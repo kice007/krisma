@@ -158,12 +158,10 @@ function Header({ m, t, full }) {
           </div>
           {m.d ? (
             <>
-              {m.d.rewards?.group !== 'standard' && (
-                <Link to="/espace/points" className="hidden h-11 items-center gap-2 rounded-full bg-noir px-4 font-body text-[14px] font-semibold text-white lg:flex">
-                  <Sparkles size={15} />
-                  {fmt(m.d.points)} {t.pts}
-                </Link>
-              )}
+              <Link to="/espace/points" className="hidden h-11 items-center gap-2 rounded-full bg-noir px-4 font-body text-[14px] font-semibold text-white lg:flex">
+                <Sparkles size={15} />
+                {fmt(m.d.points)} {t.pts}
+              </Link>
               <div className="hidden lg:block">
                 <AccountMenu d={m.d} t={t} />
               </div>

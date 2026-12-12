@@ -1,9 +1,9 @@
-// Règles de la campagne v1.0 (miroir de la migration 24, à garder identiques).
+// Règles de la campagne V3 (miroir des migrations 24 et 26, à garder identiques).
 // Le serveur reste la référence : ces valeurs ne servent qu'à l'affichage
 // quand les données du serveur ne sont pas encore chargées.
 export const CAMPAIGN = {
   capacity: 20000,
-  prioritySize: 10000,
+  bonusSize: 10000, // seul le Top 10 000 final peut recevoir un bonus
   initialMonths: 3,
   minPoints: 500,
   topSize: 2000,
@@ -35,9 +35,16 @@ export const TIER_TONE = [
 
 /** Palier acquis pour un rang et un total de points (null si aucun). */
 export function tierOf(rank, points, minPoints = CAMPAIGN.minPoints) {
-  if (rank == null || Number(points) < minPoints) return null
+  if (rank == null || rank > CAMPAIGN.bonusSize || Number(points) < minPoints) return null
   const i = TIERS.findIndex((x) => rank >= x.from && rank <= x.to)
   return i < 0 ? null : { ...TIERS[i], index: i }
+}
+
+/** Mois de bonus au rang actuel (V3 §5) : palier, sinon parrainage dans le Top 10 000, sans cumul. */
+export function bonusOf(rank, points, referrals) {
+  const tier = tierOf(rank, points)
+  if (tier) return { ranking: tier.months, referral: 0 }
+  return { ranking: 0, referral: rank != null && rank <= CAMPAIGN.bonusSize ? referralMonths(referrals) : 0 }
 }
 
 export const referralMonths = (n) => Math.min(Math.floor(Math.max(Number(n) || 0, 0) / CAMPAIGN.referralStep), CAMPAIGN.referralCap)

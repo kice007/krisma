@@ -4,7 +4,7 @@ import { rpc } from './supabase'
 // Chiffres publics de la liste d'attente (get_public_stats) : inscrits validés,
 // validés aujourd'hui, pays représentés, derniers inscrits (« Prénom N. »).
 // Rafraîchis toutes les 30 secondes tant que l'onglet est visible.
-const EMPTY = { members: null, today: null, countries: null, latest: [], capacity: 20000, prioritySize: 10000, taken: null, priorityLeft: null, placesLeft: null, state: 1 }
+const EMPTY = { members: null, today: null, countries: null, latest: [], capacity: 20000, bonusSize: 10000, taken: null, placesLeft: null, percent: null, state: 1 }
 let cache = null
 
 export function usePublicStats(every = 30000) {
@@ -15,19 +15,19 @@ export function usePublicStats(every = 30000) {
       if (document.visibilityState === 'hidden') return
       try {
         const s = await rpc('get_public_stats')
-        // Campagne v1.0 (migration 24) : places prises et restantes, état 1/2/3.
+        // Campagne V3 (migration 26) : places prises et restantes, pourcentage, état 1 (ouverte) ou 3 (close).
         cache = {
           members: Number(s.members), today: Number(s.today), countries: Number(s.countries), latest: s.latest || [],
-          capacity: Number(s.capacity ?? 20000), prioritySize: Number(s.priority_size ?? 10000),
+          capacity: Number(s.capacity ?? 20000), bonusSize: Number(s.bonus_size ?? 10000),
           taken: s.places_taken == null ? null : Number(s.places_taken),
-          priorityLeft: s.priority_left == null ? null : Number(s.priority_left),
           placesLeft: s.places_left == null ? null : Number(s.places_left),
-          state: Number(s.state ?? 1),
+          percent: s.percent == null ? null : Number(s.percent),
+          state: Number(s.state) === 3 ? 3 : 1,
         }
-        // Développement : ?etat=2 ou ?etat=3 pour voir les autres états de la campagne.
+        // Développement : ?etat=1 (14 580 inscrits, exemple de la V2) ou ?etat=3 (campagne close).
         const forced = import.meta.env.DEV && Number(new URLSearchParams(window.location.search).get('etat'))
-        if (forced === 2) cache = { ...cache, taken: 12481, members: 12481, priorityLeft: 0, placesLeft: 7519, state: 2 }
-        if (forced === 3) cache = { ...cache, taken: 20000, members: 20000, priorityLeft: 0, placesLeft: 0, state: 3 }
+        if (forced === 1) cache = { ...cache, taken: 14580, members: 14580, placesLeft: 5420, percent: 72.9, state: 1 }
+        if (forced === 3) cache = { ...cache, taken: 20000, members: 20000, placesLeft: 0, percent: 100, state: 3 }
         if (alive) setStats(cache)
       } catch {
         /* hors ligne : on garde les derniers chiffres */

@@ -105,8 +105,8 @@ export const translations = {
     },
     photoAlt: 'Des membres de la diaspora africaine et maghrébine dans une rue parisienne',
     waitlist: {
-      title: 'Les premiers arrivés seront les mieux récompensés.',
-      text: "Rejoignez la liste d'attente KRISMA et profitez de vos 3 premiers mois d'abonnement offerts. Faites partie des 10 000 premiers inscrits pour bénéficier d'un accès prioritaire et tentez de gagner jusqu'à 24 mois d'abonnement supplémentaires.",
+      title: 'Prenez votre place chez KRISMA.',
+      text: "Inscrivez-vous, profitez de vos 3 premiers mois d'abonnement offerts et cumulez des points pour gagner jusqu'à 24 mois supplémentaires. Votre engagement détermine votre récompense, quelle que soit votre date d'inscription.",
       rewards: 'Découvrir les récompenses',
       placeholder: 'Votre adresse e-mail',
       cta: "Rejoindre la liste d'attente",
@@ -232,8 +232,8 @@ export const translations = {
 
     photoAlt: 'Members of the African and North African diaspora on a Paris street',
     waitlist: {
-      title: 'The earliest will be the best rewarded.',
-      text: 'Join the KRISMA waitlist and get your first 3 months of subscription free. Be one of the first 10,000 to sign up to get priority access and try to win up to 24 extra months of subscription.',
+      title: 'Claim your place at KRISMA.',
+      text: 'Sign up, get your first 3 months of subscription free and collect points to win up to 24 extra months. Your commitment decides your reward, whenever you signed up.',
       rewards: 'See the rewards',
       placeholder: 'Your email address',
       cta: 'Join the waitlist',

@@ -10,6 +10,7 @@ import { HOME_FAQ, WAITLIST_FAQ, faqPlain } from '../src/data/faq.js'
 import { ABOUT, FOUNDERS } from '../src/about/text.js'
 import { HOME } from '../src/waitlist/homeText.js'
 import { CAMPAIGN_TEXT } from '../src/data/campaignText.js'
+import { TIERS } from '../src/lib/campaign.js'
 import { MTEXT } from '../src/member/text.js'
 import { LEGAL } from '../src/legal/text.js'
 
@@ -82,9 +83,14 @@ const CONTENT = {
       ${list(cp.highlights)}
       <h2>${esc(cp.rewards.title)}</h2>
       <p>${esc(cp.rewards.sub)}</p>
-      ${list(cp.rewards.tiers)}
-      <p>${esc(cp.rewards.referral.sub)} ${esc(cp.rewards.noCumul)}</p>
-      <p>${esc(cp.rewards.activation)}</p>
+      ${list([
+        ...TIERS.map((x) => `${cp.rewards.zones.top2000.label} · ${cp.rewards.rank(x.from, x.to)} : ${cp.rewards.plus(x.months)} (${cp.rewards.months(x.months + 3)})`),
+        `${cp.rewards.zones.top10000.label} · ${cp.rewards.rank(2001, 10000)} : ${cp.rewards.upTo(0, 3)} (${cp.rewards.totalRange(3, 6)})`,
+        `${cp.rewards.zones.rest.label} : ${cp.rewards.months(3)}`,
+      ])}
+      <p>${esc(cp.rewards.minNote)} ${esc(cp.rewards.activation)}</p>
+      <h2>${esc(cp.referral.title)}</h2>
+      <p>${esc(cp.referral.sub)} ${esc(cp.referral.note)}</p>
       <h2>${esc(h.map.title)}</h2>
       <p>${esc(h.map.text)}</p>
       ${faqHtml(WAITLIST_FAQ.fr)}
@@ -124,9 +130,9 @@ const CONTENT = {
   '/classement': {
     html: `
       <h1>Classement de la liste d’attente KRISMA</h1>
-      <p>Classement provisoire réservé aux 10 000 premiers inscrits. À la clôture, le top 2 000 avec au moins 500 points gagne de 6 à 24 mois d’abonnement en plus des 3 mois offerts à tous.</p>
-      ${list(cp.rewards.tiers)}
-      <p>Le classement affiche le prénom et l’initiale du nom des membres. À points égaux, le membre qui a atteint son score en premier passe devant.</p>
+      <p>Classement provisoire de tous les participants, quelle que soit leur date d’inscription. À la clôture, le Top 2 000 avec au moins 500 points gagne de 6 à 24 mois d’abonnement, et le reste du Top 10 000 jusqu’à 3 mois grâce au parrainage, en plus des 3 mois offerts à tous.</p>
+      ${list(TIERS.map((x) => `${cp.rewards.rank(x.from, x.to)} : ${cp.rewards.plus(x.months)}`))}
+      <p>Le classement affiche le prénom et l’initiale du nom des membres. À points égaux : plus de parrainages validés, puis plus de commerces validés, puis plus de votes ; jamais la date d’inscription.</p>
       ${link('/waitlist', 'Rejoindre la liste d’attente')}`,
   },
   '/reglement': {

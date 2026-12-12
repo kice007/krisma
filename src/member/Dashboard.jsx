@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Beef, Check, CircleCheck, Copy, Croissant, Gift, Heart, History, Mail, MessageCircle, Plus, ScrollText, Scissors, Send, Share2, Store, TrendingDown, TrendingUp, UserPlus, Utensils } from '../components/icons'
-import { CAMPAIGN, TIERS, TIER_TONE, pointsOf, referralMonths, tierOf } from '../lib/campaign'
+import { CAMPAIGN, TIERS, TIER_TONE, bonusOf, pointsOf, referralMonths, tierOf } from '../lib/campaign'
 import { fmt, initials, useMT, useMember } from './Shell'
 
 export const CATEGORY_ICON = { grocery: Store, butcher: Beef, bakery: Croissant, hair_salon: Scissors, restaurant: Utensils, other: Store }
@@ -78,62 +78,94 @@ function PointsCard({ d, t, lang }) {
   )
 }
 
-// Récompenses : données du serveur (get_my_rewards), sinon recalculées pour l'affichage.
+// Récompenses : données du serveur (get_my_rewards, migration 26), sinon recalculées pour l'affichage.
 function rewardsOf(d) {
-  if (d.rewards?.group) return d.rewards
-  const tier = tierOf(d.rank, d.points)
+  if (d.rewards && 'zone' in d.rewards) return d.rewards
   const referrals = (d.referees || []).filter((r) => r.status === 'awarded').length
-  const rm = tier ? tier.months : 0
-  const fm = referralMonths(referrals)
+  const tier = tierOf(d.rank, d.points)
+  const b = bonusOf(d.rank, d.points, referrals)
+  const zone = d.rank == null || d.rank > CAMPAIGN.bonusSize ? 'out' : d.rank <= CAMPAIGN.topSize ? 'top2000' : 'top10000'
+  const pot = referralMonths(referrals)
   return {
-    group: 'priority', rank: d.rank, points: d.points, min_points: CAMPAIGN.minPoints, min_points_left: Math.max(CAMPAIGN.minPoints - d.points, 0),
-    initial_months: 3, ranking_months: rm, referrals, referral_months: fm, referrals_to_next: fm < 3 ? 3 - (referrals % 3) : null,
-    applied: rm ? 'ranking' : fm ? 'referral' : 'none', total_months: 3 + (rm || fm), tier: tier && { from: tier.from, to: tier.to, months: tier.months },
-    next_tier: null, provisional: true,
+    zone, rank: d.rank, points: d.points, min_points: CAMPAIGN.minPoints, min_points_left: Math.max(CAMPAIGN.minPoints - d.points, 0),
+    initial_months: 3, ranking_months: b.ranking, referrals, referral_months: b.referral, referral_months_potential: pot,
+    referrals_to_next: pot < 3 ? 3 - (referrals % 3) : null, applied: b.ranking ? 'ranking' : b.referral ? 'referral' : 'none',
+    total_months: 3 + b.ranking + b.referral, tier: tier && { from: tier.from, to: tier.to, months: tier.months }, next_tier: null, provisional: true,
   }
 }
 
-function StatusCard({ rw, t, lang }) {
-  const g = rw.group
+// Bloc 1 : bienvenue (identique pour tous), position et objectif selon la zone (V2 §10, V3 §4).
+function PositionCard({ d, rw, t, lang }) {
+  const zone = rw.zone || 'out'
+  const low = zone === 'top2000' && rw.min_points_left > 0
+  const key = low ? 'top2000Low' : zone
+  const open = rw.provisional !== false
+  const stats = [
+    [t.dash.stats.rank, rw.rank ? `#${fmt(rw.rank, lang)}` : '—'],
+    [t.dash.stats.points, fmt(rw.points ?? d.points, lang)],
+    [t.dash.stats.referrals, fmt(rw.referrals || 0, lang)],
+    [t.dash.stats.members, rw.members_total ? fmt(rw.members_total, lang) : '—'],
+  ]
+  const gaps = []
+  if (open) {
+    if (zone === 'out' && rw.points_to_top10000 != null) gaps.push(t.dash.gapTop10000(fmt(rw.points_to_top10000, lang), fmt(rw.cutoff_top10000, lang)))
+    if (zone === 'top10000') {
+      if (rw.referrals_to_next) gaps.push(t.dash.gapRefs(rw.referrals_to_next))
+      if (rw.points_to_top2000 > 0) gaps.push(t.dash.gapTop2000(fmt(rw.points_to_top2000, lang)))
+    }
+    if (zone !== 'out' && rw.min_points_left > 0) gaps.push(t.dash.gapMin(fmt(rw.min_points_left, lang)))
+  }
   return (
     <Card className="flex flex-col">
       <div className="flex items-center justify-between gap-3">
         <p className="font-body text-[14px] text-gris">{t.dash.statusTitle}</p>
-        <Tag className={g === 'priority' ? 'bg-marque text-white' : 'bg-clair text-noir'}>{t.dash.group[g]}</Tag>
+        <Tag className={zone === 'out' ? 'bg-clair text-noir' : 'bg-marque text-white'}>{t.dash.zone[zone]}</Tag>
       </div>
-      <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="font-body text-[14px] font-medium text-gris">{t.dash.number}</span>
-        <span className="font-display text-[44px] font-bold leading-none tracking-[-1.6px] tabular-nums lg:text-[56px] lg:tracking-[-2px]">{fmt(rw.signup_number, lang)}</span>
-        {rw.members_total > 0 && <span className="font-body text-[14px] text-gris">{t.dash.of(fmt(rw.members_total, lang))}</span>}
-      </div>
-      <p className="mt-6 font-display text-[19px] font-bold leading-[1.25] tracking-[-0.4px] lg:text-[21px]">{t.dash.groupTitle[g]}</p>
-      <p className="mt-1.5 font-body text-[15px] leading-[1.5] text-gris">{t.dash.groupText[g]}</p>
-      <ul className="mt-5 flex flex-col gap-2">
-        {t.dash.perks[g].map((x) => (
-          <li key={x} className="flex items-center gap-2.5 font-body text-[14px]">
-            <CircleCheck size={20} variant="Bold" className="shrink-0 text-vert" />
-            {x}
-          </li>
+      <p className="mt-5 font-display text-[19px] font-bold leading-[1.25] tracking-[-0.4px] lg:text-[21px]">{t.dash.welcomeTitle}</p>
+      <p className="mt-1.5 font-body text-[15px] leading-[1.5] text-gris">{t.dash.welcomeText}</p>
+      <dl className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {stats.map(([label, v]) => (
+          <div key={label} className="rounded-[18px] bg-clair p-3.5">
+            <dt className="font-body text-[12px] font-medium text-gris">{label}</dt>
+            <dd className="mt-1.5 font-display text-[22px] font-bold leading-none tracking-[-0.6px] tabular-nums">{v}</dd>
+          </div>
         ))}
-      </ul>
-      {g === 'priority' && <p className="mt-auto pt-6 font-body text-[13px] text-gris">{t.dash.numberNote}</p>}
+      </dl>
+      <div className="mt-5 rounded-[20px] border border-ligne p-4">
+        <p className="font-display text-[17px] font-bold leading-[1.3] tracking-[-0.3px]">{t.dash.zoneTitle[key]}</p>
+        <p className="mt-1 font-body text-[14px] leading-[1.5] text-gris">{t.dash.zoneText[key]}</p>
+        {gaps.length > 0 && (
+          <ul className="mt-3 flex flex-col gap-1.5">
+            {gaps.map((g) => (
+              <li key={g} className="font-body text-[14px] font-semibold text-[#c2410c]">
+                {g}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {open && <p className="mt-auto pt-5 font-body text-[13px] text-gris">{t.dash.gapNote}</p>}
     </Card>
   )
 }
 
+// Bloc 2 : mois garantis, bonus provisoires, total (V2 §10).
 function RewardsCard({ rw, t, lang }) {
-  const priority = rw.group === 'priority'
-  const line = (label, value, state) => (
+  const line = (label, value, state, note) => (
     <li className="flex items-center justify-between gap-3 border-b border-white/10 py-3.5">
       <span className="font-body text-[15px] text-white/80">{label}</span>
       <span className="flex items-center gap-2">
-        {state === 'off' && <span className="font-body text-[12px] text-white/50">{t.dash.notKept}</span>}
+        {state === 'off' && <span className="font-body text-[12px] text-white/50">{note}</span>}
         <span className={`font-display text-[18px] font-bold tabular-nums ${state === 'off' ? 'text-white/40 line-through' : state === 'none' ? 'text-white/40' : ''}`}>{value}</span>
       </span>
     </li>
   )
+  const pot = rw.referral_months_potential ?? rw.referral_months ?? 0
   const rState = rw.ranking_months > 0 ? 'on' : 'none'
-  const fState = rw.referral_months > 0 ? (rw.applied === 'referral' ? 'on' : 'off') : 'none'
+  const fState = rw.referral_months > 0 ? 'on' : pot > 0 ? 'off' : 'none'
+  const fValue = rw.referral_months > 0 ? t.dash.plusMonths(rw.referral_months) : pot > 0 ? t.dash.plusMonths(pot) : '—'
+  const fNote = rw.ranking_months > 0 ? t.dash.notKept : t.dash.outTop
+  const final = rw.provisional === false
   return (
     <section className="relative flex flex-col overflow-hidden rounded-[28px] bg-noir p-6 text-white lg:p-8">
       <img src="/img/waitlist/panneau.webp" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-fill opacity-60 lg:opacity-0" />
@@ -143,16 +175,16 @@ function RewardsCard({ rw, t, lang }) {
       </div>
       <p className="relative mt-6 flex items-baseline gap-3 font-display text-[72px] font-bold leading-none tracking-[-3px] lg:text-[96px] lg:tracking-[-4px]">
         {fmt(rw.total_months, lang)}
-        <span className="font-body text-[18px] font-medium tracking-normal text-white/70 lg:text-[20px]">{t.dash.total.toLowerCase()}</span>
+        <span className="font-body text-[18px] font-medium tracking-normal text-white/70 lg:text-[20px]">{(final ? t.dash.totalFinal : t.dash.total).toLowerCase()}</span>
       </p>
       <ul className="relative mt-6">
         {line(t.dash.initial, t.dash.months(rw.initial_months || 3), 'on')}
-        {priority && line(t.dash.fromRanking, rw.ranking_months > 0 ? t.dash.plusMonths(rw.ranking_months) : '—', rState)}
-        {priority && line(t.dash.fromReferral, rw.referral_months > 0 ? t.dash.plusMonths(rw.referral_months) : '—', fState)}
+        {line(t.dash.fromRanking, rw.ranking_months > 0 ? t.dash.plusMonths(rw.ranking_months) : '—', rState)}
+        {line(t.dash.fromReferral, fValue, fState, fNote)}
       </ul>
       <div className="relative mt-5 flex flex-col gap-1.5 font-body text-[13px] leading-[1.5] text-white/65">
-        {priority && <p>{t.dash.noCumul}</p>}
-        <p className="font-medium text-white/85">{rw.provisional === false ? t.dash.final : t.dash.provisional}</p>
+        <p>{t.dash.noCumul}</p>
+        <p className="font-medium text-white/85">{final ? t.dash.final : t.dash.provisional}</p>
         <p>{t.dash.startNote}</p>
       </div>
     </section>
@@ -224,7 +256,6 @@ function RankCard({ d, rw, t, lang }) {
 
 function ReferralCard({ d, rw, t, lang }) {
   const [copied, setCopied] = useState(false)
-  const priority = rw.group === 'priority'
   const link = `${window.location.origin}/waitlist?ref=${d.referral_code}`
   const short = link.replace(/^https?:\/\/(www\.)?/, '')
   const text = `${t.dash.shareText} ${link}`
@@ -244,33 +275,31 @@ function ReferralCard({ d, rw, t, lang }) {
     ['SMS', Send, `sms:?&body=${encodeURIComponent(text)}`, 'text-[#229ed9]'],
     ['E-mail', Mail, `mailto:?subject=${encodeURIComponent(t.dash.shareSubject)}&body=${encodeURIComponent(text)}`, ''],
   ]
-  const months = rw.referral_months || 0
+  const months = rw.referral_months_potential ?? rw.referral_months ?? 0
   const step = (rw.referrals || 0) % 3
   return (
     <Card id="parrainage" className="scroll-mt-28">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-[22px] font-bold tracking-[-0.6px] lg:text-[26px]">{t.dash.referTitle}</h2>
-          <p className="mt-1 font-body text-[14px] text-gris">{priority ? t.dash.referSub(pointsOf(d.rules, 'referral')) : t.dash.referStandardSub}</p>
+          <p className="mt-1 font-body text-[14px] text-gris">{t.dash.referSub(pointsOf(d.rules, 'referral'))}</p>
         </div>
         {d.referees.length > 0 && <Tag className="bg-clair text-noir">{t.dash.referCount(verified, pending)}</Tag>}
       </div>
-      {priority && (
-        <div className="mt-6 rounded-[20px] bg-clair p-4">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-body text-[14px]">
-            <span className="font-semibold">{t.dash.referInvited(rw.referrals || 0)}</span>
-            <span className="text-gris">{t.dash.referMonths(months)}</span>
-          </div>
-          <div className="mt-3 flex gap-1.5" aria-hidden="true">
-            {Array.from({ length: 9 }, (_, i) => (
-              <span key={i} className={`h-2 flex-1 rounded-full ${i < Math.min(rw.referrals || 0, 9) ? 'bg-marque' : 'bg-white'} ${i % 3 === 2 && i < 8 ? 'mr-1.5' : ''}`} />
-            ))}
-          </div>
-          <p className="mt-3 font-body text-[13px] leading-[1.5] text-gris">
-            {months >= 3 ? t.dash.referMax : t.dash.referNext(3 - step, t.dash.nth[months])}
-          </p>
+      <div className="mt-6 rounded-[20px] bg-clair p-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-body text-[14px]">
+          <span className="font-semibold">{t.dash.referInvited(rw.referrals || 0)}</span>
+          <span className="text-gris">{t.dash.referMonths(months)}</span>
         </div>
-      )}
+        <div className="mt-3 flex gap-1.5" aria-hidden="true">
+          {Array.from({ length: 9 }, (_, i) => (
+            <span key={i} className={`h-2 flex-1 rounded-full ${i < Math.min(rw.referrals || 0, 9) ? 'bg-marque' : 'bg-white'} ${i % 3 === 2 && i < 8 ? 'mr-1.5' : ''}`} />
+          ))}
+        </div>
+        <p className="mt-3 font-body text-[13px] leading-[1.5] text-gris">
+          {months >= 3 ? t.dash.referMax : t.dash.referNext(3 - step, t.dash.nth[months])}
+        </p>
+      </div>
       <div className="mt-5 flex items-center gap-2 rounded-full bg-clair p-1.5 pl-5">
         <span className="min-w-0 flex-1 truncate font-body text-[15px]">{short}</span>
         <button type="button" onClick={copy} className="flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-noir px-5 font-body text-[14px] font-semibold text-white hover:bg-[#2b2b2b]">
@@ -293,14 +322,14 @@ function ReferralCard({ d, rw, t, lang }) {
         )}
       </div>
       {d.referees.length === 0 ? (
-        <p className="mt-6 font-body text-[14px] leading-[1.55] text-gris">{priority ? t.dash.noReferees : t.dash.noRefereesStandard}</p>
+        <p className="mt-6 font-body text-[14px] leading-[1.55] text-gris">{t.dash.noReferees}</p>
       ) : (
         <ul className="mt-5">
           {d.referees.map((r, i) => (
             <li key={r.pseudo + i} className={`flex items-center gap-3 py-3.5 ${i < d.referees.length - 1 ? 'border-b border-ligne' : ''}`}>
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-clair font-body text-[12px] font-bold">{initials(r.pseudo).slice(0, 1)}</span>
               <span className="min-w-0 flex-1 truncate font-body text-[15px]">{r.pseudo}</span>
-              <Tag className={REFEREE_TONE[r.status]}>{priority ? t.dash.referee[r.status] : t.dash.referee[r.status === 'awarded' ? 'verified' : r.status]}</Tag>
+              <Tag className={REFEREE_TONE[r.status]}>{t.dash.referee[r.status]}</Tag>
             </li>
           ))}
         </ul>
@@ -352,13 +381,13 @@ function EarnCard({ d, t }) {
   )
 }
 
-function ShopsCard({ d, t, priority }) {
+function ShopsCard({ d, t }) {
   return (
     <Card>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-[22px] font-bold tracking-[-0.6px] lg:text-[26px]">{t.dash.shopsTitle}</h2>
-          <p className="mt-1 font-body text-[14px] text-gris">{priority ? t.dash.shopsSub(pointsOf(d.rules, 'shop')) : t.dash.shopsSubStandard}</p>
+          <p className="mt-1 font-body text-[14px] text-gris">{t.dash.shopsSub(pointsOf(d.rules, 'shop'))}</p>
         </div>
         <Link to="/carte?proposer=1" className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-marque px-5 font-body text-[14px] font-semibold text-white hover:bg-[#f06e1b]">
           <Plus size={16} />
@@ -398,12 +427,11 @@ function ShopsCard({ d, t, priority }) {
   )
 }
 
-// W10 / M11 — Tableau de bord du membre (campagne v1.0 : 5 blocs).
+// W10 / M11 — Tableau de bord du membre (campagne V3 : position, récompenses, points, parrainage, actions).
 export default function Dashboard() {
   const { d } = useMember()
   const { t, lang } = useMT()
   const rw = rewardsOf(d)
-  const priority = rw.group === 'priority'
   const status = d.rules?.status || rw.campaign_status || 'open'
   const since = d.verified_at ? new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d.verified_at)) : null
   return (
@@ -419,20 +447,18 @@ export default function Dashboard() {
         </span>
       </div>
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
-        {rw.signup_number ? <StatusCard rw={rw} t={t} lang={lang} /> : null}
+        <PositionCard d={d} rw={rw} t={t} lang={lang} />
         <RewardsCard rw={rw} t={t} lang={lang} />
       </div>
-      {priority && (
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,520px)_1fr] lg:gap-5">
-          <PointsCard d={d} t={t} lang={lang} />
-          <RankCard d={d} rw={rw} t={t} lang={lang} />
-        </div>
-      )}
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,520px)_1fr] lg:gap-5">
+        <PointsCard d={d} t={t} lang={lang} />
+        <RankCard d={d} rw={rw} t={t} lang={lang} />
+      </div>
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
         {d.referral_code && <ReferralCard d={d} rw={rw} t={t} lang={lang} />}
         <div className="flex min-w-0 flex-col gap-4 lg:gap-5">
-          {priority && <EarnCard d={d} t={t} />}
-          <ShopsCard d={d} t={t} priority={priority} />
+          <EarnCard d={d} t={t} />
+          <ShopsCard d={d} t={t} />
         </div>
       </div>
       <Link to="/reglement" className="group flex items-center gap-4 rounded-[24px] bg-white p-5 lg:px-8 lg:py-6">

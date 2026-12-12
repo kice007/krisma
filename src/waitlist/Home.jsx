@@ -20,7 +20,7 @@ import { MTEXT } from '../member/text'
 import LiveMap from './LiveMap'
 import { captureReferral, store } from './store'
 import { PATHS, myDashboard, waitForSession } from './flow'
-import { CampaignSection, RewardsGrid } from '../components/Campaign'
+import { CampaignSection, ReferralRewards, RewardsGrid } from '../components/Campaign'
 
 const VIOLET = '#a351fc'
 
@@ -360,15 +360,18 @@ function Hero({ h, s, lang, signupHref, member, referrer }) {
   const { w, h: vh } = useViewport()
   const scale = Math.min(w / 1440, Math.max(vh, 760) / 900)
   const ms = Math.min(w / 390, 1.5)
-  const account = member ? { to: PATHS.member, label: HOME[lang].nav.space } : { to: PATHS.login, label: h.login }
+  const second = 'inline-flex h-[54px] items-center justify-center rounded-full border border-ligne bg-white px-[22px] font-body text-[15px] font-semibold text-noir hover:border-noir'
   const buttons = (
-    <div className="flex flex-wrap gap-2.5">
-      <Link to={signupHref} className="inline-flex h-[54px] items-center justify-center rounded-full bg-marque px-[26px] font-body text-[15px] font-semibold text-white hover:bg-[#f06e1b]">
-        {h.start}
-      </Link>
-      <Link to={account.to} className="inline-flex h-[54px] items-center justify-center rounded-full border border-ligne bg-white px-[22px] font-body text-[15px] font-semibold text-noir hover:border-noir">
-        {account.label}
-      </Link>
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2.5">
+        <Link to={member ? PATHS.member : signupHref} className="inline-flex h-[54px] items-center justify-center rounded-full bg-marque px-[26px] font-body text-[15px] font-semibold text-white hover:bg-[#f06e1b]">
+          {member ? HOME[lang].nav.space : h.start}
+        </Link>
+        <a href="#recompenses" className={second}>
+          {h.rewards}
+        </a>
+      </div>
+      <p className="font-body text-[13px] leading-[1.5] text-gris">{h.free}</p>
     </div>
   )
   return (
@@ -867,11 +870,13 @@ export default function Home() {
       <Header h={h} member={member} signupHref={signupHref} />
       <main>
         <Hero h={h.hero} s={stats} lang={lang} signupHref={signupHref} member={member} referrer={referrer} />
+        {/* Ordre V2 §21 : compteur, récompenses, parrainage, puis l'existant */}
         <CampaignSection s={stats} lang={lang} signupHref={signupHref} />
+        <RewardsGrid lang={lang} signupHref={signupHref} start={h.hero.start} closed={stats.state === 3} />
+        <ReferralRewards lang={lang} />
         <Simulator t={h.simulator} lang={lang} />
         <Steps t={h.steps} />
         <Bento t={h.points} />
-        <RewardsGrid lang={lang} signupHref={signupHref} start={h.hero.start} closed={stats.state === 3} />
         <MapSection t={h.map} lang={lang} />
         <RulesSection t={h.rules} lang={lang} />
         <Faq f={WAITLIST_FAQ[lang]} />
