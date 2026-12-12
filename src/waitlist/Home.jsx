@@ -567,6 +567,7 @@ function MockCard({ children, className = '' }) {
   return <div className={`flex w-full max-w-[400px] flex-col gap-3 rounded-[22px] bg-white p-[22px] shadow-[0_18px_40px_rgba(17,17,17,0.1)] ${className}`}>{children}</div>
 }
 
+// Ordre des étapes (migration 23) : 0 inscription, 1 e-mail, 2 questionnaire, 3 classement.
 function StepMock({ i, m }) {
   if (i === 0)
     return (
@@ -589,7 +590,7 @@ function StepMock({ i, m }) {
         ))}
       </MockCard>
     )
-  if (i === 1)
+  if (i === 2)
     return (
       <MockCard>
         <span className="font-body text-[12px] font-semibold tracking-[0.6px] text-gris">{m.question}</span>
@@ -605,7 +606,7 @@ function StepMock({ i, m }) {
         </span>
       </MockCard>
     )
-  if (i === 2)
+  if (i === 1)
     return (
       <div className="relative w-full max-w-[420px] pt-8">
         <MockCard>

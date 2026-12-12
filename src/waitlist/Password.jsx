@@ -115,7 +115,7 @@ export default function Password() {
   }
 
   return (
-    <FlowLayout step={reset ? undefined : 2} panelTitle={reset ? t.panel.loginTitle : undefined} mobileTitle={p.mobileTitle} backTo={reset ? PATHS.login : PATHS.home}>
+    <FlowLayout step={reset ? undefined : 3} panelTitle={reset ? t.panel.loginTitle : undefined} mobileTitle={p.mobileTitle} backTo={reset ? PATHS.login : PATHS.home}>
       <form onSubmit={submit} noValidate className="flex flex-col gap-6">
         <div className="flex flex-col gap-3">
           <Title>{reset ? p.resetTitle : p.title}</Title>

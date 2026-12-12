@@ -3,7 +3,7 @@
 
 export type Row = {
   id: number
-  template: 'welcome' | 'referral_awarded' | 'shop_validated' | 'chat_reply'
+  template: 'welcome' | 'referral_awarded' | 'shop_validated' | 'chat_reply' | 'verify_reminder'
   payload: Record<string, unknown>
   email: string
   locale: string
@@ -45,6 +45,16 @@ export function render(row: Row, site: string) {
       en ? 'Another question? Open the chat bubble on the site, we read everything.' : 'Une autre question ? Ouvre la bulle de discussion sur le site, on lit tout.',
     ]
     cta = [en ? 'Back to KRISMA' : 'Retourner sur KRISMA', site]
+  } else if (row.template === 'verify_reminder') {
+    // Rappel unique (fonction verify-reminder) : questionnaire fini, adresse jamais confirmée.
+    // payload.link = lien personnel généré par Supabase Auth (une seule utilisation, durée limitée).
+    points = 170
+    subject = en ? 'One click left to get your 170 points' : 'Plus qu’un clic pour obtenir tes 170 points'
+    title = en ? 'Your sign-up is not confirmed yet' : 'Ton inscription n’est pas encore validée'
+    paragraphs = en
+      ? ['You answered the KRISMA questionnaire, thank you! But your email address was never confirmed, so your sign-up is on hold: no points for you, and none for the person who invited you.', 'One click on the button below confirms your address, validates your sign-up and credits your 170 points. You will then choose your password.', '<span style="color:#6b6b6b;">This link is personal, valid for 24 hours and works only once.</span>']
+      : ['Tu as répondu au questionnaire KRISMA, merci ! Mais ton adresse e-mail n’a jamais été confirmée : ton inscription est en attente, sans points pour toi ni pour la personne qui t’a invité·e.', 'Un clic sur le bouton ci-dessous confirme ton adresse, valide ton inscription et te crédite tes 170 points. Tu choisiras ensuite ton mot de passe.', '<span style="color:#6b6b6b;">Ce lien est personnel, valable 24 heures et ne fonctionne qu’une seule fois.</span>']
+    cta = [en ? 'Confirm my address' : 'Confirmer mon adresse', String(row.payload.link ?? site)]
   } else if (row.template === 'welcome') {
     points = 170
     subject = en ? 'Welcome to the KRISMA waitlist: +170 points' : 'Bienvenue sur la liste d’attente KRISMA : +170 points'
